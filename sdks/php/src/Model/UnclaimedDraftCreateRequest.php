@@ -84,6 +84,7 @@ class UnclaimedDraftCreateRequest implements ModelInterface, ArrayAccess, JsonSe
         'use_text_tags' => 'bool',
         'ignore_text_tags_extraction_errors' => 'bool',
         'expires_at' => 'int',
+        'sender_options' => '\Dropbox\Sign\Model\SubSenderOptions',
     ];
 
     /**
@@ -119,6 +120,7 @@ class UnclaimedDraftCreateRequest implements ModelInterface, ArrayAccess, JsonSe
         'use_text_tags' => null,
         'ignore_text_tags_extraction_errors' => null,
         'expires_at' => null,
+        'sender_options' => null,
     ];
 
     /**
@@ -152,6 +154,7 @@ class UnclaimedDraftCreateRequest implements ModelInterface, ArrayAccess, JsonSe
         'use_text_tags' => false,
         'ignore_text_tags_extraction_errors' => false,
         'expires_at' => true,
+        'sender_options' => false,
     ];
 
     /**
@@ -257,6 +260,7 @@ class UnclaimedDraftCreateRequest implements ModelInterface, ArrayAccess, JsonSe
         'use_text_tags' => 'use_text_tags',
         'ignore_text_tags_extraction_errors' => 'ignore_text_tags_extraction_errors',
         'expires_at' => 'expires_at',
+        'sender_options' => 'sender_options',
     ];
 
     /**
@@ -290,6 +294,7 @@ class UnclaimedDraftCreateRequest implements ModelInterface, ArrayAccess, JsonSe
         'use_text_tags' => 'setUseTextTags',
         'ignore_text_tags_extraction_errors' => 'setIgnoreTextTagsExtractionErrors',
         'expires_at' => 'setExpiresAt',
+        'sender_options' => 'setSenderOptions',
     ];
 
     /**
@@ -323,6 +328,7 @@ class UnclaimedDraftCreateRequest implements ModelInterface, ArrayAccess, JsonSe
         'use_text_tags' => 'getUseTextTags',
         'ignore_text_tags_extraction_errors' => 'getIgnoreTextTagsExtractionErrors',
         'expires_at' => 'getExpiresAt',
+        'sender_options' => 'getSenderOptions',
     ];
 
     /**
@@ -422,6 +428,7 @@ class UnclaimedDraftCreateRequest implements ModelInterface, ArrayAccess, JsonSe
         $this->setIfExists('use_text_tags', $data ?? [], false);
         $this->setIfExists('ignore_text_tags_extraction_errors', $data ?? [], false);
         $this->setIfExists('expires_at', $data ?? [], null);
+        $this->setIfExists('sender_options', $data ?? [], null);
     }
 
     /**
@@ -1200,6 +1207,33 @@ class UnclaimedDraftCreateRequest implements ModelInterface, ArrayAccess, JsonSe
             }
         }
         $this->container['expires_at'] = $expires_at;
+
+        return $this;
+    }
+
+    /**
+     * Gets sender_options
+     *
+     * @return SubSenderOptions|null
+     */
+    public function getSenderOptions()
+    {
+        return $this->container['sender_options'];
+    }
+
+    /**
+     * Sets sender_options
+     *
+     * @param SubSenderOptions|null $sender_options Controls which signer experience settings the sender can change and sets defaults for the signing experience. Omitted values inherit saved settings where available.
+     *
+     * @return self
+     */
+    public function setSenderOptions(?SubSenderOptions $sender_options)
+    {
+        if (is_null($sender_options)) {
+            throw new InvalidArgumentException('non-nullable sender_options cannot be null');
+        }
+        $this->container['sender_options'] = $sender_options;
 
         return $this;
     }

@@ -8525,6 +8525,11 @@ components:
           description: 'Whether this is a test, locked templates will only be available for editing if this is set to `true`. Defaults to `false`.'
           type: boolean
           default: false
+        sender_options:
+          description: 'Controls which signer experience settings the sender can change and sets defaults for the signing experience. Omitted values inherit saved settings where available.'
+          allOf:
+            -
+              $ref: '#/components/schemas/SubSenderOptions'
       type: object
     FaxLineAddUserRequest:
       required:
@@ -10854,6 +10859,24 @@ components:
         - phone
         - type
         - upload
+    SubSenderOptions:
+      description: 'Controls which signer experience settings the sender can change and sets defaults for the signing experience. Omitted values inherit saved settings where available.'
+      properties:
+        signer_experience_control:
+          description: |-
+            Use `editable` to show the controls and let the sender change the settings, `readonly` to show the controls without allowing changes, or `hidden` to hide the controls while applying the configured settings.
+            When omitted, the control mode inherits the saved setting. If there is no saved setting, the controls are editable for drafts without templates and read-only for drafts with templates, subject to existing visibility restrictions. Conflicting control modes across templates use `readonly` and return a warning.
+          type: string
+          enum:
+            - editable
+            - readonly
+            - hidden
+        signer_experience:
+          description: 'Default settings for the signing experience. Each omitted setting inherits the saved template or draft setting where available. For a draft that combines templates, form view must be supported by all templates. If they support form view but have different defaults and you omit `form_view`, the signer starts with form view off and may turn it on. The response includes a warning.'
+          allOf:
+            -
+              $ref: '#/components/schemas/SubSignerExperience'
+      type: object
     SubSignatureRequestSigner:
       required:
         - name
@@ -10969,6 +10992,23 @@ components:
           description: 'The email address of the signer filling the role of `role`.'
           type: string
           format: email
+      type: object
+    SubSignerExperience:
+      description: 'Configuration options for modifying the settings of the signer application. Supports changing the form view behavior.'
+      properties:
+        form_view:
+          description: |-
+            Changes the form view setting experienced by the signer. Supported versions are:
+             - `disabled` - Form view is disabled, and the signer cannot change it
+             - `enabled` - Form view is disabled initially, the signer can turn it on using a toggle
+             - `enabled_by_default` - Form view is enabled initially. The signer can turn it off using a toggle
+             - `forced` - Form view is enabled initially. The signer cannot change it, the toggle is hidden.
+          type: string
+          enum:
+            - disabled
+            - enabled
+            - enabled_by_default
+            - forced
       type: object
     SubTemplateRole:
       properties:
@@ -11315,6 +11355,11 @@ components:
           description: 'Sent with a value of `true` to ignore the validation errors from text tags extraction. Defaults to `false`.'
           type: boolean
           default: false
+        sender_options:
+          description: 'Controls which signer experience settings the sender can change and sets defaults for the signing experience. Omitted values inherit saved settings where available.'
+          allOf:
+            -
+              $ref: '#/components/schemas/SubSenderOptions'
       type: object
     TemplateCreateEmbeddedDraftRequest:
       required:
@@ -11461,6 +11506,11 @@ components:
           description: 'Sent with a value of `true` to ignore the validation errors from text tags extraction. Defaults to `false`.'
           type: boolean
           default: false
+        sender_options:
+          description: 'Controls which signer experience settings the sender can change and sets defaults for the signing experience. Omitted values inherit saved settings where available.'
+          allOf:
+            -
+              $ref: '#/components/schemas/SubSenderOptions'
       type: object
     TemplateRemoveUserRequest:
       properties:
@@ -11651,6 +11701,11 @@ components:
             **NOTE:** This does not correspond to the **expires_at** returned in the response.
           type: integer
           nullable: true
+        sender_options:
+          description: 'Controls which signer experience settings the sender can change and sets defaults for the signing experience. Omitted values inherit saved settings where available.'
+          allOf:
+            -
+              $ref: '#/components/schemas/SubSenderOptions'
       type: object
     UnclaimedDraftCreateEmbeddedRequest:
       description: ''
@@ -11852,6 +11907,11 @@ components:
             **NOTE:** This does not correspond to the **expires_at** returned in the response.
           type: integer
           nullable: true
+        sender_options:
+          description: 'Controls which signer experience settings the sender can change and sets defaults for the signing experience. Omitted values inherit saved settings where available.'
+          allOf:
+            -
+              $ref: '#/components/schemas/SubSenderOptions'
       type: object
     UnclaimedDraftCreateEmbeddedWithTemplateRequest:
       required:
@@ -12003,6 +12063,11 @@ components:
           description: 'This allows the requester to specify whether the user is allowed to provide email addresses to CC when claiming the draft.'
           type: boolean
           default: false
+        sender_options:
+          description: 'Controls which signer experience settings the sender can change and sets defaults for the signing experience. Omitted values inherit saved settings where available.'
+          allOf:
+            -
+              $ref: '#/components/schemas/SubSenderOptions'
       type: object
     UnclaimedDraftEditAndResendRequest:
       required:
@@ -12034,6 +12099,11 @@ components:
           description: 'Whether this is a test, the signature request created from this draft will not be legally binding if set to `true`. Defaults to `false`.'
           type: boolean
           default: false
+        sender_options:
+          description: 'Controls which signer experience settings the sender can change and sets defaults for the signing experience. Omitted values inherit saved settings where available.'
+          allOf:
+            -
+              $ref: '#/components/schemas/SubSenderOptions'
       type: object
     AccountCreateResponse:
       required:
@@ -13576,6 +13646,26 @@ components:
           nullable: true
       type: object
       x-internal-class: true
+    SignatureRequestSignerExperience:
+      description: 'Configuration options for modifying the settings of the signer application. Supports changing the form view behavior.'
+      required:
+        - form_view
+      properties:
+        form_view:
+          description: |-
+            Changes the form view setting experienced by the signer. Supported versions are:
+             - `disabled` - Form view is disabled, and the signer cannot change it
+             - `enabled` - Form view is disabled initially, the signer can turn it on using a toggle
+             - `enabled_by_default` - Form view is enabled initially. The signer can turn it off using a toggle
+             - `forced` - Form view is enabled initially. The signer cannot change it, the toggle is hidden.
+          type: string
+          enum:
+            - disabled
+            - enabled
+            - enabled_by_default
+            - forced
+      type: object
+      x-internal-class: true
     TeamResponse:
       description: 'Contains information about your team and its members'
       properties:
@@ -13984,6 +14074,11 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/SignatureRequestResponseAttachment'
+        sender_options:
+          description: 'Controls which signer experience settings the sender can change and sets defaults for the signing experience. Omitted values inherit saved settings where available.'
+          allOf:
+            -
+              $ref: '#/components/schemas/TemplateResponseSenderOptions'
       type: object
       x-internal-class: true
     TemplateResponseAccount:
@@ -14777,6 +14872,25 @@ components:
         num_chars_per_line:
           description: 'Number of characters per line.'
           type: integer
+      type: object
+      x-internal-class: true
+    TemplateResponseSenderOptions:
+      description: 'The sender controls and signer experience settings saved on this template.'
+      properties:
+        signer_experience_control:
+          description: |-
+            Use `editable` to show the controls and let the sender change the settings, `readonly` to show the controls without allowing changes, or `hidden` to hide the controls while applying the configured settings.
+            When omitted, the control mode inherits the saved setting. If there is no saved setting, the controls are editable for drafts without templates and read-only for drafts with templates, subject to existing visibility restrictions. Conflicting control modes across templates use `readonly` and return a warning.
+          type: string
+          enum:
+            - editable
+            - readonly
+            - hidden
+        signer_experience:
+          description: 'Default settings for the signing experience. Each omitted setting inherits the saved template or draft setting where available. For a draft that combines templates, form view must be supported by all templates. If they support form view but have different defaults and you omit `form_view`, the signer starts with form view off and may turn it on. The response includes a warning.'
+          allOf:
+            -
+              $ref: '#/components/schemas/SignatureRequestSignerExperience'
       type: object
       x-internal-class: true
     TemplateResponseSignerRole:

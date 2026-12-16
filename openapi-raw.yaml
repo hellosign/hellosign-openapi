@@ -9142,6 +9142,11 @@ components:
           x-hideOn:
             - sdk
             - doc
+        sender_options:
+          description: '_t__Sub::SenderOptions::DESCRIPTION'
+          allOf:
+            -
+              $ref: '#/components/schemas/SubSenderOptions'
       type: object
     FaxLineAddUserRequest:
       required:
@@ -11128,6 +11133,22 @@ components:
         - phone
         - type
         - upload
+    SubSenderOptions:
+      description: '_t__Sub::SenderOptions::DESCRIPTION'
+      properties:
+        signer_experience_control:
+          description: '_t__Sub::SenderOptions::SIGNER_EXPERIENCE_CONTROL'
+          type: string
+          enum:
+            - editable
+            - readonly
+            - hidden
+        signer_experience:
+          description: '_t__Sub::SenderOptions::SIGNER_EXPERIENCE'
+          allOf:
+            -
+              $ref: '#/components/schemas/SubSignerExperience'
+      type: object
     SubSignatureRequestSigner:
       required:
         - name
@@ -11235,9 +11256,6 @@ components:
             - enabled
             - enabled_by_default
             - forced
-          x-hideOn:
-            - sdk
-            - doc
         new_signer_app:
           type: boolean
           default: false
@@ -11245,9 +11263,6 @@ components:
             - sdk
             - doc
       type: object
-      x-hideOn:
-        - sdk
-        - doc
     SubTemplateRole:
       properties:
         name:
@@ -11971,6 +11986,11 @@ components:
           x-hideOn:
             - sdk
             - doc
+        sender_options:
+          description: '_t__Sub::SenderOptions::DESCRIPTION'
+          allOf:
+            -
+              $ref: '#/components/schemas/SubSenderOptions'
       type: object
     TemplateCreateEmbeddedDraftRequest:
       required:
@@ -12093,6 +12113,11 @@ components:
           x-hideOn:
             - sdk
             - doc
+        sender_options:
+          description: '_t__Sub::SenderOptions::DESCRIPTION'
+          allOf:
+            -
+              $ref: '#/components/schemas/SubSenderOptions'
       type: object
     TemplateRemoveUserRequest:
       properties:
@@ -12135,6 +12160,11 @@ components:
           x-hideOn:
             - sdk
             - doc
+        sender_options:
+          description: '_t__Sub::SenderOptions::DESCRIPTION'
+          allOf:
+            -
+              $ref: '#/components/schemas/SubSenderOptions'
       type: object
       x-hideOn:
         - sdk
@@ -12289,6 +12319,11 @@ components:
           x-hideOn:
             - sdk
             - doc
+        sender_options:
+          description: '_t__Sub::SenderOptions::DESCRIPTION'
+          allOf:
+            -
+              $ref: '#/components/schemas/SubSenderOptions'
       type: object
     UnclaimedDraftCreateEmbeddedRequest:
       description: ''
@@ -12449,6 +12484,11 @@ components:
           description: '_t__UnclaimedDraftCreateEmbedded::EXPIRES_AT'
           type: integer
           nullable: true
+        sender_options:
+          description: '_t__Sub::SenderOptions::DESCRIPTION'
+          allOf:
+            -
+              $ref: '#/components/schemas/SubSenderOptions'
       type: object
     UnclaimedDraftCreateEmbeddedWithTemplateRequest:
       required:
@@ -12575,6 +12615,11 @@ components:
           description: '_t__UnclaimedDraftCreateEmbeddedWithTemplate::ALLOW_CCS'
           type: boolean
           default: false
+        sender_options:
+          description: '_t__Sub::SenderOptions::DESCRIPTION'
+          allOf:
+            -
+              $ref: '#/components/schemas/SubSenderOptions'
       type: object
     UnclaimedDraftEditAndResendRequest:
       required:
@@ -12606,6 +12651,11 @@ components:
           description: '_t__UnclaimedDraftEditAndResend::TEST_MODE'
           type: boolean
           default: false
+        sender_options:
+          description: '_t__Sub::SenderOptions::DESCRIPTION'
+          allOf:
+            -
+              $ref: '#/components/schemas/SubSenderOptions'
       type: object
     AccountApiKeyCreateResponse:
       required:
@@ -14280,12 +14330,8 @@ components:
             - enabled
             - enabled_by_default
             - forced
-          x-hideOn:
-            - sdk
-            - doc
       type: object
       x-internal-class: true
-      x-hideOn: sdk
     TeamResponse:
       description: '_t__TeamResponse::DESCRIPTION'
       properties:
@@ -14699,6 +14745,11 @@ components:
           x-hideOn:
             - sdk
             - doc
+        sender_options:
+          description: '_t__Sub::SenderOptions::DESCRIPTION'
+          allOf:
+            -
+              $ref: '#/components/schemas/TemplateResponseSenderOptions'
       type: object
       x-internal-class: true
     TemplateResponseAccount:
@@ -15319,6 +15370,23 @@ components:
         num_chars_per_line:
           description: '_t__TemplateResponseFieldAvgTextLength::NUM_CHARS_PER_LINE'
           type: integer
+      type: object
+      x-internal-class: true
+    TemplateResponseSenderOptions:
+      description: '_t__TemplateResponseSenderOptions::DESCRIPTION'
+      properties:
+        signer_experience_control:
+          description: '_t__Sub::SenderOptions::SIGNER_EXPERIENCE_CONTROL'
+          type: string
+          enum:
+            - editable
+            - readonly
+            - hidden
+        signer_experience:
+          description: '_t__Sub::SenderOptions::SIGNER_EXPERIENCE'
+          allOf:
+            -
+              $ref: '#/components/schemas/SignatureRequestSignerExperience'
       type: object
       x-internal-class: true
     TemplateResponseSignerRole:

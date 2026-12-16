@@ -77,6 +77,7 @@ class TemplateCreateRequest implements ModelInterface, ArrayAccess, JsonSerializ
         'title' => 'string',
         'use_preexisting_fields' => 'bool',
         'ignore_text_tags_extraction_errors' => 'bool',
+        'sender_options' => '\Dropbox\Sign\Model\SubSenderOptions',
     ];
 
     /**
@@ -106,6 +107,7 @@ class TemplateCreateRequest implements ModelInterface, ArrayAccess, JsonSerializ
         'title' => null,
         'use_preexisting_fields' => null,
         'ignore_text_tags_extraction_errors' => null,
+        'sender_options' => null,
     ];
 
     /**
@@ -133,6 +135,7 @@ class TemplateCreateRequest implements ModelInterface, ArrayAccess, JsonSerializ
         'title' => false,
         'use_preexisting_fields' => false,
         'ignore_text_tags_extraction_errors' => false,
+        'sender_options' => false,
     ];
 
     /**
@@ -232,6 +235,7 @@ class TemplateCreateRequest implements ModelInterface, ArrayAccess, JsonSerializ
         'title' => 'title',
         'use_preexisting_fields' => 'use_preexisting_fields',
         'ignore_text_tags_extraction_errors' => 'ignore_text_tags_extraction_errors',
+        'sender_options' => 'sender_options',
     ];
 
     /**
@@ -259,6 +263,7 @@ class TemplateCreateRequest implements ModelInterface, ArrayAccess, JsonSerializ
         'title' => 'setTitle',
         'use_preexisting_fields' => 'setUsePreexistingFields',
         'ignore_text_tags_extraction_errors' => 'setIgnoreTextTagsExtractionErrors',
+        'sender_options' => 'setSenderOptions',
     ];
 
     /**
@@ -286,6 +291,7 @@ class TemplateCreateRequest implements ModelInterface, ArrayAccess, JsonSerializ
         'title' => 'getTitle',
         'use_preexisting_fields' => 'getUsePreexistingFields',
         'ignore_text_tags_extraction_errors' => 'getIgnoreTextTagsExtractionErrors',
+        'sender_options' => 'getSenderOptions',
     ];
 
     /**
@@ -363,6 +369,7 @@ class TemplateCreateRequest implements ModelInterface, ArrayAccess, JsonSerializ
         $this->setIfExists('title', $data ?? [], null);
         $this->setIfExists('use_preexisting_fields', $data ?? [], false);
         $this->setIfExists('ignore_text_tags_extraction_errors', $data ?? [], false);
+        $this->setIfExists('sender_options', $data ?? [], null);
     }
 
     /**
@@ -956,6 +963,33 @@ class TemplateCreateRequest implements ModelInterface, ArrayAccess, JsonSerializ
             throw new InvalidArgumentException('non-nullable ignore_text_tags_extraction_errors cannot be null');
         }
         $this->container['ignore_text_tags_extraction_errors'] = $ignore_text_tags_extraction_errors;
+
+        return $this;
+    }
+
+    /**
+     * Gets sender_options
+     *
+     * @return SubSenderOptions|null
+     */
+    public function getSenderOptions()
+    {
+        return $this->container['sender_options'];
+    }
+
+    /**
+     * Sets sender_options
+     *
+     * @param SubSenderOptions|null $sender_options Controls which signer experience settings the sender can change and sets defaults for the signing experience. Omitted values inherit saved settings where available.
+     *
+     * @return self
+     */
+    public function setSenderOptions(?SubSenderOptions $sender_options)
+    {
+        if (is_null($sender_options)) {
+            throw new InvalidArgumentException('non-nullable sender_options cannot be null');
+        }
+        $this->container['sender_options'] = $sender_options;
 
         return $this;
     }

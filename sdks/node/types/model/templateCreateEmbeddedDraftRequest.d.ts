@@ -6,6 +6,7 @@ import { SubFormFieldGroup } from "./subFormFieldGroup";
 import { SubFormFieldRule } from "./subFormFieldRule";
 import { SubFormFieldsPerDocumentBase } from "./subFormFieldsPerDocumentBase";
 import { SubMergeField } from "./subMergeField";
+import { SubSenderOptions } from "./subSenderOptions";
 import { SubTemplateRole } from "./subTemplateRole";
 export declare class TemplateCreateEmbeddedDraftRequest {
     "clientId": string;
@@ -36,6 +37,7 @@ export declare class TemplateCreateEmbeddedDraftRequest {
     "title"?: string;
     "usePreexistingFields"?: boolean;
     "ignoreTextTagsExtractionErrors"?: boolean;
+    "senderOptions"?: SubSenderOptions;
     static discriminator: string | undefined;
     static attributeTypeMap: AttributeTypeMap;
     static getAttributeTypeMap(): AttributeTypeMap;

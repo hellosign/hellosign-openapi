@@ -18,6 +18,7 @@ import java.util.Map;
 import java.util.HashMap;
 import com.dropbox.sign.model.SubEditorOptions;
 import com.dropbox.sign.model.SubMergeField;
+import com.dropbox.sign.model.SubSenderOptions;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
@@ -46,7 +47,8 @@ import com.dropbox.sign.ApiException;
   EmbeddedEditUrlRequest.JSON_PROPERTY_PREVIEW_ONLY,
   EmbeddedEditUrlRequest.JSON_PROPERTY_SHOW_PREVIEW,
   EmbeddedEditUrlRequest.JSON_PROPERTY_SHOW_PROGRESS_STEPPER,
-  EmbeddedEditUrlRequest.JSON_PROPERTY_TEST_MODE
+  EmbeddedEditUrlRequest.JSON_PROPERTY_TEST_MODE,
+  EmbeddedEditUrlRequest.JSON_PROPERTY_SENDER_OPTIONS
 })
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 @JsonIgnoreProperties(ignoreUnknown=true)
@@ -90,6 +92,10 @@ public class EmbeddedEditUrlRequest {
   public static final String JSON_PROPERTY_TEST_MODE = "test_mode";
   @jakarta.annotation.Nullable
   private Boolean testMode = false;
+
+  public static final String JSON_PROPERTY_SENDER_OPTIONS = "sender_options";
+  @jakarta.annotation.Nullable
+  private SubSenderOptions senderOptions;
 
   public EmbeddedEditUrlRequest() { 
   }
@@ -375,6 +381,31 @@ public class EmbeddedEditUrlRequest {
   }
 
 
+  public EmbeddedEditUrlRequest senderOptions(@jakarta.annotation.Nullable SubSenderOptions senderOptions) {
+    this.senderOptions = senderOptions;
+    return this;
+  }
+
+  /**
+   * Controls which signer experience settings the sender can change and sets defaults for the signing experience. Omitted values inherit saved settings where available.
+   * @return senderOptions
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_SENDER_OPTIONS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public SubSenderOptions getSenderOptions() {
+    return senderOptions;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_SENDER_OPTIONS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setSenderOptions(@jakarta.annotation.Nullable SubSenderOptions senderOptions) {
+    this.senderOptions = senderOptions;
+  }
+
+
   /**
    * Return true if this EmbeddedEditUrlRequest object is equal to o.
    */
@@ -396,12 +427,13 @@ public class EmbeddedEditUrlRequest {
         Objects.equals(this.previewOnly, embeddedEditUrlRequest.previewOnly) &&
         Objects.equals(this.showPreview, embeddedEditUrlRequest.showPreview) &&
         Objects.equals(this.showProgressStepper, embeddedEditUrlRequest.showProgressStepper) &&
-        Objects.equals(this.testMode, embeddedEditUrlRequest.testMode);
+        Objects.equals(this.testMode, embeddedEditUrlRequest.testMode) &&
+        Objects.equals(this.senderOptions, embeddedEditUrlRequest.senderOptions);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(allowEditCcs, ccRoles, editorOptions, forceSignerRoles, forceSubjectMessage, mergeFields, previewOnly, showPreview, showProgressStepper, testMode);
+    return Objects.hash(allowEditCcs, ccRoles, editorOptions, forceSignerRoles, forceSubjectMessage, mergeFields, previewOnly, showPreview, showProgressStepper, testMode, senderOptions);
   }
 
   @Override
@@ -418,6 +450,7 @@ public class EmbeddedEditUrlRequest {
     sb.append("    showPreview: ").append(toIndentedString(showPreview)).append("\n");
     sb.append("    showProgressStepper: ").append(toIndentedString(showProgressStepper)).append("\n");
     sb.append("    testMode: ").append(toIndentedString(testMode)).append("\n");
+    sb.append("    senderOptions: ").append(toIndentedString(senderOptions)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -614,6 +647,25 @@ public class EmbeddedEditUrlRequest {
         }
         else {
             map.put("test_mode", JSON.getDefault().getMapper().writeValueAsString(testMode));
+        }
+    }
+    if (senderOptions != null) {
+        if (isFileTypeOrListOfFiles(senderOptions)) {
+            fileTypeFound = true;
+        }
+
+        if (senderOptions.getClass().equals(java.io.File.class) ||
+            senderOptions.getClass().equals(Integer.class) ||
+            senderOptions.getClass().equals(String.class) ||
+            senderOptions.getClass().isEnum()) {
+            map.put("sender_options", senderOptions);
+        } else if (isListOfFile(senderOptions)) {
+            for(int i = 0; i< getListSize(senderOptions); i++) {
+                map.put("sender_options[" + i + "]", getFromList(senderOptions, i));
+            }
+        }
+        else {
+            map.put("sender_options", JSON.getDefault().getMapper().writeValueAsString(senderOptions));
         }
     }
     } catch (Exception e) {

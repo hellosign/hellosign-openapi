@@ -34,6 +34,7 @@
 | `title` | ```String``` |  The title you want to assign to the SignatureRequest.  |  |
 | `usePreexistingFields` | ```Boolean``` |  Enable the detection of predefined PDF fields by setting the `use_preexisting_fields` to `true` (defaults to disabled, or `false`).  |  |
 | `ignoreTextTagsExtractionErrors` | ```Boolean``` |  Sent with a value of `true` to ignore the validation errors from text tags extraction. Defaults to `false`.  |  |
+| `senderOptions` | [```SubSenderOptions```](SubSenderOptions.md) |  Controls which signer experience settings the sender can change and sets defaults for the signing experience. Omitted values inherit saved settings where available.  |  |
 
 
 

@@ -5,6 +5,7 @@ import { SubFieldOptions } from "./subFieldOptions";
 import { SubFormFieldGroup } from "./subFormFieldGroup";
 import { SubFormFieldRule } from "./subFormFieldRule";
 import { SubFormFieldsPerDocumentBase } from "./subFormFieldsPerDocumentBase";
+import { SubSenderOptions } from "./subSenderOptions";
 import { SubSigningOptions } from "./subSigningOptions";
 import { SubUnclaimedDraftSigner } from "./subUnclaimedDraftSigner";
 export declare class UnclaimedDraftCreateRequest {
@@ -35,6 +36,7 @@ export declare class UnclaimedDraftCreateRequest {
     "useTextTags"?: boolean;
     "ignoreTextTagsExtractionErrors"?: boolean;
     "expiresAt"?: number | null;
+    "senderOptions"?: SubSenderOptions;
     static discriminator: string | undefined;
     static attributeTypeMap: AttributeTypeMap;
     static getAttributeTypeMap(): AttributeTypeMap;

@@ -1,5 +1,6 @@
 import { AttributeTypeMap } from "./";
 import { SubEditorOptions } from "./subEditorOptions";
+import { SubSenderOptions } from "./subSenderOptions";
 export declare class UnclaimedDraftEditAndResendRequest {
     "clientId": string;
     "editorOptions"?: SubEditorOptions;
@@ -9,6 +10,7 @@ export declare class UnclaimedDraftEditAndResendRequest {
     "showProgressStepper"?: boolean;
     "signingRedirectUrl"?: string;
     "testMode"?: boolean;
+    "senderOptions"?: SubSenderOptions;
     static discriminator: string | undefined;
     static attributeTypeMap: AttributeTypeMap;
     static getAttributeTypeMap(): AttributeTypeMap;

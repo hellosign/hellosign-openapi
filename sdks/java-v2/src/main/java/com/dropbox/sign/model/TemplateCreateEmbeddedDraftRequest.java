@@ -23,6 +23,7 @@ import com.dropbox.sign.model.SubFormFieldGroup;
 import com.dropbox.sign.model.SubFormFieldRule;
 import com.dropbox.sign.model.SubFormFieldsPerDocumentBase;
 import com.dropbox.sign.model.SubMergeField;
+import com.dropbox.sign.model.SubSenderOptions;
 import com.dropbox.sign.model.SubTemplateRole;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -71,7 +72,8 @@ import com.dropbox.sign.ApiException;
   TemplateCreateEmbeddedDraftRequest.JSON_PROPERTY_TEST_MODE,
   TemplateCreateEmbeddedDraftRequest.JSON_PROPERTY_TITLE,
   TemplateCreateEmbeddedDraftRequest.JSON_PROPERTY_USE_PREEXISTING_FIELDS,
-  TemplateCreateEmbeddedDraftRequest.JSON_PROPERTY_IGNORE_TEXT_TAGS_EXTRACTION_ERRORS
+  TemplateCreateEmbeddedDraftRequest.JSON_PROPERTY_IGNORE_TEXT_TAGS_EXTRACTION_ERRORS,
+  TemplateCreateEmbeddedDraftRequest.JSON_PROPERTY_SENDER_OPTIONS
 })
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 @JsonIgnoreProperties(ignoreUnknown=true)
@@ -179,6 +181,10 @@ public class TemplateCreateEmbeddedDraftRequest {
   public static final String JSON_PROPERTY_IGNORE_TEXT_TAGS_EXTRACTION_ERRORS = "ignore_text_tags_extraction_errors";
   @jakarta.annotation.Nullable
   private Boolean ignoreTextTagsExtractionErrors = false;
+
+  public static final String JSON_PROPERTY_SENDER_OPTIONS = "sender_options";
+  @jakarta.annotation.Nullable
+  private SubSenderOptions senderOptions;
 
   public TemplateCreateEmbeddedDraftRequest() { 
   }
@@ -928,6 +934,31 @@ public class TemplateCreateEmbeddedDraftRequest {
   }
 
 
+  public TemplateCreateEmbeddedDraftRequest senderOptions(@jakarta.annotation.Nullable SubSenderOptions senderOptions) {
+    this.senderOptions = senderOptions;
+    return this;
+  }
+
+  /**
+   * Controls which signer experience settings the sender can change and sets defaults for the signing experience. Omitted values inherit saved settings where available.
+   * @return senderOptions
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_SENDER_OPTIONS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public SubSenderOptions getSenderOptions() {
+    return senderOptions;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_SENDER_OPTIONS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setSenderOptions(@jakarta.annotation.Nullable SubSenderOptions senderOptions) {
+    this.senderOptions = senderOptions;
+  }
+
+
   /**
    * Return true if this TemplateCreateEmbeddedDraftRequest object is equal to o.
    */
@@ -965,12 +996,13 @@ public class TemplateCreateEmbeddedDraftRequest {
         Objects.equals(this.testMode, templateCreateEmbeddedDraftRequest.testMode) &&
         Objects.equals(this.title, templateCreateEmbeddedDraftRequest.title) &&
         Objects.equals(this.usePreexistingFields, templateCreateEmbeddedDraftRequest.usePreexistingFields) &&
-        Objects.equals(this.ignoreTextTagsExtractionErrors, templateCreateEmbeddedDraftRequest.ignoreTextTagsExtractionErrors);
+        Objects.equals(this.ignoreTextTagsExtractionErrors, templateCreateEmbeddedDraftRequest.ignoreTextTagsExtractionErrors) &&
+        Objects.equals(this.senderOptions, templateCreateEmbeddedDraftRequest.senderOptions);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(clientId, files, fileUrls, allowCcs, allowReassign, attachments, ccRoles, editorOptions, fieldOptions, forceSignerRoles, forceSubjectMessage, formFieldGroups, formFieldRules, formFieldsPerDocument, mergeFields, message, metadata, showPreview, showProgressStepper, signerRoles, skipMeNow, subject, testMode, title, usePreexistingFields, ignoreTextTagsExtractionErrors);
+    return Objects.hash(clientId, files, fileUrls, allowCcs, allowReassign, attachments, ccRoles, editorOptions, fieldOptions, forceSignerRoles, forceSubjectMessage, formFieldGroups, formFieldRules, formFieldsPerDocument, mergeFields, message, metadata, showPreview, showProgressStepper, signerRoles, skipMeNow, subject, testMode, title, usePreexistingFields, ignoreTextTagsExtractionErrors, senderOptions);
   }
 
   @Override
@@ -1003,6 +1035,7 @@ public class TemplateCreateEmbeddedDraftRequest {
     sb.append("    title: ").append(toIndentedString(title)).append("\n");
     sb.append("    usePreexistingFields: ").append(toIndentedString(usePreexistingFields)).append("\n");
     sb.append("    ignoreTextTagsExtractionErrors: ").append(toIndentedString(ignoreTextTagsExtractionErrors)).append("\n");
+    sb.append("    senderOptions: ").append(toIndentedString(senderOptions)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -1503,6 +1536,25 @@ public class TemplateCreateEmbeddedDraftRequest {
         }
         else {
             map.put("ignore_text_tags_extraction_errors", JSON.getDefault().getMapper().writeValueAsString(ignoreTextTagsExtractionErrors));
+        }
+    }
+    if (senderOptions != null) {
+        if (isFileTypeOrListOfFiles(senderOptions)) {
+            fileTypeFound = true;
+        }
+
+        if (senderOptions.getClass().equals(java.io.File.class) ||
+            senderOptions.getClass().equals(Integer.class) ||
+            senderOptions.getClass().equals(String.class) ||
+            senderOptions.getClass().isEnum()) {
+            map.put("sender_options", senderOptions);
+        } else if (isListOfFile(senderOptions)) {
+            for(int i = 0; i< getListSize(senderOptions); i++) {
+                map.put("sender_options[" + i + "]", getFromList(senderOptions, i));
+            }
+        }
+        else {
+            map.put("sender_options", JSON.getDefault().getMapper().writeValueAsString(senderOptions));
         }
     }
     } catch (Exception e) {

@@ -57,7 +57,8 @@ namespace Dropbox.Sign.Model
         /// <param name="namedFormFields">Deprecated. Use &#x60;form_fields&#x60; inside the [documents](https://developers.hellosign.com/api/reference/operation/templateGet/#!c&#x3D;200&amp;path&#x3D;template/documents&amp;t&#x3D;response) array instead..</param>
         /// <param name="accounts">An array of the Accounts that can use this Template..</param>
         /// <param name="attachments">Signer attachments..</param>
-        public TemplateResponse(string templateId = default(string), string title = default(string), string message = default(string), int updatedAt = default(int), bool? isEmbedded = default(bool?), bool isCreator = default(bool), bool canEdit = default(bool), bool isLocked = default(bool), Dictionary<string, Object> metadata = default(Dictionary<string, Object>), List<TemplateResponseSignerRole> signerRoles = default(List<TemplateResponseSignerRole>), List<TemplateResponseCCRole> ccRoles = default(List<TemplateResponseCCRole>), List<TemplateResponseDocument> documents = default(List<TemplateResponseDocument>), List<TemplateResponseDocumentCustomFieldBase> customFields = default(List<TemplateResponseDocumentCustomFieldBase>), List<TemplateResponseDocumentFormFieldBase> namedFormFields = default(List<TemplateResponseDocumentFormFieldBase>), List<TemplateResponseAccount> accounts = default(List<TemplateResponseAccount>), List<SignatureRequestResponseAttachment> attachments = default(List<SignatureRequestResponseAttachment>))
+        /// <param name="senderOptions">Controls which signer experience settings the sender can change and sets defaults for the signing experience. Omitted values inherit saved settings where available..</param>
+        public TemplateResponse(string templateId = default(string), string title = default(string), string message = default(string), int updatedAt = default(int), bool? isEmbedded = default(bool?), bool isCreator = default(bool), bool canEdit = default(bool), bool isLocked = default(bool), Dictionary<string, Object> metadata = default(Dictionary<string, Object>), List<TemplateResponseSignerRole> signerRoles = default(List<TemplateResponseSignerRole>), List<TemplateResponseCCRole> ccRoles = default(List<TemplateResponseCCRole>), List<TemplateResponseDocument> documents = default(List<TemplateResponseDocument>), List<TemplateResponseDocumentCustomFieldBase> customFields = default(List<TemplateResponseDocumentCustomFieldBase>), List<TemplateResponseDocumentFormFieldBase> namedFormFields = default(List<TemplateResponseDocumentFormFieldBase>), List<TemplateResponseAccount> accounts = default(List<TemplateResponseAccount>), List<SignatureRequestResponseAttachment> attachments = default(List<SignatureRequestResponseAttachment>), TemplateResponseSenderOptions senderOptions = default(TemplateResponseSenderOptions))
         {
 
             this.TemplateId = templateId;
@@ -76,6 +77,7 @@ namespace Dropbox.Sign.Model
             this.NamedFormFields = namedFormFields;
             this.Accounts = accounts;
             this.Attachments = attachments;
+            this.SenderOptions = senderOptions;
         }
 
         /// <summary>
@@ -209,6 +211,13 @@ namespace Dropbox.Sign.Model
         public List<SignatureRequestResponseAttachment> Attachments { get; set; }
 
         /// <summary>
+        /// Controls which signer experience settings the sender can change and sets defaults for the signing experience. Omitted values inherit saved settings where available.
+        /// </summary>
+        /// <value>Controls which signer experience settings the sender can change and sets defaults for the signing experience. Omitted values inherit saved settings where available.</value>
+        [DataMember(Name = "sender_options", EmitDefaultValue = true)]
+        public TemplateResponseSenderOptions SenderOptions { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -232,6 +241,7 @@ namespace Dropbox.Sign.Model
             sb.Append("  NamedFormFields: ").Append(NamedFormFields).Append("\n");
             sb.Append("  Accounts: ").Append(Accounts).Append("\n");
             sb.Append("  Attachments: ").Append(Attachments).Append("\n");
+            sb.Append("  SenderOptions: ").Append(SenderOptions).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -350,6 +360,11 @@ namespace Dropbox.Sign.Model
                     this.Attachments != null &&
                     input.Attachments != null &&
                     this.Attachments.SequenceEqual(input.Attachments)
+                ) &&
+                (
+                    this.SenderOptions == input.SenderOptions ||
+                    (this.SenderOptions != null &&
+                    this.SenderOptions.Equals(input.SenderOptions))
                 );
         }
 
@@ -413,6 +428,10 @@ namespace Dropbox.Sign.Model
                 if (this.Attachments != null)
                 {
                     hashCode = (hashCode * 59) + this.Attachments.GetHashCode();
+                }
+                if (this.SenderOptions != null)
+                {
+                    hashCode = (hashCode * 59) + this.SenderOptions.GetHashCode();
                 }
                 return hashCode;
             }
@@ -541,6 +560,13 @@ namespace Dropbox.Sign.Model
                 Property = "Attachments",
                 Type = "List<SignatureRequestResponseAttachment>",
                 Value = Attachments,
+            });
+            types.Add(new OpenApiType()
+            {
+                Name = "sender_options",
+                Property = "SenderOptions",
+                Type = "TemplateResponseSenderOptions",
+                Value = SenderOptions,
             });
 
             return types;

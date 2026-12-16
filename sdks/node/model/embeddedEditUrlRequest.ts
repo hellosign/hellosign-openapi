@@ -25,6 +25,7 @@
 import { AttributeTypeMap, ObjectSerializer } from "./";
 import { SubEditorOptions } from "./subEditorOptions";
 import { SubMergeField } from "./subMergeField";
+import { SubSenderOptions } from "./subSenderOptions";
 
 export class EmbeddedEditUrlRequest {
   /**
@@ -64,6 +65,10 @@ export class EmbeddedEditUrlRequest {
    * Whether this is a test, locked templates will only be available for editing if this is set to `true`. Defaults to `false`.
    */
   "testMode"?: boolean = false;
+  /**
+   * Controls which signer experience settings the sender can change and sets defaults for the signing experience. Omitted values inherit saved settings where available.
+   */
+  "senderOptions"?: SubSenderOptions;
 
   static discriminator: string | undefined = undefined;
 
@@ -117,6 +122,11 @@ export class EmbeddedEditUrlRequest {
       name: "testMode",
       baseName: "test_mode",
       type: "boolean",
+    },
+    {
+      name: "senderOptions",
+      baseName: "sender_options",
+      type: "SubSenderOptions",
     },
   ];
 

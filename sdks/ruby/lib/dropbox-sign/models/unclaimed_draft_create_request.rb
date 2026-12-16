@@ -117,6 +117,10 @@ module Dropbox::Sign
     # @return [Integer, nil]
     attr_accessor :expires_at
 
+    # Controls which signer experience settings the sender can change and sets defaults for the signing experience. Omitted values inherit saved settings where available.
+    # @return [SubSenderOptions]
+    attr_accessor :sender_options
+
     class EnumAttributeValidator
       attr_reader :datatype
       attr_reader :allowable_values
@@ -166,7 +170,8 @@ module Dropbox::Sign
         :'use_preexisting_fields' => :'use_preexisting_fields',
         :'use_text_tags' => :'use_text_tags',
         :'ignore_text_tags_extraction_errors' => :'ignore_text_tags_extraction_errors',
-        :'expires_at' => :'expires_at'
+        :'expires_at' => :'expires_at',
+        :'sender_options' => :'sender_options'
       }
     end
 
@@ -207,14 +212,15 @@ module Dropbox::Sign
         :'use_preexisting_fields' => :'Boolean',
         :'use_text_tags' => :'Boolean',
         :'ignore_text_tags_extraction_errors' => :'Boolean',
-        :'expires_at' => :'Integer'
+        :'expires_at' => :'Integer',
+        :'sender_options' => :'SubSenderOptions'
       }
     end
 
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
-        :'expires_at'
+        :'expires_at',
       ])
     end
 
@@ -402,6 +408,10 @@ module Dropbox::Sign
       if attributes.key?(:'expires_at')
         self.expires_at = attributes[:'expires_at']
       end
+
+      if attributes.key?(:'sender_options')
+        self.sender_options = attributes[:'sender_options']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -499,7 +509,8 @@ module Dropbox::Sign
           use_preexisting_fields == o.use_preexisting_fields &&
           use_text_tags == o.use_text_tags &&
           ignore_text_tags_extraction_errors == o.ignore_text_tags_extraction_errors &&
-          expires_at == o.expires_at
+          expires_at == o.expires_at &&
+          sender_options == o.sender_options
     end
 
     # @see the `==` method
@@ -511,7 +522,7 @@ module Dropbox::Sign
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [type, files, file_urls, allow_decline, attachments, cc_email_addresses, client_id, custom_fields, field_options, form_field_groups, form_field_rules, form_fields_per_document, hide_text_tags, message, metadata, show_progress_stepper, signers, signing_options, signing_redirect_url, subject, test_mode, use_preexisting_fields, use_text_tags, ignore_text_tags_extraction_errors, expires_at].hash
+      [type, files, file_urls, allow_decline, attachments, cc_email_addresses, client_id, custom_fields, field_options, form_field_groups, form_field_rules, form_fields_per_document, hide_text_tags, message, metadata, show_progress_stepper, signers, signing_options, signing_redirect_url, subject, test_mode, use_preexisting_fields, use_text_tags, ignore_text_tags_extraction_errors, expires_at, sender_options].hash
     end
 
     # Builds the object from hash

@@ -29,6 +29,7 @@ from dropbox_sign.models.sub_form_fields_per_document_base import (
     SubFormFieldsPerDocumentBase,
 )
 from dropbox_sign.models.sub_merge_field import SubMergeField
+from dropbox_sign.models.sub_sender_options import SubSenderOptions
 from dropbox_sign.models.sub_template_role import SubTemplateRole
 from typing import Optional, Set
 from typing_extensions import Self
@@ -113,6 +114,10 @@ class TemplateCreateRequest(BaseModel):
         default=False,
         description="Sent with a value of `true` to ignore the validation errors from text tags extraction. Defaults to `false`.",
     )
+    sender_options: Optional[SubSenderOptions] = Field(
+        default=None,
+        description="Controls which signer experience settings the sender can change and sets defaults for the signing experience. Omitted values inherit saved settings where available.",
+    )
     __properties: ClassVar[List[str]] = [
         "form_fields_per_document",
         "signer_roles",
@@ -133,6 +138,7 @@ class TemplateCreateRequest(BaseModel):
         "title",
         "use_preexisting_fields",
         "ignore_text_tags_extraction_errors",
+        "sender_options",
     ]
 
     model_config = ConfigDict(
@@ -248,6 +254,9 @@ class TemplateCreateRequest(BaseModel):
                     else None
                 )
             _dict["merge_fields"] = _items
+        # override the default output from pydantic by calling `to_dict()` of sender_options
+        if self.sender_options:
+            _dict["sender_options"] = self.sender_options.to_dict()
         return _dict
 
     @classmethod
@@ -331,6 +340,11 @@ class TemplateCreateRequest(BaseModel):
                     if obj.get("ignore_text_tags_extraction_errors") is not None
                     else False
                 ),
+                "sender_options": (
+                    SubSenderOptions.from_dict(obj["sender_options"])
+                    if obj.get("sender_options") is not None
+                    else None
+                ),
             }
         )
         return _obj
@@ -367,6 +381,7 @@ class TemplateCreateRequest(BaseModel):
             "title": "(str,)",
             "use_preexisting_fields": "(bool,)",
             "ignore_text_tags_extraction_errors": "(bool,)",
+            "sender_options": "(SubSenderOptions,)",
         }
 
     @classmethod

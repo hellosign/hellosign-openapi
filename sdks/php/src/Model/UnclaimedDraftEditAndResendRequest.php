@@ -65,6 +65,7 @@ class UnclaimedDraftEditAndResendRequest implements ModelInterface, ArrayAccess,
         'show_progress_stepper' => 'bool',
         'signing_redirect_url' => 'string',
         'test_mode' => 'bool',
+        'sender_options' => '\Dropbox\Sign\Model\SubSenderOptions',
     ];
 
     /**
@@ -83,6 +84,7 @@ class UnclaimedDraftEditAndResendRequest implements ModelInterface, ArrayAccess,
         'show_progress_stepper' => null,
         'signing_redirect_url' => null,
         'test_mode' => null,
+        'sender_options' => null,
     ];
 
     /**
@@ -99,6 +101,7 @@ class UnclaimedDraftEditAndResendRequest implements ModelInterface, ArrayAccess,
         'show_progress_stepper' => false,
         'signing_redirect_url' => false,
         'test_mode' => false,
+        'sender_options' => false,
     ];
 
     /**
@@ -187,6 +190,7 @@ class UnclaimedDraftEditAndResendRequest implements ModelInterface, ArrayAccess,
         'show_progress_stepper' => 'show_progress_stepper',
         'signing_redirect_url' => 'signing_redirect_url',
         'test_mode' => 'test_mode',
+        'sender_options' => 'sender_options',
     ];
 
     /**
@@ -203,6 +207,7 @@ class UnclaimedDraftEditAndResendRequest implements ModelInterface, ArrayAccess,
         'show_progress_stepper' => 'setShowProgressStepper',
         'signing_redirect_url' => 'setSigningRedirectUrl',
         'test_mode' => 'setTestMode',
+        'sender_options' => 'setSenderOptions',
     ];
 
     /**
@@ -219,6 +224,7 @@ class UnclaimedDraftEditAndResendRequest implements ModelInterface, ArrayAccess,
         'show_progress_stepper' => 'getShowProgressStepper',
         'signing_redirect_url' => 'getSigningRedirectUrl',
         'test_mode' => 'getTestMode',
+        'sender_options' => 'getSenderOptions',
     ];
 
     /**
@@ -285,6 +291,7 @@ class UnclaimedDraftEditAndResendRequest implements ModelInterface, ArrayAccess,
         $this->setIfExists('show_progress_stepper', $data ?? [], true);
         $this->setIfExists('signing_redirect_url', $data ?? [], null);
         $this->setIfExists('test_mode', $data ?? [], false);
+        $this->setIfExists('sender_options', $data ?? [], null);
     }
 
     /**
@@ -561,6 +568,33 @@ class UnclaimedDraftEditAndResendRequest implements ModelInterface, ArrayAccess,
             throw new InvalidArgumentException('non-nullable test_mode cannot be null');
         }
         $this->container['test_mode'] = $test_mode;
+
+        return $this;
+    }
+
+    /**
+     * Gets sender_options
+     *
+     * @return SubSenderOptions|null
+     */
+    public function getSenderOptions()
+    {
+        return $this->container['sender_options'];
+    }
+
+    /**
+     * Sets sender_options
+     *
+     * @param SubSenderOptions|null $sender_options Controls which signer experience settings the sender can change and sets defaults for the signing experience. Omitted values inherit saved settings where available.
+     *
+     * @return self
+     */
+    public function setSenderOptions(?SubSenderOptions $sender_options)
+    {
+        if (is_null($sender_options)) {
+            throw new InvalidArgumentException('non-nullable sender_options cannot be null');
+        }
+        $this->container['sender_options'] = $sender_options;
 
         return $this;
     }

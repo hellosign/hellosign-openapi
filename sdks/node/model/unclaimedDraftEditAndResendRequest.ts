@@ -24,6 +24,7 @@
 
 import { AttributeTypeMap, ObjectSerializer } from "./";
 import { SubEditorOptions } from "./subEditorOptions";
+import { SubSenderOptions } from "./subSenderOptions";
 
 export class UnclaimedDraftEditAndResendRequest {
   /**
@@ -55,6 +56,10 @@ export class UnclaimedDraftEditAndResendRequest {
    * Whether this is a test, the signature request created from this draft will not be legally binding if set to `true`. Defaults to `false`.
    */
   "testMode"?: boolean = false;
+  /**
+   * Controls which signer experience settings the sender can change and sets defaults for the signing experience. Omitted values inherit saved settings where available.
+   */
+  "senderOptions"?: SubSenderOptions;
 
   static discriminator: string | undefined = undefined;
 
@@ -98,6 +103,11 @@ export class UnclaimedDraftEditAndResendRequest {
       name: "testMode",
       baseName: "test_mode",
       type: "boolean",
+    },
+    {
+      name: "senderOptions",
+      baseName: "sender_options",
+      type: "SubSenderOptions",
     },
   ];
 

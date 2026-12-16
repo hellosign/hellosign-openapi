@@ -74,6 +74,7 @@ class TemplateResponse implements ModelInterface, ArrayAccess, JsonSerializable
         'named_form_fields' => '\Dropbox\Sign\Model\TemplateResponseDocumentFormFieldBase[]',
         'accounts' => '\Dropbox\Sign\Model\TemplateResponseAccount[]',
         'attachments' => '\Dropbox\Sign\Model\SignatureRequestResponseAttachment[]',
+        'sender_options' => '\Dropbox\Sign\Model\TemplateResponseSenderOptions',
     ];
 
     /**
@@ -100,6 +101,7 @@ class TemplateResponse implements ModelInterface, ArrayAccess, JsonSerializable
         'named_form_fields' => null,
         'accounts' => null,
         'attachments' => null,
+        'sender_options' => null,
     ];
 
     /**
@@ -124,6 +126,7 @@ class TemplateResponse implements ModelInterface, ArrayAccess, JsonSerializable
         'named_form_fields' => true,
         'accounts' => false,
         'attachments' => false,
+        'sender_options' => false,
     ];
 
     /**
@@ -220,6 +223,7 @@ class TemplateResponse implements ModelInterface, ArrayAccess, JsonSerializable
         'named_form_fields' => 'named_form_fields',
         'accounts' => 'accounts',
         'attachments' => 'attachments',
+        'sender_options' => 'sender_options',
     ];
 
     /**
@@ -244,6 +248,7 @@ class TemplateResponse implements ModelInterface, ArrayAccess, JsonSerializable
         'named_form_fields' => 'setNamedFormFields',
         'accounts' => 'setAccounts',
         'attachments' => 'setAttachments',
+        'sender_options' => 'setSenderOptions',
     ];
 
     /**
@@ -268,6 +273,7 @@ class TemplateResponse implements ModelInterface, ArrayAccess, JsonSerializable
         'named_form_fields' => 'getNamedFormFields',
         'accounts' => 'getAccounts',
         'attachments' => 'getAttachments',
+        'sender_options' => 'getSenderOptions',
     ];
 
     /**
@@ -342,6 +348,7 @@ class TemplateResponse implements ModelInterface, ArrayAccess, JsonSerializable
         $this->setIfExists('named_form_fields', $data ?? [], null);
         $this->setIfExists('accounts', $data ?? [], null);
         $this->setIfExists('attachments', $data ?? [], null);
+        $this->setIfExists('sender_options', $data ?? [], null);
     }
 
     /**
@@ -854,6 +861,33 @@ class TemplateResponse implements ModelInterface, ArrayAccess, JsonSerializable
             throw new InvalidArgumentException('non-nullable attachments cannot be null');
         }
         $this->container['attachments'] = $attachments;
+
+        return $this;
+    }
+
+    /**
+     * Gets sender_options
+     *
+     * @return TemplateResponseSenderOptions|null
+     */
+    public function getSenderOptions()
+    {
+        return $this->container['sender_options'];
+    }
+
+    /**
+     * Sets sender_options
+     *
+     * @param TemplateResponseSenderOptions|null $sender_options Controls which signer experience settings the sender can change and sets defaults for the signing experience. Omitted values inherit saved settings where available.
+     *
+     * @return self
+     */
+    public function setSenderOptions(?TemplateResponseSenderOptions $sender_options)
+    {
+        if (is_null($sender_options)) {
+            throw new InvalidArgumentException('non-nullable sender_options cannot be null');
+        }
+        $this->container['sender_options'] = $sender_options;
 
         return $this;
     }

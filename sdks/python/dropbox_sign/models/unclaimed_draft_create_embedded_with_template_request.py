@@ -25,6 +25,7 @@ from dropbox_sign.models.sub_cc import SubCC
 from dropbox_sign.models.sub_custom_field import SubCustomField
 from dropbox_sign.models.sub_editor_options import SubEditorOptions
 from dropbox_sign.models.sub_field_options import SubFieldOptions
+from dropbox_sign.models.sub_sender_options import SubSenderOptions
 from dropbox_sign.models.sub_signing_options import SubSigningOptions
 from dropbox_sign.models.sub_unclaimed_draft_template_signer import (
     SubUnclaimedDraftTemplateSigner,
@@ -152,6 +153,10 @@ class UnclaimedDraftCreateEmbeddedWithTemplateRequest(BaseModel):
         default=False,
         description="This allows the requester to specify whether the user is allowed to provide email addresses to CC when claiming the draft.",
     )
+    sender_options: Optional[SubSenderOptions] = Field(
+        default=None,
+        description="Controls which signer experience settings the sender can change and sets defaults for the signing experience. Omitted values inherit saved settings where available.",
+    )
     __properties: ClassVar[List[str]] = [
         "client_id",
         "requester_email_address",
@@ -183,6 +188,7 @@ class UnclaimedDraftCreateEmbeddedWithTemplateRequest(BaseModel):
         "title",
         "populate_auto_fill_fields",
         "allow_ccs",
+        "sender_options",
     ]
 
     model_config = ConfigDict(
@@ -268,6 +274,9 @@ class UnclaimedDraftCreateEmbeddedWithTemplateRequest(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of signing_options
         if self.signing_options:
             _dict["signing_options"] = self.signing_options.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of sender_options
+        if self.sender_options:
+            _dict["sender_options"] = self.sender_options.to_dict()
         return _dict
 
     @classmethod
@@ -386,6 +395,11 @@ class UnclaimedDraftCreateEmbeddedWithTemplateRequest(BaseModel):
                 "allow_ccs": (
                     obj.get("allow_ccs") if obj.get("allow_ccs") is not None else False
                 ),
+                "sender_options": (
+                    SubSenderOptions.from_dict(obj["sender_options"])
+                    if obj.get("sender_options") is not None
+                    else None
+                ),
             }
         )
         return _obj
@@ -433,6 +447,7 @@ class UnclaimedDraftCreateEmbeddedWithTemplateRequest(BaseModel):
             "title": "(str,)",
             "populate_auto_fill_fields": "(bool,)",
             "allow_ccs": "(bool,)",
+            "sender_options": "(SubSenderOptions,)",
         }
 
     @classmethod

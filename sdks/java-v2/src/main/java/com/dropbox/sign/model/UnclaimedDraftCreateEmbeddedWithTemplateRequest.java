@@ -20,6 +20,7 @@ import com.dropbox.sign.model.SubCC;
 import com.dropbox.sign.model.SubCustomField;
 import com.dropbox.sign.model.SubEditorOptions;
 import com.dropbox.sign.model.SubFieldOptions;
+import com.dropbox.sign.model.SubSenderOptions;
 import com.dropbox.sign.model.SubSigningOptions;
 import com.dropbox.sign.model.SubUnclaimedDraftTemplateSigner;
 import com.fasterxml.jackson.annotation.JsonInclude;
@@ -73,7 +74,8 @@ import com.dropbox.sign.ApiException;
   UnclaimedDraftCreateEmbeddedWithTemplateRequest.JSON_PROPERTY_TEST_MODE,
   UnclaimedDraftCreateEmbeddedWithTemplateRequest.JSON_PROPERTY_TITLE,
   UnclaimedDraftCreateEmbeddedWithTemplateRequest.JSON_PROPERTY_POPULATE_AUTO_FILL_FIELDS,
-  UnclaimedDraftCreateEmbeddedWithTemplateRequest.JSON_PROPERTY_ALLOW_CCS
+  UnclaimedDraftCreateEmbeddedWithTemplateRequest.JSON_PROPERTY_ALLOW_CCS,
+  UnclaimedDraftCreateEmbeddedWithTemplateRequest.JSON_PROPERTY_SENDER_OPTIONS
 })
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 @JsonIgnoreProperties(ignoreUnknown=true)
@@ -197,6 +199,10 @@ public class UnclaimedDraftCreateEmbeddedWithTemplateRequest {
   public static final String JSON_PROPERTY_ALLOW_CCS = "allow_ccs";
   @jakarta.annotation.Nullable
   private Boolean allowCcs = false;
+
+  public static final String JSON_PROPERTY_SENDER_OPTIONS = "sender_options";
+  @jakarta.annotation.Nullable
+  private SubSenderOptions senderOptions;
 
   public UnclaimedDraftCreateEmbeddedWithTemplateRequest() { 
   }
@@ -1022,6 +1028,31 @@ public class UnclaimedDraftCreateEmbeddedWithTemplateRequest {
   }
 
 
+  public UnclaimedDraftCreateEmbeddedWithTemplateRequest senderOptions(@jakarta.annotation.Nullable SubSenderOptions senderOptions) {
+    this.senderOptions = senderOptions;
+    return this;
+  }
+
+  /**
+   * Controls which signer experience settings the sender can change and sets defaults for the signing experience. Omitted values inherit saved settings where available.
+   * @return senderOptions
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_SENDER_OPTIONS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public SubSenderOptions getSenderOptions() {
+    return senderOptions;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_SENDER_OPTIONS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setSenderOptions(@jakarta.annotation.Nullable SubSenderOptions senderOptions) {
+    this.senderOptions = senderOptions;
+  }
+
+
   /**
    * Return true if this UnclaimedDraftCreateEmbeddedWithTemplateRequest object is equal to o.
    */
@@ -1063,12 +1094,13 @@ public class UnclaimedDraftCreateEmbeddedWithTemplateRequest {
         Objects.equals(this.testMode, unclaimedDraftCreateEmbeddedWithTemplateRequest.testMode) &&
         Objects.equals(this.title, unclaimedDraftCreateEmbeddedWithTemplateRequest.title) &&
         Objects.equals(this.populateAutoFillFields, unclaimedDraftCreateEmbeddedWithTemplateRequest.populateAutoFillFields) &&
-        Objects.equals(this.allowCcs, unclaimedDraftCreateEmbeddedWithTemplateRequest.allowCcs);
+        Objects.equals(this.allowCcs, unclaimedDraftCreateEmbeddedWithTemplateRequest.allowCcs) &&
+        Objects.equals(this.senderOptions, unclaimedDraftCreateEmbeddedWithTemplateRequest.senderOptions);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(clientId, requesterEmailAddress, templateIds, allowDecline, allowReassign, ccs, customFields, editorOptions, fieldOptions, files, fileUrls, forceSignerRoles, forceSubjectMessage, holdRequest, isForEmbeddedSigning, message, metadata, previewOnly, requestingRedirectUrl, showPreview, showProgressStepper, signers, signingOptions, signingRedirectUrl, skipMeNow, subject, testMode, title, populateAutoFillFields, allowCcs);
+    return Objects.hash(clientId, requesterEmailAddress, templateIds, allowDecline, allowReassign, ccs, customFields, editorOptions, fieldOptions, files, fileUrls, forceSignerRoles, forceSubjectMessage, holdRequest, isForEmbeddedSigning, message, metadata, previewOnly, requestingRedirectUrl, showPreview, showProgressStepper, signers, signingOptions, signingRedirectUrl, skipMeNow, subject, testMode, title, populateAutoFillFields, allowCcs, senderOptions);
   }
 
   @Override
@@ -1105,6 +1137,7 @@ public class UnclaimedDraftCreateEmbeddedWithTemplateRequest {
     sb.append("    title: ").append(toIndentedString(title)).append("\n");
     sb.append("    populateAutoFillFields: ").append(toIndentedString(populateAutoFillFields)).append("\n");
     sb.append("    allowCcs: ").append(toIndentedString(allowCcs)).append("\n");
+    sb.append("    senderOptions: ").append(toIndentedString(senderOptions)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -1681,6 +1714,25 @@ public class UnclaimedDraftCreateEmbeddedWithTemplateRequest {
         }
         else {
             map.put("allow_ccs", JSON.getDefault().getMapper().writeValueAsString(allowCcs));
+        }
+    }
+    if (senderOptions != null) {
+        if (isFileTypeOrListOfFiles(senderOptions)) {
+            fileTypeFound = true;
+        }
+
+        if (senderOptions.getClass().equals(java.io.File.class) ||
+            senderOptions.getClass().equals(Integer.class) ||
+            senderOptions.getClass().equals(String.class) ||
+            senderOptions.getClass().isEnum()) {
+            map.put("sender_options", senderOptions);
+        } else if (isListOfFile(senderOptions)) {
+            for(int i = 0; i< getListSize(senderOptions); i++) {
+                map.put("sender_options[" + i + "]", getFromList(senderOptions, i));
+            }
+        }
+        else {
+            map.put("sender_options", JSON.getDefault().getMapper().writeValueAsString(senderOptions));
         }
     }
     } catch (Exception e) {

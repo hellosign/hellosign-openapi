@@ -13957,6 +13957,7 @@ __export(api_exports, {
   SignatureRequestResponseSignatures: () => SignatureRequestResponseSignatures,
   SignatureRequestSendRequest: () => SignatureRequestSendRequest,
   SignatureRequestSendWithTemplateRequest: () => SignatureRequestSendWithTemplateRequest,
+  SignatureRequestSignerExperience: () => SignatureRequestSignerExperience,
   SignatureRequestUpdateRequest: () => SignatureRequestUpdateRequest,
   SubAttachment: () => SubAttachment,
   SubBulkSignerList: () => SubBulkSignerList,
@@ -13985,9 +13986,11 @@ __export(api_exports, {
   SubMergeField: () => SubMergeField,
   SubOAuth: () => SubOAuth,
   SubOptions: () => SubOptions,
+  SubSenderOptions: () => SubSenderOptions,
   SubSignatureRequestGroupedSigners: () => SubSignatureRequestGroupedSigners,
   SubSignatureRequestSigner: () => SubSignatureRequestSigner,
   SubSignatureRequestTemplateSigner: () => SubSignatureRequestTemplateSigner,
+  SubSignerExperience: () => SubSignerExperience,
   SubSigningOptions: () => SubSigningOptions,
   SubTeamResponse: () => SubTeamResponse,
   SubTemplateRole: () => SubTemplateRole,
@@ -14053,6 +14056,7 @@ __export(api_exports, {
   TemplateResponseDocumentStaticFieldSignature: () => TemplateResponseDocumentStaticFieldSignature,
   TemplateResponseDocumentStaticFieldText: () => TemplateResponseDocumentStaticFieldText,
   TemplateResponseFieldAvgTextLength: () => TemplateResponseFieldAvgTextLength,
+  TemplateResponseSenderOptions: () => TemplateResponseSenderOptions,
   TemplateResponseSignerRole: () => TemplateResponseSignerRole,
   TemplateUpdateFilesRequest: () => TemplateUpdateFilesRequest,
   TemplateUpdateFilesResponse: () => TemplateUpdateFilesResponse,
@@ -21243,6 +21247,11 @@ var EmbeddedEditUrlRequest = class _EmbeddedEditUrlRequest {
         name: "testMode",
         baseName: "test_mode",
         type: "boolean"
+      },
+      {
+        name: "senderOptions",
+        baseName: "sender_options",
+        type: "SubSenderOptions"
       }
     ];
   }
@@ -25269,6 +25278,41 @@ var SignatureRequestSendWithTemplateRequest = class _SignatureRequestSendWithTem
   }
 };
 
+// model/signatureRequestSignerExperience.ts
+var SignatureRequestSignerExperience = class _SignatureRequestSignerExperience {
+  static {
+    this.discriminator = void 0;
+  }
+  static {
+    this.attributeTypeMap = [
+      {
+        name: "formView",
+        baseName: "form_view",
+        type: "SignatureRequestSignerExperience.FormViewEnum"
+      }
+    ];
+  }
+  static getAttributeTypeMap() {
+    return _SignatureRequestSignerExperience.attributeTypeMap;
+  }
+  /** Attempt to instantiate and hydrate a new instance of this class */
+  static init(data) {
+    return ObjectSerializer.deserialize(
+      data,
+      "SignatureRequestSignerExperience"
+    );
+  }
+};
+((SignatureRequestSignerExperience2) => {
+  let FormViewEnum;
+  ((FormViewEnum2) => {
+    FormViewEnum2["Disabled"] = "disabled";
+    FormViewEnum2["Enabled"] = "enabled";
+    FormViewEnum2["EnabledByDefault"] = "enabled_by_default";
+    FormViewEnum2["Forced"] = "forced";
+  })(FormViewEnum = SignatureRequestSignerExperience2.FormViewEnum || (SignatureRequestSignerExperience2.FormViewEnum = {}));
+})(SignatureRequestSignerExperience || (SignatureRequestSignerExperience = {}));
+
 // model/signatureRequestUpdateRequest.ts
 var SignatureRequestUpdateRequest = class _SignatureRequestUpdateRequest {
   static {
@@ -26566,6 +26610,42 @@ var SubOptions = class _SubOptions {
   }
 };
 
+// model/subSenderOptions.ts
+var SubSenderOptions = class _SubSenderOptions {
+  static {
+    this.discriminator = void 0;
+  }
+  static {
+    this.attributeTypeMap = [
+      {
+        name: "signerExperienceControl",
+        baseName: "signer_experience_control",
+        type: "SubSenderOptions.SignerExperienceControlEnum"
+      },
+      {
+        name: "signerExperience",
+        baseName: "signer_experience",
+        type: "SubSignerExperience"
+      }
+    ];
+  }
+  static getAttributeTypeMap() {
+    return _SubSenderOptions.attributeTypeMap;
+  }
+  /** Attempt to instantiate and hydrate a new instance of this class */
+  static init(data) {
+    return ObjectSerializer.deserialize(data, "SubSenderOptions");
+  }
+};
+((SubSenderOptions2) => {
+  let SignerExperienceControlEnum;
+  ((SignerExperienceControlEnum2) => {
+    SignerExperienceControlEnum2["Editable"] = "editable";
+    SignerExperienceControlEnum2["Readonly"] = "readonly";
+    SignerExperienceControlEnum2["Hidden"] = "hidden";
+  })(SignerExperienceControlEnum = SubSenderOptions2.SignerExperienceControlEnum || (SubSenderOptions2.SignerExperienceControlEnum = {}));
+})(SubSenderOptions || (SubSenderOptions = {}));
+
 // model/subSignatureRequestGroupedSigners.ts
 var SubSignatureRequestGroupedSigners = class _SubSignatureRequestGroupedSigners {
   static {
@@ -26714,6 +26794,38 @@ var SubSignatureRequestTemplateSigner = class _SubSignatureRequestTemplateSigner
     SmsPhoneNumberTypeEnum2["Delivery"] = "delivery";
   })(SmsPhoneNumberTypeEnum = SubSignatureRequestTemplateSigner2.SmsPhoneNumberTypeEnum || (SubSignatureRequestTemplateSigner2.SmsPhoneNumberTypeEnum = {}));
 })(SubSignatureRequestTemplateSigner || (SubSignatureRequestTemplateSigner = {}));
+
+// model/subSignerExperience.ts
+var SubSignerExperience = class _SubSignerExperience {
+  static {
+    this.discriminator = void 0;
+  }
+  static {
+    this.attributeTypeMap = [
+      {
+        name: "formView",
+        baseName: "form_view",
+        type: "SubSignerExperience.FormViewEnum"
+      }
+    ];
+  }
+  static getAttributeTypeMap() {
+    return _SubSignerExperience.attributeTypeMap;
+  }
+  /** Attempt to instantiate and hydrate a new instance of this class */
+  static init(data) {
+    return ObjectSerializer.deserialize(data, "SubSignerExperience");
+  }
+};
+((SubSignerExperience2) => {
+  let FormViewEnum;
+  ((FormViewEnum2) => {
+    FormViewEnum2["Disabled"] = "disabled";
+    FormViewEnum2["Enabled"] = "enabled";
+    FormViewEnum2["EnabledByDefault"] = "enabled_by_default";
+    FormViewEnum2["Forced"] = "forced";
+  })(FormViewEnum = SubSignerExperience2.FormViewEnum || (SubSignerExperience2.FormViewEnum = {}));
+})(SubSignerExperience || (SubSignerExperience = {}));
 
 // model/subSigningOptions.ts
 var SubSigningOptions = class _SubSigningOptions {
@@ -28005,6 +28117,11 @@ var TemplateCreateEmbeddedDraftRequest = class _TemplateCreateEmbeddedDraftReque
         name: "ignoreTextTagsExtractionErrors",
         baseName: "ignore_text_tags_extraction_errors",
         type: "boolean"
+      },
+      {
+        name: "senderOptions",
+        baseName: "sender_options",
+        type: "SubSenderOptions"
       }
     ];
   }
@@ -28211,6 +28328,11 @@ var TemplateCreateRequest = class _TemplateCreateRequest {
         name: "ignoreTextTagsExtractionErrors",
         baseName: "ignore_text_tags_extraction_errors",
         type: "boolean"
+      },
+      {
+        name: "senderOptions",
+        baseName: "sender_options",
+        type: "SubSenderOptions"
       }
     ];
   }
@@ -28449,6 +28571,11 @@ var TemplateResponse = class _TemplateResponse {
         name: "attachments",
         baseName: "attachments",
         type: "Array<SignatureRequestResponseAttachment>"
+      },
+      {
+        name: "senderOptions",
+        baseName: "sender_options",
+        type: "TemplateResponseSenderOptions"
       }
     ];
   }
@@ -29705,6 +29832,42 @@ var TemplateResponseFieldAvgTextLength = class _TemplateResponseFieldAvgTextLeng
   }
 };
 
+// model/templateResponseSenderOptions.ts
+var TemplateResponseSenderOptions = class _TemplateResponseSenderOptions {
+  static {
+    this.discriminator = void 0;
+  }
+  static {
+    this.attributeTypeMap = [
+      {
+        name: "signerExperienceControl",
+        baseName: "signer_experience_control",
+        type: "TemplateResponseSenderOptions.SignerExperienceControlEnum"
+      },
+      {
+        name: "signerExperience",
+        baseName: "signer_experience",
+        type: "SignatureRequestSignerExperience"
+      }
+    ];
+  }
+  static getAttributeTypeMap() {
+    return _TemplateResponseSenderOptions.attributeTypeMap;
+  }
+  /** Attempt to instantiate and hydrate a new instance of this class */
+  static init(data) {
+    return ObjectSerializer.deserialize(data, "TemplateResponseSenderOptions");
+  }
+};
+((TemplateResponseSenderOptions2) => {
+  let SignerExperienceControlEnum;
+  ((SignerExperienceControlEnum2) => {
+    SignerExperienceControlEnum2["Editable"] = "editable";
+    SignerExperienceControlEnum2["Readonly"] = "readonly";
+    SignerExperienceControlEnum2["Hidden"] = "hidden";
+  })(SignerExperienceControlEnum = TemplateResponseSenderOptions2.SignerExperienceControlEnum || (TemplateResponseSenderOptions2.SignerExperienceControlEnum = {}));
+})(TemplateResponseSenderOptions || (TemplateResponseSenderOptions = {}));
+
 // model/templateResponseSignerRole.ts
 var TemplateResponseSignerRole = class _TemplateResponseSignerRole {
   static {
@@ -30098,6 +30261,11 @@ var UnclaimedDraftCreateEmbeddedRequest = class _UnclaimedDraftCreateEmbeddedReq
         name: "expiresAt",
         baseName: "expires_at",
         type: "number"
+      },
+      {
+        name: "senderOptions",
+        baseName: "sender_options",
+        type: "SubSenderOptions"
       }
     ];
   }
@@ -30330,6 +30498,11 @@ var UnclaimedDraftCreateEmbeddedWithTemplateRequest = class _UnclaimedDraftCreat
         name: "allowCcs",
         baseName: "allow_ccs",
         type: "boolean"
+      },
+      {
+        name: "senderOptions",
+        baseName: "sender_options",
+        type: "SubSenderOptions"
       }
     ];
   }
@@ -30506,6 +30679,11 @@ var UnclaimedDraftCreateRequest = class _UnclaimedDraftCreateRequest {
         name: "expiresAt",
         baseName: "expires_at",
         type: "number"
+      },
+      {
+        name: "senderOptions",
+        baseName: "sender_options",
+        type: "SubSenderOptions"
       }
     ];
   }
@@ -30609,6 +30787,11 @@ var UnclaimedDraftEditAndResendRequest = class _UnclaimedDraftEditAndResendReque
         name: "testMode",
         baseName: "test_mode",
         type: "boolean"
+      },
+      {
+        name: "senderOptions",
+        baseName: "sender_options",
+        type: "SubSenderOptions"
       }
     ];
   }
@@ -30719,6 +30902,7 @@ var enumsMap = {
   "SettingResponse.TypeEnum": SettingResponse.TypeEnum,
   SignatureRequestResponseCustomFieldTypeEnum,
   SignatureRequestResponseDataTypeEnum,
+  "SignatureRequestSignerExperience.FormViewEnum": SignatureRequestSignerExperience.FormViewEnum,
   "SubFieldOptions.DateFormatEnum": SubFieldOptions.DateFormatEnum,
   "SubFormFieldRuleAction.TypeEnum": SubFormFieldRuleAction.TypeEnum,
   "SubFormFieldRuleTrigger.OperatorEnum": SubFormFieldRuleTrigger.OperatorEnum,
@@ -30732,14 +30916,17 @@ var enumsMap = {
   SubFormFieldsPerDocumentTypeEnum,
   "SubMergeField.TypeEnum": SubMergeField.TypeEnum,
   "SubOAuth.ScopesEnum": SubOAuth.ScopesEnum,
+  "SubSenderOptions.SignerExperienceControlEnum": SubSenderOptions.SignerExperienceControlEnum,
   "SubSignatureRequestSigner.SmsPhoneNumberTypeEnum": SubSignatureRequestSigner.SmsPhoneNumberTypeEnum,
   "SubSignatureRequestTemplateSigner.SmsPhoneNumberTypeEnum": SubSignatureRequestTemplateSigner.SmsPhoneNumberTypeEnum,
+  "SubSignerExperience.FormViewEnum": SubSignerExperience.FormViewEnum,
   "SubSigningOptions.DefaultTypeEnum": SubSigningOptions.DefaultTypeEnum,
   "SubWhiteLabelingOptions.LegalVersionEnum": SubWhiteLabelingOptions.LegalVersionEnum,
   "TeamAddMemberRequest.RoleEnum": TeamAddMemberRequest.RoleEnum,
   "TeamRemoveMemberRequest.NewRoleEnum": TeamRemoveMemberRequest.NewRoleEnum,
   TeamSettingLock,
   "TemplateResponseDocumentFormFieldText.ValidationTypeEnum": TemplateResponseDocumentFormFieldText.ValidationTypeEnum,
+  "TemplateResponseSenderOptions.SignerExperienceControlEnum": TemplateResponseSenderOptions.SignerExperienceControlEnum,
   "UnclaimedDraftCreateEmbeddedRequest.TypeEnum": UnclaimedDraftCreateEmbeddedRequest.TypeEnum,
   "UnclaimedDraftCreateRequest.TypeEnum": UnclaimedDraftCreateRequest.TypeEnum
 };
@@ -30838,6 +31025,7 @@ var typeMap = {
   SignatureRequestResponseSignatures,
   SignatureRequestSendRequest,
   SignatureRequestSendWithTemplateRequest,
+  SignatureRequestSignerExperience,
   SignatureRequestUpdateRequest,
   SubAttachment,
   SubBulkSignerList,
@@ -30864,9 +31052,11 @@ var typeMap = {
   SubMergeField,
   SubOAuth,
   SubOptions,
+  SubSenderOptions,
   SubSignatureRequestGroupedSigners,
   SubSignatureRequestSigner,
   SubSignatureRequestTemplateSigner,
+  SubSignerExperience,
   SubSigningOptions,
   SubTeamResponse,
   SubTemplateRole,
@@ -30929,6 +31119,7 @@ var typeMap = {
   TemplateResponseDocumentStaticFieldSignature,
   TemplateResponseDocumentStaticFieldText,
   TemplateResponseFieldAvgTextLength,
+  TemplateResponseSenderOptions,
   TemplateResponseSignerRole,
   TemplateUpdateFilesRequest,
   TemplateUpdateFilesResponse,
@@ -41125,6 +41316,7 @@ var APIS = [
   SignatureRequestResponseSignatures,
   SignatureRequestSendRequest,
   SignatureRequestSendWithTemplateRequest,
+  SignatureRequestSignerExperience,
   SignatureRequestUpdateRequest,
   SubAttachment,
   SubBulkSignerList,
@@ -41153,9 +41345,11 @@ var APIS = [
   SubMergeField,
   SubOAuth,
   SubOptions,
+  SubSenderOptions,
   SubSignatureRequestGroupedSigners,
   SubSignatureRequestSigner,
   SubSignatureRequestTemplateSigner,
+  SubSignerExperience,
   SubSigningOptions,
   SubTeamResponse,
   SubTemplateRole,
@@ -41221,6 +41415,7 @@ var APIS = [
   TemplateResponseDocumentStaticFieldSignature,
   TemplateResponseDocumentStaticFieldText,
   TemplateResponseFieldAvgTextLength,
+  TemplateResponseSenderOptions,
   TemplateResponseSignerRole,
   TemplateUpdateFilesRequest,
   TemplateUpdateFilesResponse,

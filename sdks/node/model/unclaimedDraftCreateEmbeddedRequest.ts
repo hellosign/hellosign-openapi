@@ -30,6 +30,7 @@ import { SubFieldOptions } from "./subFieldOptions";
 import { SubFormFieldGroup } from "./subFormFieldGroup";
 import { SubFormFieldRule } from "./subFormFieldRule";
 import { SubFormFieldsPerDocumentBase } from "./subFormFieldsPerDocumentBase";
+import { SubSenderOptions } from "./subSenderOptions";
 import { SubSigningOptions } from "./subSigningOptions";
 import { SubUnclaimedDraftSigner } from "./subUnclaimedDraftSigner";
 
@@ -177,6 +178,10 @@ export class UnclaimedDraftCreateEmbeddedRequest {
    * When the signature request will expire. Unsigned signatures will be moved to the expired status, and no longer signable. See [Signature Request Expiration Date](https://developers.hellosign.com/docs/signature-request/expiration/) for details.  **NOTE:** This does not correspond to the **expires_at** returned in the response.
    */
   "expiresAt"?: number | null;
+  /**
+   * Controls which signer experience settings the sender can change and sets defaults for the signing experience. Omitted values inherit saved settings where available.
+   */
+  "senderOptions"?: SubSenderOptions;
 
   static discriminator: string | undefined = undefined;
 
@@ -365,6 +370,11 @@ export class UnclaimedDraftCreateEmbeddedRequest {
       name: "expiresAt",
       baseName: "expires_at",
       type: "number",
+    },
+    {
+      name: "senderOptions",
+      baseName: "sender_options",
+      type: "SubSenderOptions",
     },
   ];
 
