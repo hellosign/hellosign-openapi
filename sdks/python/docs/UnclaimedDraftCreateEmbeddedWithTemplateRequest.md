@@ -35,6 +35,7 @@ Name | Type | Description | Notes
 | `title` | ```str``` |  The title you want to assign to the SignatureRequest.  |  |
 | `populate_auto_fill_fields` | ```bool``` |  Controls whether [auto fill fields](https://faq.hellosign.com/hc/en-us/articles/360051467511-Auto-Fill-Fields) can automatically populate a signer&#39;s information during signing.<br><br>**NOTE:** Keep your signer&#39;s information safe by ensuring that the _signer on your signature request is the intended party_ before using this feature.  |  [default to False] |
 | `allow_ccs` | ```bool``` |  This allows the requester to specify whether the user is allowed to provide email addresses to CC when claiming the draft.  |  [default to False] |
+| `sender_options` | [```SubSenderOptions```](SubSenderOptions.md) |  Controls which signer experience settings the sender can change and sets defaults for the signing experience. Omitted values inherit saved settings where available.  |  |
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

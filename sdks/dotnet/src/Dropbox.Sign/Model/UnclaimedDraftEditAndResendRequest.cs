@@ -49,7 +49,8 @@ namespace Dropbox.Sign.Model
         /// <param name="showProgressStepper">When only one step remains in the signature request process and this parameter is set to &#x60;false&#x60; then the progress stepper will be hidden. (default to true).</param>
         /// <param name="signingRedirectUrl">The URL you want signers redirected to after they successfully sign..</param>
         /// <param name="testMode">Whether this is a test, the signature request created from this draft will not be legally binding if set to &#x60;true&#x60;. Defaults to &#x60;false&#x60;. (default to false).</param>
-        public UnclaimedDraftEditAndResendRequest(string clientId = default(string), SubEditorOptions editorOptions = default(SubEditorOptions), bool isForEmbeddedSigning = default(bool), string requesterEmailAddress = default(string), string requestingRedirectUrl = default(string), bool showProgressStepper = true, string signingRedirectUrl = default(string), bool testMode = false)
+        /// <param name="senderOptions">Controls which signer experience settings the sender can change and sets defaults for the signing experience. Omitted values inherit saved settings where available..</param>
+        public UnclaimedDraftEditAndResendRequest(string clientId = default(string), SubEditorOptions editorOptions = default(SubEditorOptions), bool isForEmbeddedSigning = default(bool), string requesterEmailAddress = default(string), string requestingRedirectUrl = default(string), bool showProgressStepper = true, string signingRedirectUrl = default(string), bool testMode = false, SubSenderOptions senderOptions = default(SubSenderOptions))
         {
 
             // to ensure "clientId" is required (not null)
@@ -65,6 +66,7 @@ namespace Dropbox.Sign.Model
             this.ShowProgressStepper = showProgressStepper;
             this.SigningRedirectUrl = signingRedirectUrl;
             this.TestMode = testMode;
+            this.SenderOptions = senderOptions;
         }
 
         /// <summary>
@@ -139,6 +141,13 @@ namespace Dropbox.Sign.Model
         public bool TestMode { get; set; }
 
         /// <summary>
+        /// Controls which signer experience settings the sender can change and sets defaults for the signing experience. Omitted values inherit saved settings where available.
+        /// </summary>
+        /// <value>Controls which signer experience settings the sender can change and sets defaults for the signing experience. Omitted values inherit saved settings where available.</value>
+        [DataMember(Name = "sender_options", EmitDefaultValue = true)]
+        public SubSenderOptions SenderOptions { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -154,6 +163,7 @@ namespace Dropbox.Sign.Model
             sb.Append("  ShowProgressStepper: ").Append(ShowProgressStepper).Append("\n");
             sb.Append("  SigningRedirectUrl: ").Append(SigningRedirectUrl).Append("\n");
             sb.Append("  TestMode: ").Append(TestMode).Append("\n");
+            sb.Append("  SenderOptions: ").Append(SenderOptions).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -225,6 +235,11 @@ namespace Dropbox.Sign.Model
                 (
                     this.TestMode == input.TestMode ||
                     this.TestMode.Equals(input.TestMode)
+                ) &&
+                (
+                    this.SenderOptions == input.SenderOptions ||
+                    (this.SenderOptions != null &&
+                    this.SenderOptions.Equals(input.SenderOptions))
                 );
         }
 
@@ -260,6 +275,10 @@ namespace Dropbox.Sign.Model
                     hashCode = (hashCode * 59) + this.SigningRedirectUrl.GetHashCode();
                 }
                 hashCode = (hashCode * 59) + this.TestMode.GetHashCode();
+                if (this.SenderOptions != null)
+                {
+                    hashCode = (hashCode * 59) + this.SenderOptions.GetHashCode();
+                }
                 return hashCode;
             }
         }
@@ -331,6 +350,13 @@ namespace Dropbox.Sign.Model
                 Property = "TestMode",
                 Type = "bool",
                 Value = TestMode,
+            });
+            types.Add(new OpenApiType()
+            {
+                Name = "sender_options",
+                Property = "SenderOptions",
+                Type = "SubSenderOptions",
+                Value = SenderOptions,
             });
 
             return types;

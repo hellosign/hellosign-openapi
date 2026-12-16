@@ -96,6 +96,7 @@ class UnclaimedDraftCreateEmbeddedRequest implements ModelInterface, ArrayAccess
         'ignore_text_tags_extraction_errors' => 'bool',
         'populate_auto_fill_fields' => 'bool',
         'expires_at' => 'int',
+        'sender_options' => '\Dropbox\Sign\Model\SubSenderOptions',
     ];
 
     /**
@@ -143,6 +144,7 @@ class UnclaimedDraftCreateEmbeddedRequest implements ModelInterface, ArrayAccess
         'ignore_text_tags_extraction_errors' => null,
         'populate_auto_fill_fields' => null,
         'expires_at' => null,
+        'sender_options' => null,
     ];
 
     /**
@@ -188,6 +190,7 @@ class UnclaimedDraftCreateEmbeddedRequest implements ModelInterface, ArrayAccess
         'ignore_text_tags_extraction_errors' => false,
         'populate_auto_fill_fields' => false,
         'expires_at' => true,
+        'sender_options' => false,
     ];
 
     /**
@@ -305,6 +308,7 @@ class UnclaimedDraftCreateEmbeddedRequest implements ModelInterface, ArrayAccess
         'ignore_text_tags_extraction_errors' => 'ignore_text_tags_extraction_errors',
         'populate_auto_fill_fields' => 'populate_auto_fill_fields',
         'expires_at' => 'expires_at',
+        'sender_options' => 'sender_options',
     ];
 
     /**
@@ -350,6 +354,7 @@ class UnclaimedDraftCreateEmbeddedRequest implements ModelInterface, ArrayAccess
         'ignore_text_tags_extraction_errors' => 'setIgnoreTextTagsExtractionErrors',
         'populate_auto_fill_fields' => 'setPopulateAutoFillFields',
         'expires_at' => 'setExpiresAt',
+        'sender_options' => 'setSenderOptions',
     ];
 
     /**
@@ -395,6 +400,7 @@ class UnclaimedDraftCreateEmbeddedRequest implements ModelInterface, ArrayAccess
         'ignore_text_tags_extraction_errors' => 'getIgnoreTextTagsExtractionErrors',
         'populate_auto_fill_fields' => 'getPopulateAutoFillFields',
         'expires_at' => 'getExpiresAt',
+        'sender_options' => 'getSenderOptions',
     ];
 
     /**
@@ -506,6 +512,7 @@ class UnclaimedDraftCreateEmbeddedRequest implements ModelInterface, ArrayAccess
         $this->setIfExists('ignore_text_tags_extraction_errors', $data ?? [], false);
         $this->setIfExists('populate_auto_fill_fields', $data ?? [], false);
         $this->setIfExists('expires_at', $data ?? [], null);
+        $this->setIfExists('sender_options', $data ?? [], null);
     }
 
     /**
@@ -1611,6 +1618,33 @@ class UnclaimedDraftCreateEmbeddedRequest implements ModelInterface, ArrayAccess
             }
         }
         $this->container['expires_at'] = $expires_at;
+
+        return $this;
+    }
+
+    /**
+     * Gets sender_options
+     *
+     * @return SubSenderOptions|null
+     */
+    public function getSenderOptions()
+    {
+        return $this->container['sender_options'];
+    }
+
+    /**
+     * Sets sender_options
+     *
+     * @param SubSenderOptions|null $sender_options Controls which signer experience settings the sender can change and sets defaults for the signing experience. Omitted values inherit saved settings where available.
+     *
+     * @return self
+     */
+    public function setSenderOptions(?SubSenderOptions $sender_options)
+    {
+        if (is_null($sender_options)) {
+            throw new InvalidArgumentException('non-nullable sender_options cannot be null');
+        }
+        $this->container['sender_options'] = $sender_options;
 
         return $this;
     }

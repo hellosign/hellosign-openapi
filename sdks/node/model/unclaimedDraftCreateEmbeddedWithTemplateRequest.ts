@@ -27,6 +27,7 @@ import { SubCC } from "./subCC";
 import { SubCustomField } from "./subCustomField";
 import { SubEditorOptions } from "./subEditorOptions";
 import { SubFieldOptions } from "./subFieldOptions";
+import { SubSenderOptions } from "./subSenderOptions";
 import { SubSigningOptions } from "./subSigningOptions";
 import { SubUnclaimedDraftTemplateSigner } from "./subUnclaimedDraftTemplateSigner";
 
@@ -142,6 +143,10 @@ export class UnclaimedDraftCreateEmbeddedWithTemplateRequest {
    * This allows the requester to specify whether the user is allowed to provide email addresses to CC when claiming the draft.
    */
   "allowCcs"?: boolean = false;
+  /**
+   * Controls which signer experience settings the sender can change and sets defaults for the signing experience. Omitted values inherit saved settings where available.
+   */
+  "senderOptions"?: SubSenderOptions;
 
   static discriminator: string | undefined = undefined;
 
@@ -295,6 +300,11 @@ export class UnclaimedDraftCreateEmbeddedWithTemplateRequest {
       name: "allowCcs",
       baseName: "allow_ccs",
       type: "boolean",
+    },
+    {
+      name: "senderOptions",
+      baseName: "sender_options",
+      type: "SubSenderOptions",
     },
   ];
 

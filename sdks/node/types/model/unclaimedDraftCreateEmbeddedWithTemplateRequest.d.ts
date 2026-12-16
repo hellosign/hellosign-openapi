@@ -3,6 +3,7 @@ import { SubCC } from "./subCC";
 import { SubCustomField } from "./subCustomField";
 import { SubEditorOptions } from "./subEditorOptions";
 import { SubFieldOptions } from "./subFieldOptions";
+import { SubSenderOptions } from "./subSenderOptions";
 import { SubSigningOptions } from "./subSigningOptions";
 import { SubUnclaimedDraftTemplateSigner } from "./subUnclaimedDraftTemplateSigner";
 export declare class UnclaimedDraftCreateEmbeddedWithTemplateRequest {
@@ -38,6 +39,7 @@ export declare class UnclaimedDraftCreateEmbeddedWithTemplateRequest {
     "title"?: string;
     "populateAutoFillFields"?: boolean;
     "allowCcs"?: boolean;
+    "senderOptions"?: SubSenderOptions;
     static discriminator: string | undefined;
     static attributeTypeMap: AttributeTypeMap;
     static getAttributeTypeMap(): AttributeTypeMap;

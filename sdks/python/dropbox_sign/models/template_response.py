@@ -32,6 +32,9 @@ from dropbox_sign.models.template_response_document_custom_field_base import (
 from dropbox_sign.models.template_response_document_form_field_base import (
     TemplateResponseDocumentFormFieldBase,
 )
+from dropbox_sign.models.template_response_sender_options import (
+    TemplateResponseSenderOptions,
+)
 from dropbox_sign.models.template_response_signer_role import TemplateResponseSignerRole
 from typing import Optional, Set
 from typing_extensions import Self
@@ -105,6 +108,10 @@ class TemplateResponse(BaseModel):
     attachments: Optional[List[SignatureRequestResponseAttachment]] = Field(
         default=None, description="Signer attachments."
     )
+    sender_options: Optional[TemplateResponseSenderOptions] = Field(
+        default=None,
+        description="Controls which signer experience settings the sender can change and sets defaults for the signing experience. Omitted values inherit saved settings where available.",
+    )
     __properties: ClassVar[List[str]] = [
         "template_id",
         "title",
@@ -122,6 +129,7 @@ class TemplateResponse(BaseModel):
         "named_form_fields",
         "accounts",
         "attachments",
+        "sender_options",
     ]
 
     model_config = ConfigDict(
@@ -238,6 +246,9 @@ class TemplateResponse(BaseModel):
                     else None
                 )
             _dict["attachments"] = _items
+        # override the default output from pydantic by calling `to_dict()` of sender_options
+        if self.sender_options:
+            _dict["sender_options"] = self.sender_options.to_dict()
         return _dict
 
     @classmethod
@@ -316,6 +327,11 @@ class TemplateResponse(BaseModel):
                     if obj.get("attachments") is not None
                     else None
                 ),
+                "sender_options": (
+                    TemplateResponseSenderOptions.from_dict(obj["sender_options"])
+                    if obj.get("sender_options") is not None
+                    else None
+                ),
             }
         )
         return _obj
@@ -349,6 +365,7 @@ class TemplateResponse(BaseModel):
             "named_form_fields": "(List[TemplateResponseDocumentFormFieldBase],)",
             "accounts": "(List[TemplateResponseAccount],)",
             "attachments": "(List[SignatureRequestResponseAttachment],)",
+            "sender_options": "(TemplateResponseSenderOptions,)",
         }
 
     @classmethod

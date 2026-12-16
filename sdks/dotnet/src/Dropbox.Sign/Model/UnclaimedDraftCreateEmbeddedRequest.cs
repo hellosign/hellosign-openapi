@@ -105,7 +105,8 @@ namespace Dropbox.Sign.Model
         /// <param name="ignoreTextTagsExtractionErrors">Sent with a value of &#x60;true&#x60; to ignore the validation errors from text tags extraction. Defaults to &#x60;false&#x60;. (default to false).</param>
         /// <param name="populateAutoFillFields">Controls whether [auto fill fields](https://faq.hellosign.com/hc/en-us/articles/360051467511-Auto-Fill-Fields) can automatically populate a signer&#39;s information during signing.  **NOTE:** Keep your signer&#39;s information safe by ensuring that the _signer on your signature request is the intended party_ before using this feature. (default to false).</param>
         /// <param name="expiresAt">When the signature request will expire. Unsigned signatures will be moved to the expired status, and no longer signable. See [Signature Request Expiration Date](https://developers.hellosign.com/docs/signature-request/expiration/) for details.  **NOTE:** This does not correspond to the **expires_at** returned in the response..</param>
-        public UnclaimedDraftCreateEmbeddedRequest(List<System.IO.Stream> files = default(List<System.IO.Stream>), List<string> fileUrls = default(List<string>), bool allowCcs = true, bool allowDecline = false, bool allowReassign = false, List<SubAttachment> attachments = default(List<SubAttachment>), List<string> ccEmailAddresses = default(List<string>), string clientId = default(string), List<SubCustomField> customFields = default(List<SubCustomField>), SubEditorOptions editorOptions = default(SubEditorOptions), SubFieldOptions fieldOptions = default(SubFieldOptions), bool forceSignerPage = false, bool forceSubjectMessage = false, List<SubFormFieldGroup> formFieldGroups = default(List<SubFormFieldGroup>), List<SubFormFieldRule> formFieldRules = default(List<SubFormFieldRule>), List<SubFormFieldsPerDocumentBase> formFieldsPerDocument = default(List<SubFormFieldsPerDocumentBase>), bool hideTextTags = false, bool holdRequest = false, bool isForEmbeddedSigning = false, string message = default(string), Dictionary<string, Object> metadata = default(Dictionary<string, Object>), string requesterEmailAddress = default(string), string requestingRedirectUrl = default(string), bool showPreview = default(bool), bool showProgressStepper = true, List<SubUnclaimedDraftSigner> signers = default(List<SubUnclaimedDraftSigner>), SubSigningOptions signingOptions = default(SubSigningOptions), string signingRedirectUrl = default(string), bool skipMeNow = false, string subject = default(string), bool testMode = false, TypeEnum? type = TypeEnum.RequestSignature, bool usePreexistingFields = false, bool useTextTags = false, bool ignoreTextTagsExtractionErrors = false, bool populateAutoFillFields = false, int? expiresAt = default(int?))
+        /// <param name="senderOptions">Controls which signer experience settings the sender can change and sets defaults for the signing experience. Omitted values inherit saved settings where available..</param>
+        public UnclaimedDraftCreateEmbeddedRequest(List<System.IO.Stream> files = default(List<System.IO.Stream>), List<string> fileUrls = default(List<string>), bool allowCcs = true, bool allowDecline = false, bool allowReassign = false, List<SubAttachment> attachments = default(List<SubAttachment>), List<string> ccEmailAddresses = default(List<string>), string clientId = default(string), List<SubCustomField> customFields = default(List<SubCustomField>), SubEditorOptions editorOptions = default(SubEditorOptions), SubFieldOptions fieldOptions = default(SubFieldOptions), bool forceSignerPage = false, bool forceSubjectMessage = false, List<SubFormFieldGroup> formFieldGroups = default(List<SubFormFieldGroup>), List<SubFormFieldRule> formFieldRules = default(List<SubFormFieldRule>), List<SubFormFieldsPerDocumentBase> formFieldsPerDocument = default(List<SubFormFieldsPerDocumentBase>), bool hideTextTags = false, bool holdRequest = false, bool isForEmbeddedSigning = false, string message = default(string), Dictionary<string, Object> metadata = default(Dictionary<string, Object>), string requesterEmailAddress = default(string), string requestingRedirectUrl = default(string), bool showPreview = default(bool), bool showProgressStepper = true, List<SubUnclaimedDraftSigner> signers = default(List<SubUnclaimedDraftSigner>), SubSigningOptions signingOptions = default(SubSigningOptions), string signingRedirectUrl = default(string), bool skipMeNow = false, string subject = default(string), bool testMode = false, TypeEnum? type = TypeEnum.RequestSignature, bool usePreexistingFields = false, bool useTextTags = false, bool ignoreTextTagsExtractionErrors = false, bool populateAutoFillFields = false, int? expiresAt = default(int?), SubSenderOptions senderOptions = default(SubSenderOptions))
         {
 
             // to ensure "clientId" is required (not null)
@@ -155,6 +156,7 @@ namespace Dropbox.Sign.Model
             this.IgnoreTextTagsExtractionErrors = ignoreTextTagsExtractionErrors;
             this.PopulateAutoFillFields = populateAutoFillFields;
             this.ExpiresAt = expiresAt;
+            this.SenderOptions = senderOptions;
         }
 
         /// <summary>
@@ -423,6 +425,13 @@ namespace Dropbox.Sign.Model
         public int? ExpiresAt { get; set; }
 
         /// <summary>
+        /// Controls which signer experience settings the sender can change and sets defaults for the signing experience. Omitted values inherit saved settings where available.
+        /// </summary>
+        /// <value>Controls which signer experience settings the sender can change and sets defaults for the signing experience. Omitted values inherit saved settings where available.</value>
+        [DataMember(Name = "sender_options", EmitDefaultValue = true)]
+        public SubSenderOptions SenderOptions { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -467,6 +476,7 @@ namespace Dropbox.Sign.Model
             sb.Append("  IgnoreTextTagsExtractionErrors: ").Append(IgnoreTextTagsExtractionErrors).Append("\n");
             sb.Append("  PopulateAutoFillFields: ").Append(PopulateAutoFillFields).Append("\n");
             sb.Append("  ExpiresAt: ").Append(ExpiresAt).Append("\n");
+            sb.Append("  SenderOptions: ").Append(SenderOptions).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -679,6 +689,11 @@ namespace Dropbox.Sign.Model
                     this.ExpiresAt == input.ExpiresAt ||
                     (this.ExpiresAt != null &&
                     this.ExpiresAt.Equals(input.ExpiresAt))
+                ) &&
+                (
+                    this.SenderOptions == input.SenderOptions ||
+                    (this.SenderOptions != null &&
+                    this.SenderOptions.Equals(input.SenderOptions))
                 );
         }
 
@@ -787,6 +802,10 @@ namespace Dropbox.Sign.Model
                 if (this.ExpiresAt != null)
                 {
                     hashCode = (hashCode * 59) + this.ExpiresAt.GetHashCode();
+                }
+                if (this.SenderOptions != null)
+                {
+                    hashCode = (hashCode * 59) + this.SenderOptions.GetHashCode();
                 }
                 return hashCode;
             }
@@ -1074,6 +1093,13 @@ namespace Dropbox.Sign.Model
                 Property = "ExpiresAt",
                 Type = "int?",
                 Value = ExpiresAt,
+            });
+            types.Add(new OpenApiType()
+            {
+                Name = "sender_options",
+                Property = "SenderOptions",
+                Type = "SubSenderOptions",
+                Value = SenderOptions,
             });
 
             return types;

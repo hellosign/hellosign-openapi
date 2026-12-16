@@ -38,6 +38,7 @@ from dropbox_sign.models.sub_form_field_rule import SubFormFieldRule
 from dropbox_sign.models.sub_form_fields_per_document_base import (
     SubFormFieldsPerDocumentBase,
 )
+from dropbox_sign.models.sub_sender_options import SubSenderOptions
 from dropbox_sign.models.sub_signing_options import SubSigningOptions
 from dropbox_sign.models.sub_unclaimed_draft_signer import SubUnclaimedDraftSigner
 from typing import Optional, Set
@@ -144,6 +145,10 @@ class UnclaimedDraftCreateRequest(BaseModel):
         default=None,
         description="When the signature request will expire. Unsigned signatures will be moved to the expired status, and no longer signable. See [Signature Request Expiration Date](https://developers.hellosign.com/docs/signature-request/expiration/) for details.  **NOTE:** This does not correspond to the **expires_at** returned in the response.",
     )
+    sender_options: Optional[SubSenderOptions] = Field(
+        default=None,
+        description="Controls which signer experience settings the sender can change and sets defaults for the signing experience. Omitted values inherit saved settings where available.",
+    )
     __properties: ClassVar[List[str]] = [
         "type",
         "files",
@@ -170,6 +175,7 @@ class UnclaimedDraftCreateRequest(BaseModel):
         "use_text_tags",
         "ignore_text_tags_extraction_errors",
         "expires_at",
+        "sender_options",
     ]
 
     @field_validator("type")
@@ -295,6 +301,9 @@ class UnclaimedDraftCreateRequest(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of signing_options
         if self.signing_options:
             _dict["signing_options"] = self.signing_options.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of sender_options
+        if self.sender_options:
+            _dict["sender_options"] = self.sender_options.to_dict()
         return _dict
 
     @classmethod
@@ -403,6 +412,11 @@ class UnclaimedDraftCreateRequest(BaseModel):
                     else False
                 ),
                 "expires_at": obj.get("expires_at"),
+                "sender_options": (
+                    SubSenderOptions.from_dict(obj["sender_options"])
+                    if obj.get("sender_options") is not None
+                    else None
+                ),
             }
         )
         return _obj
@@ -445,6 +459,7 @@ class UnclaimedDraftCreateRequest(BaseModel):
             "use_text_tags": "(bool,)",
             "ignore_text_tags_extraction_errors": "(bool,)",
             "expires_at": "(int,)",
+            "sender_options": "(SubSenderOptions,)",
         }
 
     @classmethod

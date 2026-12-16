@@ -71,7 +71,8 @@ namespace Dropbox.Sign.Model
         /// <param name="title">The title you want to assign to the SignatureRequest..</param>
         /// <param name="populateAutoFillFields">Controls whether [auto fill fields](https://faq.hellosign.com/hc/en-us/articles/360051467511-Auto-Fill-Fields) can automatically populate a signer&#39;s information during signing.  **NOTE:** Keep your signer&#39;s information safe by ensuring that the _signer on your signature request is the intended party_ before using this feature. (default to false).</param>
         /// <param name="allowCcs">This allows the requester to specify whether the user is allowed to provide email addresses to CC when claiming the draft. (default to false).</param>
-        public UnclaimedDraftCreateEmbeddedWithTemplateRequest(bool allowDecline = false, bool allowReassign = false, List<SubCC> ccs = default(List<SubCC>), string clientId = default(string), List<SubCustomField> customFields = default(List<SubCustomField>), SubEditorOptions editorOptions = default(SubEditorOptions), SubFieldOptions fieldOptions = default(SubFieldOptions), List<System.IO.Stream> files = default(List<System.IO.Stream>), List<string> fileUrls = default(List<string>), bool forceSignerRoles = false, bool forceSubjectMessage = false, bool holdRequest = false, bool isForEmbeddedSigning = false, string message = default(string), Dictionary<string, Object> metadata = default(Dictionary<string, Object>), bool previewOnly = false, string requesterEmailAddress = default(string), string requestingRedirectUrl = default(string), bool showPreview = false, bool showProgressStepper = true, List<SubUnclaimedDraftTemplateSigner> signers = default(List<SubUnclaimedDraftTemplateSigner>), SubSigningOptions signingOptions = default(SubSigningOptions), string signingRedirectUrl = default(string), bool skipMeNow = false, string subject = default(string), List<string> templateIds = default(List<string>), bool testMode = false, string title = default(string), bool populateAutoFillFields = false, bool allowCcs = false)
+        /// <param name="senderOptions">Controls which signer experience settings the sender can change and sets defaults for the signing experience. Omitted values inherit saved settings where available..</param>
+        public UnclaimedDraftCreateEmbeddedWithTemplateRequest(bool allowDecline = false, bool allowReassign = false, List<SubCC> ccs = default(List<SubCC>), string clientId = default(string), List<SubCustomField> customFields = default(List<SubCustomField>), SubEditorOptions editorOptions = default(SubEditorOptions), SubFieldOptions fieldOptions = default(SubFieldOptions), List<System.IO.Stream> files = default(List<System.IO.Stream>), List<string> fileUrls = default(List<string>), bool forceSignerRoles = false, bool forceSubjectMessage = false, bool holdRequest = false, bool isForEmbeddedSigning = false, string message = default(string), Dictionary<string, Object> metadata = default(Dictionary<string, Object>), bool previewOnly = false, string requesterEmailAddress = default(string), string requestingRedirectUrl = default(string), bool showPreview = false, bool showProgressStepper = true, List<SubUnclaimedDraftTemplateSigner> signers = default(List<SubUnclaimedDraftTemplateSigner>), SubSigningOptions signingOptions = default(SubSigningOptions), string signingRedirectUrl = default(string), bool skipMeNow = false, string subject = default(string), List<string> templateIds = default(List<string>), bool testMode = false, string title = default(string), bool populateAutoFillFields = false, bool allowCcs = false, SubSenderOptions senderOptions = default(SubSenderOptions))
         {
 
             // to ensure "clientId" is required (not null)
@@ -119,6 +120,7 @@ namespace Dropbox.Sign.Model
             this.Title = title;
             this.PopulateAutoFillFields = populateAutoFillFields;
             this.AllowCcs = allowCcs;
+            this.SenderOptions = senderOptions;
         }
 
         /// <summary>
@@ -345,6 +347,13 @@ namespace Dropbox.Sign.Model
         public bool AllowCcs { get; set; }
 
         /// <summary>
+        /// Controls which signer experience settings the sender can change and sets defaults for the signing experience. Omitted values inherit saved settings where available.
+        /// </summary>
+        /// <value>Controls which signer experience settings the sender can change and sets defaults for the signing experience. Omitted values inherit saved settings where available.</value>
+        [DataMember(Name = "sender_options", EmitDefaultValue = true)]
+        public SubSenderOptions SenderOptions { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -382,6 +391,7 @@ namespace Dropbox.Sign.Model
             sb.Append("  Title: ").Append(Title).Append("\n");
             sb.Append("  PopulateAutoFillFields: ").Append(PopulateAutoFillFields).Append("\n");
             sb.Append("  AllowCcs: ").Append(AllowCcs).Append("\n");
+            sb.Append("  SenderOptions: ").Append(SenderOptions).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -560,6 +570,11 @@ namespace Dropbox.Sign.Model
                 (
                     this.AllowCcs == input.AllowCcs ||
                     this.AllowCcs.Equals(input.AllowCcs)
+                ) &&
+                (
+                    this.SenderOptions == input.SenderOptions ||
+                    (this.SenderOptions != null &&
+                    this.SenderOptions.Equals(input.SenderOptions))
                 );
         }
 
@@ -653,6 +668,10 @@ namespace Dropbox.Sign.Model
                 }
                 hashCode = (hashCode * 59) + this.PopulateAutoFillFields.GetHashCode();
                 hashCode = (hashCode * 59) + this.AllowCcs.GetHashCode();
+                if (this.SenderOptions != null)
+                {
+                    hashCode = (hashCode * 59) + this.SenderOptions.GetHashCode();
+                }
                 return hashCode;
             }
         }
@@ -896,6 +915,13 @@ namespace Dropbox.Sign.Model
                 Property = "AllowCcs",
                 Type = "bool",
                 Value = AllowCcs,
+            });
+            types.Add(new OpenApiType()
+            {
+                Name = "sender_options",
+                Property = "SenderOptions",
+                Type = "SubSenderOptions",
+                Value = SenderOptions,
             });
 
             return types;

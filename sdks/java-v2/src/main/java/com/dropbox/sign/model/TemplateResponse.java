@@ -22,6 +22,7 @@ import com.dropbox.sign.model.TemplateResponseCCRole;
 import com.dropbox.sign.model.TemplateResponseDocument;
 import com.dropbox.sign.model.TemplateResponseDocumentCustomFieldBase;
 import com.dropbox.sign.model.TemplateResponseDocumentFormFieldBase;
+import com.dropbox.sign.model.TemplateResponseSenderOptions;
 import com.dropbox.sign.model.TemplateResponseSignerRole;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -59,7 +60,8 @@ import com.dropbox.sign.ApiException;
   TemplateResponse.JSON_PROPERTY_CUSTOM_FIELDS,
   TemplateResponse.JSON_PROPERTY_NAMED_FORM_FIELDS,
   TemplateResponse.JSON_PROPERTY_ACCOUNTS,
-  TemplateResponse.JSON_PROPERTY_ATTACHMENTS
+  TemplateResponse.JSON_PROPERTY_ATTACHMENTS,
+  TemplateResponse.JSON_PROPERTY_SENDER_OPTIONS
 })
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 @JsonIgnoreProperties(ignoreUnknown=true)
@@ -129,6 +131,10 @@ public class TemplateResponse {
   public static final String JSON_PROPERTY_ATTACHMENTS = "attachments";
   @jakarta.annotation.Nullable
   private List<SignatureRequestResponseAttachment> attachments = null;
+
+  public static final String JSON_PROPERTY_SENDER_OPTIONS = "sender_options";
+  @jakarta.annotation.Nullable
+  private TemplateResponseSenderOptions senderOptions;
 
   public TemplateResponse() { 
   }
@@ -620,6 +626,31 @@ public class TemplateResponse {
   }
 
 
+  public TemplateResponse senderOptions(@jakarta.annotation.Nullable TemplateResponseSenderOptions senderOptions) {
+    this.senderOptions = senderOptions;
+    return this;
+  }
+
+  /**
+   * Controls which signer experience settings the sender can change and sets defaults for the signing experience. Omitted values inherit saved settings where available.
+   * @return senderOptions
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_SENDER_OPTIONS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public TemplateResponseSenderOptions getSenderOptions() {
+    return senderOptions;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_SENDER_OPTIONS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setSenderOptions(@jakarta.annotation.Nullable TemplateResponseSenderOptions senderOptions) {
+    this.senderOptions = senderOptions;
+  }
+
+
   /**
    * Return true if this TemplateResponse object is equal to o.
    */
@@ -647,12 +678,13 @@ public class TemplateResponse {
         Objects.equals(this.customFields, templateResponse.customFields) &&
         Objects.equals(this.namedFormFields, templateResponse.namedFormFields) &&
         Objects.equals(this.accounts, templateResponse.accounts) &&
-        Objects.equals(this.attachments, templateResponse.attachments);
+        Objects.equals(this.attachments, templateResponse.attachments) &&
+        Objects.equals(this.senderOptions, templateResponse.senderOptions);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(templateId, title, message, updatedAt, isEmbedded, isCreator, canEdit, isLocked, metadata, signerRoles, ccRoles, documents, customFields, namedFormFields, accounts, attachments);
+    return Objects.hash(templateId, title, message, updatedAt, isEmbedded, isCreator, canEdit, isLocked, metadata, signerRoles, ccRoles, documents, customFields, namedFormFields, accounts, attachments, senderOptions);
   }
 
   @Override
@@ -675,6 +707,7 @@ public class TemplateResponse {
     sb.append("    namedFormFields: ").append(toIndentedString(namedFormFields)).append("\n");
     sb.append("    accounts: ").append(toIndentedString(accounts)).append("\n");
     sb.append("    attachments: ").append(toIndentedString(attachments)).append("\n");
+    sb.append("    senderOptions: ").append(toIndentedString(senderOptions)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -985,6 +1018,25 @@ public class TemplateResponse {
         }
         else {
             map.put("attachments", JSON.getDefault().getMapper().writeValueAsString(attachments));
+        }
+    }
+    if (senderOptions != null) {
+        if (isFileTypeOrListOfFiles(senderOptions)) {
+            fileTypeFound = true;
+        }
+
+        if (senderOptions.getClass().equals(java.io.File.class) ||
+            senderOptions.getClass().equals(Integer.class) ||
+            senderOptions.getClass().equals(String.class) ||
+            senderOptions.getClass().isEnum()) {
+            map.put("sender_options", senderOptions);
+        } else if (isListOfFile(senderOptions)) {
+            for(int i = 0; i< getListSize(senderOptions); i++) {
+                map.put("sender_options[" + i + "]", getFromList(senderOptions, i));
+            }
+        }
+        else {
+            map.put("sender_options", JSON.getDefault().getMapper().writeValueAsString(senderOptions));
         }
     }
     } catch (Exception e) {

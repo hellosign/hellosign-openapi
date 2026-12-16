@@ -29,6 +29,7 @@ import { TemplateResponseCCRole } from "./templateResponseCCRole";
 import { TemplateResponseDocument } from "./templateResponseDocument";
 import { TemplateResponseDocumentCustomFieldBase } from "./templateResponseDocumentCustomFieldBase";
 import { TemplateResponseDocumentFormFieldBase } from "./templateResponseDocumentFormFieldBase";
+import { TemplateResponseSenderOptions } from "./templateResponseSenderOptions";
 import { TemplateResponseSignerRole } from "./templateResponseSignerRole";
 
 /**
@@ -103,6 +104,10 @@ export class TemplateResponse {
    * Signer attachments.
    */
   "attachments"?: Array<SignatureRequestResponseAttachment>;
+  /**
+   * Controls which signer experience settings the sender can change and sets defaults for the signing experience. Omitted values inherit saved settings where available.
+   */
+  "senderOptions"?: TemplateResponseSenderOptions;
 
   static discriminator: string | undefined = undefined;
 
@@ -186,6 +191,11 @@ export class TemplateResponse {
       name: "attachments",
       baseName: "attachments",
       type: "Array<SignatureRequestResponseAttachment>",
+    },
+    {
+      name: "senderOptions",
+      baseName: "sender_options",
+      type: "TemplateResponseSenderOptions",
     },
   ];
 

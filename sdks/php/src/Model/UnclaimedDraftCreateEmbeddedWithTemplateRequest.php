@@ -88,6 +88,7 @@ class UnclaimedDraftCreateEmbeddedWithTemplateRequest implements ModelInterface,
         'title' => 'string',
         'populate_auto_fill_fields' => 'bool',
         'allow_ccs' => 'bool',
+        'sender_options' => '\Dropbox\Sign\Model\SubSenderOptions',
     ];
 
     /**
@@ -128,6 +129,7 @@ class UnclaimedDraftCreateEmbeddedWithTemplateRequest implements ModelInterface,
         'title' => null,
         'populate_auto_fill_fields' => null,
         'allow_ccs' => null,
+        'sender_options' => null,
     ];
 
     /**
@@ -166,6 +168,7 @@ class UnclaimedDraftCreateEmbeddedWithTemplateRequest implements ModelInterface,
         'title' => false,
         'populate_auto_fill_fields' => false,
         'allow_ccs' => false,
+        'sender_options' => false,
     ];
 
     /**
@@ -276,6 +279,7 @@ class UnclaimedDraftCreateEmbeddedWithTemplateRequest implements ModelInterface,
         'title' => 'title',
         'populate_auto_fill_fields' => 'populate_auto_fill_fields',
         'allow_ccs' => 'allow_ccs',
+        'sender_options' => 'sender_options',
     ];
 
     /**
@@ -314,6 +318,7 @@ class UnclaimedDraftCreateEmbeddedWithTemplateRequest implements ModelInterface,
         'title' => 'setTitle',
         'populate_auto_fill_fields' => 'setPopulateAutoFillFields',
         'allow_ccs' => 'setAllowCcs',
+        'sender_options' => 'setSenderOptions',
     ];
 
     /**
@@ -352,6 +357,7 @@ class UnclaimedDraftCreateEmbeddedWithTemplateRequest implements ModelInterface,
         'title' => 'getTitle',
         'populate_auto_fill_fields' => 'getPopulateAutoFillFields',
         'allow_ccs' => 'getAllowCcs',
+        'sender_options' => 'getSenderOptions',
     ];
 
     /**
@@ -440,6 +446,7 @@ class UnclaimedDraftCreateEmbeddedWithTemplateRequest implements ModelInterface,
         $this->setIfExists('title', $data ?? [], null);
         $this->setIfExists('populate_auto_fill_fields', $data ?? [], false);
         $this->setIfExists('allow_ccs', $data ?? [], false);
+        $this->setIfExists('sender_options', $data ?? [], null);
     }
 
     /**
@@ -1341,6 +1348,33 @@ class UnclaimedDraftCreateEmbeddedWithTemplateRequest implements ModelInterface,
             throw new InvalidArgumentException('non-nullable allow_ccs cannot be null');
         }
         $this->container['allow_ccs'] = $allow_ccs;
+
+        return $this;
+    }
+
+    /**
+     * Gets sender_options
+     *
+     * @return SubSenderOptions|null
+     */
+    public function getSenderOptions()
+    {
+        return $this->container['sender_options'];
+    }
+
+    /**
+     * Sets sender_options
+     *
+     * @param SubSenderOptions|null $sender_options Controls which signer experience settings the sender can change and sets defaults for the signing experience. Omitted values inherit saved settings where available.
+     *
+     * @return self
+     */
+    public function setSenderOptions(?SubSenderOptions $sender_options)
+    {
+        if (is_null($sender_options)) {
+            throw new InvalidArgumentException('non-nullable sender_options cannot be null');
+        }
+        $this->container['sender_options'] = $sender_options;
 
         return $this;
     }

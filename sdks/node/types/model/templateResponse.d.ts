@@ -5,6 +5,7 @@ import { TemplateResponseCCRole } from "./templateResponseCCRole";
 import { TemplateResponseDocument } from "./templateResponseDocument";
 import { TemplateResponseDocumentCustomFieldBase } from "./templateResponseDocumentCustomFieldBase";
 import { TemplateResponseDocumentFormFieldBase } from "./templateResponseDocumentFormFieldBase";
+import { TemplateResponseSenderOptions } from "./templateResponseSenderOptions";
 import { TemplateResponseSignerRole } from "./templateResponseSignerRole";
 export declare class TemplateResponse {
     "templateId"?: string;
@@ -25,6 +26,7 @@ export declare class TemplateResponse {
     "namedFormFields"?: Array<TemplateResponseDocumentFormFieldBase> | null;
     "accounts"?: Array<TemplateResponseAccount>;
     "attachments"?: Array<SignatureRequestResponseAttachment>;
+    "senderOptions"?: TemplateResponseSenderOptions;
     static discriminator: string | undefined;
     static attributeTypeMap: AttributeTypeMap;
     static getAttributeTypeMap(): AttributeTypeMap;

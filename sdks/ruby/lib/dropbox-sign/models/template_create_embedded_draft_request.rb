@@ -120,6 +120,10 @@ module Dropbox::Sign
     # @return [Boolean]
     attr_accessor :ignore_text_tags_extraction_errors
 
+    # Controls which signer experience settings the sender can change and sets defaults for the signing experience. Omitted values inherit saved settings where available.
+    # @return [SubSenderOptions]
+    attr_accessor :sender_options
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
@@ -148,7 +152,8 @@ module Dropbox::Sign
         :'test_mode' => :'test_mode',
         :'title' => :'title',
         :'use_preexisting_fields' => :'use_preexisting_fields',
-        :'ignore_text_tags_extraction_errors' => :'ignore_text_tags_extraction_errors'
+        :'ignore_text_tags_extraction_errors' => :'ignore_text_tags_extraction_errors',
+        :'sender_options' => :'sender_options'
       }
     end
 
@@ -190,7 +195,8 @@ module Dropbox::Sign
         :'test_mode' => :'Boolean',
         :'title' => :'String',
         :'use_preexisting_fields' => :'Boolean',
-        :'ignore_text_tags_extraction_errors' => :'Boolean'
+        :'ignore_text_tags_extraction_errors' => :'Boolean',
+        :'sender_options' => :'SubSenderOptions'
       }
     end
 
@@ -394,6 +400,10 @@ module Dropbox::Sign
       else
         self.ignore_text_tags_extraction_errors = false
       end
+
+      if attributes.key?(:'sender_options')
+        self.sender_options = attributes[:'sender_options']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -490,7 +500,8 @@ module Dropbox::Sign
           test_mode == o.test_mode &&
           title == o.title &&
           use_preexisting_fields == o.use_preexisting_fields &&
-          ignore_text_tags_extraction_errors == o.ignore_text_tags_extraction_errors
+          ignore_text_tags_extraction_errors == o.ignore_text_tags_extraction_errors &&
+          sender_options == o.sender_options
     end
 
     # @see the `==` method
@@ -502,7 +513,7 @@ module Dropbox::Sign
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [client_id, files, file_urls, allow_ccs, allow_reassign, attachments, cc_roles, editor_options, field_options, force_signer_roles, force_subject_message, form_field_groups, form_field_rules, form_fields_per_document, merge_fields, message, metadata, show_preview, show_progress_stepper, signer_roles, skip_me_now, subject, test_mode, title, use_preexisting_fields, ignore_text_tags_extraction_errors].hash
+      [client_id, files, file_urls, allow_ccs, allow_reassign, attachments, cc_roles, editor_options, field_options, force_signer_roles, force_subject_message, form_field_groups, form_field_rules, form_fields_per_document, merge_fields, message, metadata, show_preview, show_progress_stepper, signer_roles, skip_me_now, subject, test_mode, title, use_preexisting_fields, ignore_text_tags_extraction_errors, sender_options].hash
     end
 
     # Builds the object from hash

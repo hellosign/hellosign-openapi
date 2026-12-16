@@ -57,7 +57,8 @@ import java.util.Objects;
     UnclaimedDraftCreateEmbeddedWithTemplateRequest.JSON_PROPERTY_TEST_MODE,
     UnclaimedDraftCreateEmbeddedWithTemplateRequest.JSON_PROPERTY_TITLE,
     UnclaimedDraftCreateEmbeddedWithTemplateRequest.JSON_PROPERTY_POPULATE_AUTO_FILL_FIELDS,
-    UnclaimedDraftCreateEmbeddedWithTemplateRequest.JSON_PROPERTY_ALLOW_CCS
+    UnclaimedDraftCreateEmbeddedWithTemplateRequest.JSON_PROPERTY_ALLOW_CCS,
+    UnclaimedDraftCreateEmbeddedWithTemplateRequest.JSON_PROPERTY_SENDER_OPTIONS
 })
 @javax.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
@@ -154,6 +155,9 @@ public class UnclaimedDraftCreateEmbeddedWithTemplateRequest {
 
     public static final String JSON_PROPERTY_ALLOW_CCS = "allow_ccs";
     @javax.annotation.Nullable private Boolean allowCcs = false;
+
+    public static final String JSON_PROPERTY_SENDER_OPTIONS = "sender_options";
+    @javax.annotation.Nullable private SubSenderOptions senderOptions;
 
     public UnclaimedDraftCreateEmbeddedWithTemplateRequest() {}
 
@@ -967,6 +971,30 @@ public class UnclaimedDraftCreateEmbeddedWithTemplateRequest {
         this.allowCcs = allowCcs;
     }
 
+    public UnclaimedDraftCreateEmbeddedWithTemplateRequest senderOptions(
+            @javax.annotation.Nullable SubSenderOptions senderOptions) {
+        this.senderOptions = senderOptions;
+        return this;
+    }
+
+    /**
+     * Controls which signer experience settings the sender can change and sets defaults for the
+     * signing experience. Omitted values inherit saved settings where available.
+     *
+     * @return senderOptions
+     */
+    @javax.annotation.Nullable @JsonProperty(value = JSON_PROPERTY_SENDER_OPTIONS, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public SubSenderOptions getSenderOptions() {
+        return senderOptions;
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_SENDER_OPTIONS, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public void setSenderOptions(@javax.annotation.Nullable SubSenderOptions senderOptions) {
+        this.senderOptions = senderOptions;
+    }
+
     /** Return true if this UnclaimedDraftCreateEmbeddedWithTemplateRequest object is equal to o. */
     @Override
     public boolean equals(Object o) {
@@ -1053,7 +1081,10 @@ public class UnclaimedDraftCreateEmbeddedWithTemplateRequest {
                         this.populateAutoFillFields,
                         unclaimedDraftCreateEmbeddedWithTemplateRequest.populateAutoFillFields)
                 && Objects.equals(
-                        this.allowCcs, unclaimedDraftCreateEmbeddedWithTemplateRequest.allowCcs);
+                        this.allowCcs, unclaimedDraftCreateEmbeddedWithTemplateRequest.allowCcs)
+                && Objects.equals(
+                        this.senderOptions,
+                        unclaimedDraftCreateEmbeddedWithTemplateRequest.senderOptions);
     }
 
     @Override
@@ -1088,7 +1119,8 @@ public class UnclaimedDraftCreateEmbeddedWithTemplateRequest {
                 testMode,
                 title,
                 populateAutoFillFields,
-                allowCcs);
+                allowCcs,
+                senderOptions);
     }
 
     @Override
@@ -1139,6 +1171,7 @@ public class UnclaimedDraftCreateEmbeddedWithTemplateRequest {
                 .append(toIndentedString(populateAutoFillFields))
                 .append("\n");
         sb.append("    allowCcs: ").append(toIndentedString(allowCcs)).append("\n");
+        sb.append("    senderOptions: ").append(toIndentedString(senderOptions)).append("\n");
         sb.append("}");
         return sb.toString();
     }
@@ -1751,6 +1784,26 @@ public class UnclaimedDraftCreateEmbeddedWithTemplateRequest {
                     map.put(
                             "allow_ccs",
                             JSON.getDefault().getMapper().writeValueAsString(allowCcs));
+                }
+            }
+            if (senderOptions != null) {
+                if (isFileTypeOrListOfFiles(senderOptions)) {
+                    fileTypeFound = true;
+                }
+
+                if (senderOptions.getClass().equals(java.io.File.class)
+                        || senderOptions.getClass().equals(Integer.class)
+                        || senderOptions.getClass().equals(String.class)
+                        || senderOptions.getClass().isEnum()) {
+                    map.put("sender_options", senderOptions);
+                } else if (isListOfFile(senderOptions)) {
+                    for (int i = 0; i < getListSize(senderOptions); i++) {
+                        map.put("sender_options[" + i + "]", getFromList(senderOptions, i));
+                    }
+                } else {
+                    map.put(
+                            "sender_options",
+                            JSON.getDefault().getMapper().writeValueAsString(senderOptions));
                 }
             }
         } catch (Exception e) {

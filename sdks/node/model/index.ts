@@ -115,6 +115,7 @@ import { SignatureRequestResponseDataValueTextMerge } from "./signatureRequestRe
 import { SignatureRequestResponseSignatures } from "./signatureRequestResponseSignatures";
 import { SignatureRequestSendRequest } from "./signatureRequestSendRequest";
 import { SignatureRequestSendWithTemplateRequest } from "./signatureRequestSendWithTemplateRequest";
+import { SignatureRequestSignerExperience } from "./signatureRequestSignerExperience";
 import { SignatureRequestUpdateRequest } from "./signatureRequestUpdateRequest";
 import { SubAttachment } from "./subAttachment";
 import { SubBulkSignerList } from "./subBulkSignerList";
@@ -143,9 +144,11 @@ import { SubFormFieldsPerDocumentTypeEnum } from "./subFormFieldsPerDocumentType
 import { SubMergeField } from "./subMergeField";
 import { SubOAuth } from "./subOAuth";
 import { SubOptions } from "./subOptions";
+import { SubSenderOptions } from "./subSenderOptions";
 import { SubSignatureRequestGroupedSigners } from "./subSignatureRequestGroupedSigners";
 import { SubSignatureRequestSigner } from "./subSignatureRequestSigner";
 import { SubSignatureRequestTemplateSigner } from "./subSignatureRequestTemplateSigner";
+import { SubSignerExperience } from "./subSignerExperience";
 import { SubSigningOptions } from "./subSigningOptions";
 import { SubTeamResponse } from "./subTeamResponse";
 import { SubTemplateRole } from "./subTemplateRole";
@@ -209,6 +212,7 @@ import { TemplateResponseDocumentStaticFieldRadio } from "./templateResponseDocu
 import { TemplateResponseDocumentStaticFieldSignature } from "./templateResponseDocumentStaticFieldSignature";
 import { TemplateResponseDocumentStaticFieldText } from "./templateResponseDocumentStaticFieldText";
 import { TemplateResponseFieldAvgTextLength } from "./templateResponseFieldAvgTextLength";
+import { TemplateResponseSenderOptions } from "./templateResponseSenderOptions";
 import { TemplateResponseSignerRole } from "./templateResponseSignerRole";
 import { TemplateUpdateFilesRequest } from "./templateUpdateFilesRequest";
 import { TemplateUpdateFilesResponse } from "./templateUpdateFilesResponse";
@@ -242,6 +246,8 @@ export let enumsMap: { [index: string]: any } = {
   SignatureRequestResponseCustomFieldTypeEnum:
     SignatureRequestResponseCustomFieldTypeEnum,
   SignatureRequestResponseDataTypeEnum: SignatureRequestResponseDataTypeEnum,
+  "SignatureRequestSignerExperience.FormViewEnum":
+    SignatureRequestSignerExperience.FormViewEnum,
   "SubFieldOptions.DateFormatEnum": SubFieldOptions.DateFormatEnum,
   "SubFormFieldRuleAction.TypeEnum": SubFormFieldRuleAction.TypeEnum,
   "SubFormFieldRuleTrigger.OperatorEnum": SubFormFieldRuleTrigger.OperatorEnum,
@@ -261,10 +267,13 @@ export let enumsMap: { [index: string]: any } = {
   SubFormFieldsPerDocumentTypeEnum: SubFormFieldsPerDocumentTypeEnum,
   "SubMergeField.TypeEnum": SubMergeField.TypeEnum,
   "SubOAuth.ScopesEnum": SubOAuth.ScopesEnum,
+  "SubSenderOptions.SignerExperienceControlEnum":
+    SubSenderOptions.SignerExperienceControlEnum,
   "SubSignatureRequestSigner.SmsPhoneNumberTypeEnum":
     SubSignatureRequestSigner.SmsPhoneNumberTypeEnum,
   "SubSignatureRequestTemplateSigner.SmsPhoneNumberTypeEnum":
     SubSignatureRequestTemplateSigner.SmsPhoneNumberTypeEnum,
+  "SubSignerExperience.FormViewEnum": SubSignerExperience.FormViewEnum,
   "SubSigningOptions.DefaultTypeEnum": SubSigningOptions.DefaultTypeEnum,
   "SubWhiteLabelingOptions.LegalVersionEnum":
     SubWhiteLabelingOptions.LegalVersionEnum,
@@ -273,6 +282,8 @@ export let enumsMap: { [index: string]: any } = {
   TeamSettingLock: TeamSettingLock,
   "TemplateResponseDocumentFormFieldText.ValidationTypeEnum":
     TemplateResponseDocumentFormFieldText.ValidationTypeEnum,
+  "TemplateResponseSenderOptions.SignerExperienceControlEnum":
+    TemplateResponseSenderOptions.SignerExperienceControlEnum,
   "UnclaimedDraftCreateEmbeddedRequest.TypeEnum":
     UnclaimedDraftCreateEmbeddedRequest.TypeEnum,
   "UnclaimedDraftCreateRequest.TypeEnum": UnclaimedDraftCreateRequest.TypeEnum,
@@ -392,6 +403,7 @@ export let typeMap: { [index: string]: any } = {
   SignatureRequestSendRequest: SignatureRequestSendRequest,
   SignatureRequestSendWithTemplateRequest:
     SignatureRequestSendWithTemplateRequest,
+  SignatureRequestSignerExperience: SignatureRequestSignerExperience,
   SignatureRequestUpdateRequest: SignatureRequestUpdateRequest,
   SubAttachment: SubAttachment,
   SubBulkSignerList: SubBulkSignerList,
@@ -418,9 +430,11 @@ export let typeMap: { [index: string]: any } = {
   SubMergeField: SubMergeField,
   SubOAuth: SubOAuth,
   SubOptions: SubOptions,
+  SubSenderOptions: SubSenderOptions,
   SubSignatureRequestGroupedSigners: SubSignatureRequestGroupedSigners,
   SubSignatureRequestSigner: SubSignatureRequestSigner,
   SubSignatureRequestTemplateSigner: SubSignatureRequestTemplateSigner,
+  SubSignerExperience: SubSignerExperience,
   SubSigningOptions: SubSigningOptions,
   SubTeamResponse: SubTeamResponse,
   SubTemplateRole: SubTemplateRole,
@@ -504,6 +518,7 @@ export let typeMap: { [index: string]: any } = {
   TemplateResponseDocumentStaticFieldText:
     TemplateResponseDocumentStaticFieldText,
   TemplateResponseFieldAvgTextLength: TemplateResponseFieldAvgTextLength,
+  TemplateResponseSenderOptions: TemplateResponseSenderOptions,
   TemplateResponseSignerRole: TemplateResponseSignerRole,
   TemplateUpdateFilesRequest: TemplateUpdateFilesRequest,
   TemplateUpdateFilesResponse: TemplateUpdateFilesResponse,
@@ -633,6 +648,7 @@ export {
   SignatureRequestResponseSignatures,
   SignatureRequestSendRequest,
   SignatureRequestSendWithTemplateRequest,
+  SignatureRequestSignerExperience,
   SignatureRequestUpdateRequest,
   SubAttachment,
   SubBulkSignerList,
@@ -661,9 +677,11 @@ export {
   SubMergeField,
   SubOAuth,
   SubOptions,
+  SubSenderOptions,
   SubSignatureRequestGroupedSigners,
   SubSignatureRequestSigner,
   SubSignatureRequestTemplateSigner,
+  SubSignerExperience,
   SubSigningOptions,
   SubTeamResponse,
   SubTemplateRole,
@@ -727,6 +745,7 @@ export {
   TemplateResponseDocumentStaticFieldSignature,
   TemplateResponseDocumentStaticFieldText,
   TemplateResponseFieldAvgTextLength,
+  TemplateResponseSenderOptions,
   TemplateResponseSignerRole,
   TemplateUpdateFilesRequest,
   TemplateUpdateFilesResponse,

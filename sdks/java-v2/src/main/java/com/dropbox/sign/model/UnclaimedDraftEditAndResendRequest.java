@@ -17,6 +17,7 @@ import java.util.Objects;
 import java.util.Map;
 import java.util.HashMap;
 import com.dropbox.sign.model.SubEditorOptions;
+import com.dropbox.sign.model.SubSenderOptions;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
@@ -41,7 +42,8 @@ import com.dropbox.sign.ApiException;
   UnclaimedDraftEditAndResendRequest.JSON_PROPERTY_REQUESTING_REDIRECT_URL,
   UnclaimedDraftEditAndResendRequest.JSON_PROPERTY_SHOW_PROGRESS_STEPPER,
   UnclaimedDraftEditAndResendRequest.JSON_PROPERTY_SIGNING_REDIRECT_URL,
-  UnclaimedDraftEditAndResendRequest.JSON_PROPERTY_TEST_MODE
+  UnclaimedDraftEditAndResendRequest.JSON_PROPERTY_TEST_MODE,
+  UnclaimedDraftEditAndResendRequest.JSON_PROPERTY_SENDER_OPTIONS
 })
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 @JsonIgnoreProperties(ignoreUnknown=true)
@@ -77,6 +79,10 @@ public class UnclaimedDraftEditAndResendRequest {
   public static final String JSON_PROPERTY_TEST_MODE = "test_mode";
   @jakarta.annotation.Nullable
   private Boolean testMode = false;
+
+  public static final String JSON_PROPERTY_SENDER_OPTIONS = "sender_options";
+  @jakarta.annotation.Nullable
+  private SubSenderOptions senderOptions;
 
   public UnclaimedDraftEditAndResendRequest() { 
   }
@@ -296,6 +302,31 @@ public class UnclaimedDraftEditAndResendRequest {
   }
 
 
+  public UnclaimedDraftEditAndResendRequest senderOptions(@jakarta.annotation.Nullable SubSenderOptions senderOptions) {
+    this.senderOptions = senderOptions;
+    return this;
+  }
+
+  /**
+   * Controls which signer experience settings the sender can change and sets defaults for the signing experience. Omitted values inherit saved settings where available.
+   * @return senderOptions
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_SENDER_OPTIONS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public SubSenderOptions getSenderOptions() {
+    return senderOptions;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_SENDER_OPTIONS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setSenderOptions(@jakarta.annotation.Nullable SubSenderOptions senderOptions) {
+    this.senderOptions = senderOptions;
+  }
+
+
   /**
    * Return true if this UnclaimedDraftEditAndResendRequest object is equal to o.
    */
@@ -315,12 +346,13 @@ public class UnclaimedDraftEditAndResendRequest {
         Objects.equals(this.requestingRedirectUrl, unclaimedDraftEditAndResendRequest.requestingRedirectUrl) &&
         Objects.equals(this.showProgressStepper, unclaimedDraftEditAndResendRequest.showProgressStepper) &&
         Objects.equals(this.signingRedirectUrl, unclaimedDraftEditAndResendRequest.signingRedirectUrl) &&
-        Objects.equals(this.testMode, unclaimedDraftEditAndResendRequest.testMode);
+        Objects.equals(this.testMode, unclaimedDraftEditAndResendRequest.testMode) &&
+        Objects.equals(this.senderOptions, unclaimedDraftEditAndResendRequest.senderOptions);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(clientId, editorOptions, isForEmbeddedSigning, requesterEmailAddress, requestingRedirectUrl, showProgressStepper, signingRedirectUrl, testMode);
+    return Objects.hash(clientId, editorOptions, isForEmbeddedSigning, requesterEmailAddress, requestingRedirectUrl, showProgressStepper, signingRedirectUrl, testMode, senderOptions);
   }
 
   @Override
@@ -335,6 +367,7 @@ public class UnclaimedDraftEditAndResendRequest {
     sb.append("    showProgressStepper: ").append(toIndentedString(showProgressStepper)).append("\n");
     sb.append("    signingRedirectUrl: ").append(toIndentedString(signingRedirectUrl)).append("\n");
     sb.append("    testMode: ").append(toIndentedString(testMode)).append("\n");
+    sb.append("    senderOptions: ").append(toIndentedString(senderOptions)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -493,6 +526,25 @@ public class UnclaimedDraftEditAndResendRequest {
         }
         else {
             map.put("test_mode", JSON.getDefault().getMapper().writeValueAsString(testMode));
+        }
+    }
+    if (senderOptions != null) {
+        if (isFileTypeOrListOfFiles(senderOptions)) {
+            fileTypeFound = true;
+        }
+
+        if (senderOptions.getClass().equals(java.io.File.class) ||
+            senderOptions.getClass().equals(Integer.class) ||
+            senderOptions.getClass().equals(String.class) ||
+            senderOptions.getClass().isEnum()) {
+            map.put("sender_options", senderOptions);
+        } else if (isListOfFile(senderOptions)) {
+            for(int i = 0; i< getListSize(senderOptions); i++) {
+                map.put("sender_options[" + i + "]", getFromList(senderOptions, i));
+            }
+        }
+        else {
+            map.put("sender_options", JSON.getDefault().getMapper().writeValueAsString(senderOptions));
         }
     }
     } catch (Exception e) {

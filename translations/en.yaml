@@ -1318,12 +1318,18 @@
 
   If `delivery`, a link to complete the signature request is delivered via SMS (_and_ email).
 
+"Sub::SenderOptions::DESCRIPTION": Controls which signer experience settings the sender can change and sets defaults for the signing experience. Omitted values inherit saved settings where available.
+"Sub::SenderOptions::SIGNER_EXPERIENCE_CONTROL": |-
+  Use `editable` to show the controls and let the sender change the settings, `readonly` to show the controls without allowing changes, or `hidden` to hide the controls while applying the configured settings.
+  When omitted, the control mode inherits the saved setting. If there is no saved setting, the controls are editable for drafts without templates and read-only for drafts with templates, subject to existing visibility restrictions. Conflicting control modes across templates use `readonly` and return a warning.
+"Sub::SenderOptions::SIGNER_EXPERIENCE": |-
+  Default settings for the signing experience. Each omitted setting inherits the saved template or draft setting where available. For a draft that combines templates, form view must be supported by all templates. If they support form view but have different defaults and you omit `form_view`, the signer starts with form view off and may turn it on. The response includes a warning.
 "Sub::SignerExperience::DESCRIPTION": Configuration options for modifying the settings of the signer application. Supports changing the form view behavior.
 "Sub::SignerExperience::DEFAULT": |- 
   Changes the form view setting experienced by the signer. Supported versions are:
    - `disabled` - Form view is disabled, and the signer cannot change it
    - `enabled` - Form view is disabled initially, the signer can turn it on using a toggle
-   - `enabled_by_default` - Form view is enabled initially. The signer car turn it off using a toggle
+   - `enabled_by_default` - Form view is enabled initially. The signer can turn it off using a toggle
    - `forced` - Form view is enabled initially. The signer cannot change it, the toggle is hidden.
 
 "Sub::SignerRole::NAME": The role name of the signer that will be displayed when the template is used to create a signature request.
@@ -1923,6 +1929,7 @@
 "TemplateResponseDocumentStaticField::GROUP": The name of the group this field is in. If this field is not a group, this defaults to `null`.
 "TemplateResponseDocumentStaticField::FONT_SIZE": Final font size used by this form field.
 
+"TemplateResponseSenderOptions::DESCRIPTION": The sender controls and signer experience settings saved on this template.
 "TemplateResponseSignerRole::DESCRIPTION": An array of the designated signer roles that must be specified when sending a SignatureRequest using this Template.
 "TemplateResponseSignerRole::NAME": The name of the Role.
 "TemplateResponseSignerRole::ORDER": If signer order is assigned this is the 0-based index for this role.

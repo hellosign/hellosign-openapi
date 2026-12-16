@@ -29,6 +29,7 @@ import { SubFormFieldGroup } from "./subFormFieldGroup";
 import { SubFormFieldRule } from "./subFormFieldRule";
 import { SubFormFieldsPerDocumentBase } from "./subFormFieldsPerDocumentBase";
 import { SubMergeField } from "./subMergeField";
+import { SubSenderOptions } from "./subSenderOptions";
 import { SubTemplateRole } from "./subTemplateRole";
 
 export class TemplateCreateRequest {
@@ -105,6 +106,10 @@ export class TemplateCreateRequest {
    * Sent with a value of `true` to ignore the validation errors from text tags extraction. Defaults to `false`.
    */
   "ignoreTextTagsExtractionErrors"?: boolean = false;
+  /**
+   * Controls which signer experience settings the sender can change and sets defaults for the signing experience. Omitted values inherit saved settings where available.
+   */
+  "senderOptions"?: SubSenderOptions;
 
   static discriminator: string | undefined = undefined;
 
@@ -203,6 +208,11 @@ export class TemplateCreateRequest {
       name: "ignoreTextTagsExtractionErrors",
       baseName: "ignore_text_tags_extraction_errors",
       type: "boolean",
+    },
+    {
+      name: "senderOptions",
+      baseName: "sender_options",
+      type: "SubSenderOptions",
     },
   ];
 

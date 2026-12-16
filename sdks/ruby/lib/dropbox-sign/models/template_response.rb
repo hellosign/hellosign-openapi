@@ -83,6 +83,10 @@ module Dropbox::Sign
     # @return [Array<SignatureRequestResponseAttachment>]
     attr_accessor :attachments
 
+    # Controls which signer experience settings the sender can change and sets defaults for the signing experience. Omitted values inherit saved settings where available.
+    # @return [TemplateResponseSenderOptions]
+    attr_accessor :sender_options
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
@@ -101,7 +105,8 @@ module Dropbox::Sign
         :'custom_fields' => :'custom_fields',
         :'named_form_fields' => :'named_form_fields',
         :'accounts' => :'accounts',
-        :'attachments' => :'attachments'
+        :'attachments' => :'attachments',
+        :'sender_options' => :'sender_options'
       }
     end
 
@@ -133,7 +138,8 @@ module Dropbox::Sign
         :'custom_fields' => :'Array<TemplateResponseDocumentCustomFieldBase>',
         :'named_form_fields' => :'Array<TemplateResponseDocumentFormFieldBase>',
         :'accounts' => :'Array<TemplateResponseAccount>',
-        :'attachments' => :'Array<SignatureRequestResponseAttachment>'
+        :'attachments' => :'Array<SignatureRequestResponseAttachment>',
+        :'sender_options' => :'TemplateResponseSenderOptions'
       }
     end
 
@@ -276,6 +282,10 @@ module Dropbox::Sign
           self.attachments = value
         end
       end
+
+      if attributes.key?(:'sender_options')
+        self.sender_options = attributes[:'sender_options']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -311,7 +321,8 @@ module Dropbox::Sign
           custom_fields == o.custom_fields &&
           named_form_fields == o.named_form_fields &&
           accounts == o.accounts &&
-          attachments == o.attachments
+          attachments == o.attachments &&
+          sender_options == o.sender_options
     end
 
     # @see the `==` method
@@ -323,7 +334,7 @@ module Dropbox::Sign
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [template_id, title, message, updated_at, is_embedded, is_creator, can_edit, is_locked, metadata, signer_roles, cc_roles, documents, custom_fields, named_form_fields, accounts, attachments].hash
+      [template_id, title, message, updated_at, is_embedded, is_creator, can_edit, is_locked, metadata, signer_roles, cc_roles, documents, custom_fields, named_form_fields, accounts, attachments, sender_options].hash
     end
 
     # Builds the object from hash

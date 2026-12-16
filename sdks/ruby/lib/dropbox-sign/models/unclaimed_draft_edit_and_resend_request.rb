@@ -49,6 +49,10 @@ module Dropbox::Sign
     # @return [Boolean]
     attr_accessor :test_mode
 
+    # Controls which signer experience settings the sender can change and sets defaults for the signing experience. Omitted values inherit saved settings where available.
+    # @return [SubSenderOptions]
+    attr_accessor :sender_options
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
@@ -59,7 +63,8 @@ module Dropbox::Sign
         :'requesting_redirect_url' => :'requesting_redirect_url',
         :'show_progress_stepper' => :'show_progress_stepper',
         :'signing_redirect_url' => :'signing_redirect_url',
-        :'test_mode' => :'test_mode'
+        :'test_mode' => :'test_mode',
+        :'sender_options' => :'sender_options'
       }
     end
 
@@ -83,7 +88,8 @@ module Dropbox::Sign
         :'requesting_redirect_url' => :'String',
         :'show_progress_stepper' => :'Boolean',
         :'signing_redirect_url' => :'String',
-        :'test_mode' => :'Boolean'
+        :'test_mode' => :'Boolean',
+        :'sender_options' => :'SubSenderOptions'
       }
     end
 
@@ -179,6 +185,10 @@ module Dropbox::Sign
       else
         self.test_mode = false
       end
+
+      if attributes.key?(:'sender_options')
+        self.sender_options = attributes[:'sender_options']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -221,7 +231,8 @@ module Dropbox::Sign
           requesting_redirect_url == o.requesting_redirect_url &&
           show_progress_stepper == o.show_progress_stepper &&
           signing_redirect_url == o.signing_redirect_url &&
-          test_mode == o.test_mode
+          test_mode == o.test_mode &&
+          sender_options == o.sender_options
     end
 
     # @see the `==` method
@@ -233,7 +244,7 @@ module Dropbox::Sign
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [client_id, editor_options, is_for_embedded_signing, requester_email_address, requesting_redirect_url, show_progress_stepper, signing_redirect_url, test_mode].hash
+      [client_id, editor_options, is_for_embedded_signing, requester_email_address, requesting_redirect_url, show_progress_stepper, signing_redirect_url, test_mode, sender_options].hash
     end
 
     # Builds the object from hash

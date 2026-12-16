@@ -54,7 +54,8 @@ import java.util.Objects;
     UnclaimedDraftCreateRequest.JSON_PROPERTY_USE_PREEXISTING_FIELDS,
     UnclaimedDraftCreateRequest.JSON_PROPERTY_USE_TEXT_TAGS,
     UnclaimedDraftCreateRequest.JSON_PROPERTY_IGNORE_TEXT_TAGS_EXTRACTION_ERRORS,
-    UnclaimedDraftCreateRequest.JSON_PROPERTY_EXPIRES_AT
+    UnclaimedDraftCreateRequest.JSON_PROPERTY_EXPIRES_AT,
+    UnclaimedDraftCreateRequest.JSON_PROPERTY_SENDER_OPTIONS
 })
 @javax.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
@@ -174,6 +175,9 @@ public class UnclaimedDraftCreateRequest {
 
     public static final String JSON_PROPERTY_EXPIRES_AT = "expires_at";
     @javax.annotation.Nullable private Integer expiresAt;
+
+    public static final String JSON_PROPERTY_SENDER_OPTIONS = "sender_options";
+    @javax.annotation.Nullable private SubSenderOptions senderOptions;
 
     public UnclaimedDraftCreateRequest() {}
 
@@ -907,6 +911,30 @@ public class UnclaimedDraftCreateRequest {
         this.expiresAt = expiresAt;
     }
 
+    public UnclaimedDraftCreateRequest senderOptions(
+            @javax.annotation.Nullable SubSenderOptions senderOptions) {
+        this.senderOptions = senderOptions;
+        return this;
+    }
+
+    /**
+     * Controls which signer experience settings the sender can change and sets defaults for the
+     * signing experience. Omitted values inherit saved settings where available.
+     *
+     * @return senderOptions
+     */
+    @javax.annotation.Nullable @JsonProperty(value = JSON_PROPERTY_SENDER_OPTIONS, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public SubSenderOptions getSenderOptions() {
+        return senderOptions;
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_SENDER_OPTIONS, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public void setSenderOptions(@javax.annotation.Nullable SubSenderOptions senderOptions) {
+        this.senderOptions = senderOptions;
+    }
+
     /** Return true if this UnclaimedDraftCreateRequest object is equal to o. */
     @Override
     public boolean equals(Object o) {
@@ -949,7 +977,8 @@ public class UnclaimedDraftCreateRequest {
                 && Objects.equals(
                         this.ignoreTextTagsExtractionErrors,
                         unclaimedDraftCreateRequest.ignoreTextTagsExtractionErrors)
-                && Objects.equals(this.expiresAt, unclaimedDraftCreateRequest.expiresAt);
+                && Objects.equals(this.expiresAt, unclaimedDraftCreateRequest.expiresAt)
+                && Objects.equals(this.senderOptions, unclaimedDraftCreateRequest.senderOptions);
     }
 
     @Override
@@ -979,7 +1008,8 @@ public class UnclaimedDraftCreateRequest {
                 usePreexistingFields,
                 useTextTags,
                 ignoreTextTagsExtractionErrors,
-                expiresAt);
+                expiresAt,
+                senderOptions);
     }
 
     @Override
@@ -1021,6 +1051,7 @@ public class UnclaimedDraftCreateRequest {
                 .append(toIndentedString(ignoreTextTagsExtractionErrors))
                 .append("\n");
         sb.append("    expiresAt: ").append(toIndentedString(expiresAt)).append("\n");
+        sb.append("    senderOptions: ").append(toIndentedString(senderOptions)).append("\n");
         sb.append("}");
         return sb.toString();
     }
@@ -1529,6 +1560,26 @@ public class UnclaimedDraftCreateRequest {
                     map.put(
                             "expires_at",
                             JSON.getDefault().getMapper().writeValueAsString(expiresAt));
+                }
+            }
+            if (senderOptions != null) {
+                if (isFileTypeOrListOfFiles(senderOptions)) {
+                    fileTypeFound = true;
+                }
+
+                if (senderOptions.getClass().equals(java.io.File.class)
+                        || senderOptions.getClass().equals(Integer.class)
+                        || senderOptions.getClass().equals(String.class)
+                        || senderOptions.getClass().isEnum()) {
+                    map.put("sender_options", senderOptions);
+                } else if (isListOfFile(senderOptions)) {
+                    for (int i = 0; i < getListSize(senderOptions); i++) {
+                        map.put("sender_options[" + i + "]", getFromList(senderOptions, i));
+                    }
+                } else {
+                    map.put(
+                            "sender_options",
+                            JSON.getDefault().getMapper().writeValueAsString(senderOptions));
                 }
             }
         } catch (Exception e) {

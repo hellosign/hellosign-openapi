@@ -21,6 +21,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from dropbox_sign.models.sub_editor_options import SubEditorOptions
+from dropbox_sign.models.sub_sender_options import SubSenderOptions
 from typing import Optional, Set
 from typing_extensions import Self
 from typing import Tuple, Union
@@ -62,6 +63,10 @@ class UnclaimedDraftEditAndResendRequest(BaseModel):
         default=False,
         description="Whether this is a test, the signature request created from this draft will not be legally binding if set to `true`. Defaults to `false`.",
     )
+    sender_options: Optional[SubSenderOptions] = Field(
+        default=None,
+        description="Controls which signer experience settings the sender can change and sets defaults for the signing experience. Omitted values inherit saved settings where available.",
+    )
     __properties: ClassVar[List[str]] = [
         "client_id",
         "editor_options",
@@ -71,6 +76,7 @@ class UnclaimedDraftEditAndResendRequest(BaseModel):
         "show_progress_stepper",
         "signing_redirect_url",
         "test_mode",
+        "sender_options",
     ]
 
     model_config = ConfigDict(
@@ -126,6 +132,9 @@ class UnclaimedDraftEditAndResendRequest(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of editor_options
         if self.editor_options:
             _dict["editor_options"] = self.editor_options.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of sender_options
+        if self.sender_options:
+            _dict["sender_options"] = self.sender_options.to_dict()
         return _dict
 
     @classmethod
@@ -157,6 +166,11 @@ class UnclaimedDraftEditAndResendRequest(BaseModel):
                 "test_mode": (
                     obj.get("test_mode") if obj.get("test_mode") is not None else False
                 ),
+                "sender_options": (
+                    SubSenderOptions.from_dict(obj["sender_options"])
+                    if obj.get("sender_options") is not None
+                    else None
+                ),
             }
         )
         return _obj
@@ -182,6 +196,7 @@ class UnclaimedDraftEditAndResendRequest(BaseModel):
             "show_progress_stepper": "(bool,)",
             "signing_redirect_url": "(str,)",
             "test_mode": "(bool,)",
+            "sender_options": "(SubSenderOptions,)",
         }
 
     @classmethod
