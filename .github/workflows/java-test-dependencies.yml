@@ -1,0 +1,31 @@
+name: Prepare Java test libraries
+
+on:
+  push:
+    branches: [whatsapp-java-test-dependencies]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: hellosign/dropbox-sign-java
+          ref: release-1.17.0
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '11'
+      - name: Build Java v1 test libraries
+        run: |
+          mvn -B -DskipTests package dependency:copy-dependencies \
+            -DincludeScope=runtime -DoutputDirectory="$RUNNER_TEMP/java-v1"
+          cp target/dropbox-sign-1.17.0.jar "$RUNNER_TEMP/java-v1/"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: java-v1-libraries
+          path: ${{ runner.temp }}/java-v1/*.jar
+          retention-days: 1
