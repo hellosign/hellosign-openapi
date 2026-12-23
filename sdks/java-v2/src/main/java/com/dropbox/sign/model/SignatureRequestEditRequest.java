@@ -660,7 +660,7 @@ public class SignatureRequestEditRequest {
   }
 
   /**
-   * Send with a value of &#x60;true&#x60; if you wish to enable [electronic identification (eID)](https://www.hellosign.com/features/electronic-id), which requires the signer to verify their identity with an eID provider to sign a document.&lt;br&gt; **NOTE:** You need the eID add-on to use this feature. Please [contact sales](https://sign.dropbox.com/form/contact-sales) for more information. Cannot be used in &#x60;test_mode&#x60;. Only works on requests with one signer.
+   * Send with a value of &#x60;true&#x60; if you wish to enable [electronic identification (eID)](https://www.hellosign.com/features/electronic-id), which requires the signer to verify their identity with an eID provider to sign a document.&lt;br&gt; **NOTE:** You need the eID add-on to use this feature. Please [contact sales](https://sign.dropbox.com/form/contact-sales) for more information. Cannot be used in &#x60;test_mode&#x60;. Supports multiple signers; the request is complete only after all required eID verifications and electronic signatures are complete.
    * @return isEid
    */
   @jakarta.annotation.Nullable
