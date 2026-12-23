@@ -14337,7 +14337,6 @@ components:
           description: |-
             Whether WhatsApp delivery is enabled for this signer.
           type: boolean
-          default: false
           x-fern-availability: beta
         whatsapp_phone_number:
           description: |-
