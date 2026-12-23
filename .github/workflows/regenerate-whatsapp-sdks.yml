@@ -1,0 +1,34 @@
+name: Regenerate WhatsApp SDKs
+
+on:
+  push:
+    branches: [SIGN-20264-regenerate-whatsapp-sdks]
+
+permissions:
+  contents: read
+
+jobs:
+  regenerate:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        sdk: [dotnet, java-v1, java-v2, node, php, python, ruby]
+    steps:
+      - uses: actions/checkout@v3
+      - run: ./build
+      - run: ./generate-sdks -t "$SDK"
+        env:
+          SDK: ${{ matrix.sdk }}
+      - name: Save generated patch
+        run: |
+          git add --intent-to-add -- "sdks/$SDK"
+          git diff --binary HEAD -- "sdks/$SDK" > "$RUNNER_TEMP/$SDK.patch"
+          test -s "$RUNNER_TEMP/$SDK.patch"
+        env:
+          SDK: ${{ matrix.sdk }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sdk-${{ matrix.sdk }}
+          path: ${{ runner.temp }}/${{ matrix.sdk }}.patch
+          retention-days: 1
