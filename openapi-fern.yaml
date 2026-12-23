@@ -26205,7 +26205,7 @@ components:
             Send with a value of `true` if you wish to enable
             [electronic identification (eID)](https://sign.dropbox.com/features/electronic-id),
             which requires the signer to verify their identity with an eID provider to sign a document.<br>
-            **NOTE:** You need the eID add-on to use this feature. Please [contact sales](https://sign.dropbox.com/form/contact-sales) for more information. Cannot be used in `test_mode`. Only works on requests with one signer.
+            **NOTE:** You need the eID add-on to use this feature. Please [contact sales](https://sign.dropbox.com/form/contact-sales) for more information. Cannot be used in `test_mode`. Supports multiple signers; the request is complete only after all required eID verifications and electronic signatures are complete.
           type: boolean
           default: false
         message:
@@ -26540,7 +26540,7 @@ components:
             Send with a value of `true` if you wish to enable
             [electronic identification (eID)](https://sign.dropbox.com/features/electronic-id),
             which requires the signer to verify their identity with an eID provider to sign a document.<br>
-            **NOTE:** You need the eID add-on to use this feature. Please [contact sales](https://sign.dropbox.com/form/contact-sales) for more information. Cannot be used in `test_mode`. Only works on requests with one signer.
+            **NOTE:** You need the eID add-on to use this feature. Please [contact sales](https://sign.dropbox.com/form/contact-sales) for more information. Cannot be used in `test_mode`. Supports multiple signers; the request is complete only after all required eID verifications and electronic signatures are complete.
           type: boolean
           default: false
         message:
@@ -26703,7 +26703,7 @@ components:
             Send with a value of `true` if you wish to enable
             [electronic identification (eID)](https://sign.dropbox.com/features/electronic-id),
             which requires the signer to verify their identity with an eID provider to sign a document.<br>
-            **NOTE:** You need the eID add-on to use this feature. Please [contact sales](https://sign.dropbox.com/form/contact-sales) for more information. Cannot be used in `test_mode`. Only works on requests with one signer.
+            **NOTE:** You need the eID add-on to use this feature. Please [contact sales](https://sign.dropbox.com/form/contact-sales) for more information. Cannot be used in `test_mode`. Supports multiple signers; the request is complete only after all required eID verifications and electronic signatures are complete.
           type: boolean
           default: false
         message:
@@ -26798,7 +26798,7 @@ components:
             Send with a value of `true` if you wish to enable
             [electronic identification (eID)](https://sign.dropbox.com/features/electronic-id),
             which requires the signer to verify their identity with an eID provider to sign a document.<br>
-            **NOTE:** You need the eID add-on to use this feature. Please [contact sales](https://sign.dropbox.com/form/contact-sales) for more information. Cannot be used in `test_mode`. Only works on requests with one signer.
+            **NOTE:** You need the eID add-on to use this feature. Please [contact sales](https://sign.dropbox.com/form/contact-sales) for more information. Cannot be used in `test_mode`. Supports multiple signers; the request is complete only after all required eID verifications and electronic signatures are complete.
           type: boolean
           default: false
         message:
@@ -33129,7 +33129,7 @@ components:
     IdempotencyKey:
       name: Idempotency-Key
       in: header
-      description: An optional key of 1 to 255 characters used to safely retry a request. Reusing a key with different request parameters returns a conflict.
+      description: Optional header on an authenticated POST or PUT. Reuse the same key when retrying the same request. See [Idempotency](/api/manual-reference-pages/idempotency) for details.
       required: false
       schema:
         type: string
@@ -38097,7 +38097,7 @@ components:
         format: int64
         example: 1430170900
     Idempotent-Replayed:
-      description: Indicates that the response was replayed from a previous request with the same idempotency key.
+      description: Sent when the request included an Idempotency-Key. True when replaying a stored response, false otherwise. See [Idempotency](/api/manual-reference-pages/idempotency) for details.
       required: false
       schema:
         type: boolean

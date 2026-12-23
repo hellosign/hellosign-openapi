@@ -23704,7 +23704,7 @@ var SignatureRequestEditRequest = class _SignatureRequestEditRequest {
      */
     this["hideTextTags"] = false;
     /**
-     * Send with a value of `true` if you wish to enable [electronic identification (eID)](https://www.hellosign.com/features/electronic-id), which requires the signer to verify their identity with an eID provider to sign a document.<br> **NOTE:** You need the eID add-on to use this feature. Please [contact sales](https://sign.dropbox.com/form/contact-sales) for more information. Cannot be used in `test_mode`. Only works on requests with one signer.
+     * Send with a value of `true` if you wish to enable [electronic identification (eID)](https://www.hellosign.com/features/electronic-id), which requires the signer to verify their identity with an eID provider to sign a document.<br> **NOTE:** You need the eID add-on to use this feature. Please [contact sales](https://sign.dropbox.com/form/contact-sales) for more information. Cannot be used in `test_mode`. Supports multiple signers; the request is complete only after all required eID verifications and electronic signatures are complete.
      */
     this["isEid"] = false;
     /**
@@ -23874,7 +23874,7 @@ var SignatureRequestEditWithTemplateRequest = class _SignatureRequestEditWithTem
      */
     this["allowDecline"] = false;
     /**
-     * Send with a value of `true` if you wish to enable [electronic identification (eID)](https://www.hellosign.com/features/electronic-id), which requires the signer to verify their identity with an eID provider to sign a document.<br> **NOTE:** You need the eID add-on to use this feature. Please [contact sales](https://sign.dropbox.com/form/contact-sales) for more information. Cannot be used in `test_mode`. Only works on requests with one signer.
+     * Send with a value of `true` if you wish to enable [electronic identification (eID)](https://www.hellosign.com/features/electronic-id), which requires the signer to verify their identity with an eID provider to sign a document.<br> **NOTE:** You need the eID add-on to use this feature. Please [contact sales](https://sign.dropbox.com/form/contact-sales) for more information. Cannot be used in `test_mode`. Supports multiple signers; the request is complete only after all required eID verifications and electronic signatures are complete.
      */
     this["isEid"] = false;
     /**
@@ -24980,7 +24980,7 @@ var SignatureRequestSendRequest = class _SignatureRequestSendRequest {
      */
     this["isQualifiedSignature"] = false;
     /**
-     * Send with a value of `true` if you wish to enable [electronic identification (eID)](https://www.hellosign.com/features/electronic-id), which requires the signer to verify their identity with an eID provider to sign a document.<br> **NOTE:** You need the eID add-on to use this feature. Please [contact sales](https://sign.dropbox.com/form/contact-sales) for more information. Cannot be used in `test_mode`. Only works on requests with one signer.
+     * Send with a value of `true` if you wish to enable [electronic identification (eID)](https://www.hellosign.com/features/electronic-id), which requires the signer to verify their identity with an eID provider to sign a document.<br> **NOTE:** You need the eID add-on to use this feature. Please [contact sales](https://sign.dropbox.com/form/contact-sales) for more information. Cannot be used in `test_mode`. Supports multiple signers; the request is complete only after all required eID verifications and electronic signatures are complete.
      */
     this["isEid"] = false;
     /**
@@ -25161,7 +25161,7 @@ var SignatureRequestSendWithTemplateRequest = class _SignatureRequestSendWithTem
      */
     this["isQualifiedSignature"] = false;
     /**
-     * Send with a value of `true` if you wish to enable [electronic identification (eID)](https://www.hellosign.com/features/electronic-id), which requires the signer to verify their identity with an eID provider to sign a document.<br> **NOTE:** You need the eID add-on to use this feature. Please [contact sales](https://sign.dropbox.com/form/contact-sales) for more information. Cannot be used in `test_mode`. Only works on requests with one signer.
+     * Send with a value of `true` if you wish to enable [electronic identification (eID)](https://www.hellosign.com/features/electronic-id), which requires the signer to verify their identity with an eID provider to sign a document.<br> **NOTE:** You need the eID add-on to use this feature. Please [contact sales](https://sign.dropbox.com/form/contact-sales) for more information. Cannot be used in `test_mode`. Supports multiple signers; the request is complete only after all required eID verifications and electronic signatures are complete.
      */
     this["isEid"] = false;
     /**

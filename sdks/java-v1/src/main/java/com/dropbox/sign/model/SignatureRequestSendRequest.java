@@ -674,7 +674,8 @@ public class SignatureRequestSendRequest {
      * their identity with an eID provider to sign a document.&lt;br&gt; **NOTE:** You need the eID
      * add-on to use this feature. Please [contact
      * sales](https://sign.dropbox.com/form/contact-sales) for more information. Cannot be used in
-     * &#x60;test_mode&#x60;. Only works on requests with one signer.
+     * &#x60;test_mode&#x60;. Supports multiple signers; the request is complete only after all
+     * required eID verifications and electronic signatures are complete.
      *
      * @return isEid
      */
