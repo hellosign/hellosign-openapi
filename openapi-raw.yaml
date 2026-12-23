@@ -14326,6 +14326,7 @@ components:
         has_whatsapp_delivery:
           description: '_t__SignatureRequestResponseSignatures::HAS_WHATSAPP_DELIVERY'
           type: boolean
+          nullable: true
           x-fern-availability: beta
         whatsapp_phone_number:
           description: '_t__SignatureRequestResponseSignatures::WHATSAPP_PHONE_NUMBER'
