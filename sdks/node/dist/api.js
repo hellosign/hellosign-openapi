@@ -24943,6 +24943,16 @@ var SignatureRequestResponseSignatures = class _SignatureRequestResponseSignatur
         name: "error",
         baseName: "error",
         type: "string"
+      },
+      {
+        name: "hasWhatsappDelivery",
+        baseName: "has_whatsapp_delivery",
+        type: "boolean"
+      },
+      {
+        name: "whatsappPhoneNumber",
+        baseName: "whatsapp_phone_number",
+        type: "string"
       }
     ];
   }
@@ -26718,6 +26728,11 @@ var SubSignatureRequestSigner = class _SubSignatureRequestSigner {
         name: "smsPhoneNumberType",
         baseName: "sms_phone_number_type",
         type: "SubSignatureRequestSigner.SmsPhoneNumberTypeEnum"
+      },
+      {
+        name: "whatsappPhoneNumber",
+        baseName: "whatsapp_phone_number",
+        type: "string"
       }
     ];
   }
@@ -26773,6 +26788,11 @@ var SubSignatureRequestTemplateSigner = class _SubSignatureRequestTemplateSigner
         name: "smsPhoneNumberType",
         baseName: "sms_phone_number_type",
         type: "SubSignatureRequestTemplateSigner.SmsPhoneNumberTypeEnum"
+      },
+      {
+        name: "whatsappPhoneNumber",
+        baseName: "whatsapp_phone_number",
+        type: "string"
       }
     ];
   }

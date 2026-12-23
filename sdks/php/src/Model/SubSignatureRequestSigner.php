@@ -63,6 +63,7 @@ class SubSignatureRequestSigner implements ModelInterface, ArrayAccess, JsonSeri
         'pin' => 'string',
         'sms_phone_number' => 'string',
         'sms_phone_number_type' => 'string',
+        'whatsapp_phone_number' => 'string',
     ];
 
     /**
@@ -79,6 +80,7 @@ class SubSignatureRequestSigner implements ModelInterface, ArrayAccess, JsonSeri
         'pin' => null,
         'sms_phone_number' => null,
         'sms_phone_number_type' => null,
+        'whatsapp_phone_number' => null,
     ];
 
     /**
@@ -93,6 +95,7 @@ class SubSignatureRequestSigner implements ModelInterface, ArrayAccess, JsonSeri
         'pin' => false,
         'sms_phone_number' => false,
         'sms_phone_number_type' => false,
+        'whatsapp_phone_number' => false,
     ];
 
     /**
@@ -179,6 +182,7 @@ class SubSignatureRequestSigner implements ModelInterface, ArrayAccess, JsonSeri
         'pin' => 'pin',
         'sms_phone_number' => 'sms_phone_number',
         'sms_phone_number_type' => 'sms_phone_number_type',
+        'whatsapp_phone_number' => 'whatsapp_phone_number',
     ];
 
     /**
@@ -193,6 +197,7 @@ class SubSignatureRequestSigner implements ModelInterface, ArrayAccess, JsonSeri
         'pin' => 'setPin',
         'sms_phone_number' => 'setSmsPhoneNumber',
         'sms_phone_number_type' => 'setSmsPhoneNumberType',
+        'whatsapp_phone_number' => 'setWhatsappPhoneNumber',
     ];
 
     /**
@@ -207,6 +212,7 @@ class SubSignatureRequestSigner implements ModelInterface, ArrayAccess, JsonSeri
         'pin' => 'getPin',
         'sms_phone_number' => 'getSmsPhoneNumber',
         'sms_phone_number_type' => 'getSmsPhoneNumberType',
+        'whatsapp_phone_number' => 'getWhatsappPhoneNumber',
     ];
 
     /**
@@ -287,6 +293,7 @@ class SubSignatureRequestSigner implements ModelInterface, ArrayAccess, JsonSeri
         $this->setIfExists('pin', $data ?? [], null);
         $this->setIfExists('sms_phone_number', $data ?? [], null);
         $this->setIfExists('sms_phone_number_type', $data ?? [], null);
+        $this->setIfExists('whatsapp_phone_number', $data ?? [], null);
     }
 
     /**
@@ -553,6 +560,33 @@ class SubSignatureRequestSigner implements ModelInterface, ArrayAccess, JsonSeri
             );
         }
         $this->container['sms_phone_number_type'] = $sms_phone_number_type;
+
+        return $this;
+    }
+
+    /**
+     * Gets whatsapp_phone_number
+     *
+     * @return string|null
+     */
+    public function getWhatsappPhoneNumber()
+    {
+        return $this->container['whatsapp_phone_number'];
+    }
+
+    /**
+     * Sets whatsapp_phone_number
+     *
+     * @param string|null $whatsapp_phone_number An E.164-formatted phone number for receiving a link to complete the signature request via WhatsApp.  By using this feature, you agree that you are responsible for obtaining each signer's consent to receive WhatsApp messages from Dropbox Sign about this signature request. Obtain consent from all signers who will receive WhatsApp messages before enabling WhatsApp delivery.  **Note:** WhatsApp delivery requires the Multi-Channel Delivery add-on and is unavailable in test mode.
+     *
+     * @return self
+     */
+    public function setWhatsappPhoneNumber(?string $whatsapp_phone_number)
+    {
+        if (is_null($whatsapp_phone_number)) {
+            throw new InvalidArgumentException('non-nullable whatsapp_phone_number cannot be null');
+        }
+        $this->container['whatsapp_phone_number'] = $whatsapp_phone_number;
 
         return $this;
     }

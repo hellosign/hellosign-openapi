@@ -95,6 +95,14 @@ module Dropbox::Sign
     # @return [String, nil]
     attr_accessor :error
 
+    # Whether WhatsApp delivery is enabled for this signer.
+    # @return [Boolean, nil]
+    attr_accessor :has_whatsapp_delivery
+
+    # The WhatsApp phone number used for signature request delivery.
+    # @return [String, nil]
+    attr_accessor :whatsapp_phone_number
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
@@ -116,7 +124,9 @@ module Dropbox::Sign
         :'reassigned_by' => :'reassigned_by',
         :'reassignment_reason' => :'reassignment_reason',
         :'reassigned_from' => :'reassigned_from',
-        :'error' => :'error'
+        :'error' => :'error',
+        :'has_whatsapp_delivery' => :'has_whatsapp_delivery',
+        :'whatsapp_phone_number' => :'whatsapp_phone_number'
       }
     end
 
@@ -151,7 +161,9 @@ module Dropbox::Sign
         :'reassigned_by' => :'String',
         :'reassignment_reason' => :'String',
         :'reassigned_from' => :'String',
-        :'error' => :'String'
+        :'error' => :'String',
+        :'has_whatsapp_delivery' => :'Boolean',
+        :'whatsapp_phone_number' => :'String'
       }
     end
 
@@ -172,7 +184,9 @@ module Dropbox::Sign
         :'reassigned_by',
         :'reassignment_reason',
         :'reassigned_from',
-        :'error'
+        :'error',
+        :'has_whatsapp_delivery',
+        :'whatsapp_phone_number'
       ])
     end
 
@@ -302,6 +316,14 @@ module Dropbox::Sign
       if attributes.key?(:'error')
         self.error = attributes[:'error']
       end
+
+      if attributes.key?(:'has_whatsapp_delivery')
+        self.has_whatsapp_delivery = attributes[:'has_whatsapp_delivery']
+      end
+
+      if attributes.key?(:'whatsapp_phone_number')
+        self.whatsapp_phone_number = attributes[:'whatsapp_phone_number']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -340,7 +362,9 @@ module Dropbox::Sign
           reassigned_by == o.reassigned_by &&
           reassignment_reason == o.reassignment_reason &&
           reassigned_from == o.reassigned_from &&
-          error == o.error
+          error == o.error &&
+          has_whatsapp_delivery == o.has_whatsapp_delivery &&
+          whatsapp_phone_number == o.whatsapp_phone_number
     end
 
     # @see the `==` method
@@ -352,7 +376,7 @@ module Dropbox::Sign
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [signature_id, signer_group_guid, signer_email_address, signer_name, signer_role, order, status_code, decline_reason, signed_at, last_viewed_at, last_reminded_at, has_pin, has_sms_auth, has_sms_delivery, sms_phone_number, reassigned_by, reassignment_reason, reassigned_from, error].hash
+      [signature_id, signer_group_guid, signer_email_address, signer_name, signer_role, order, status_code, decline_reason, signed_at, last_viewed_at, last_reminded_at, has_pin, has_sms_auth, has_sms_delivery, sms_phone_number, reassigned_by, reassignment_reason, reassigned_from, error, has_whatsapp_delivery, whatsapp_phone_number].hash
     end
 
     # Builds the object from hash

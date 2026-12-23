@@ -32,7 +32,8 @@ import java.util.Objects;
     SubSignatureRequestTemplateSigner.JSON_PROPERTY_EMAIL_ADDRESS,
     SubSignatureRequestTemplateSigner.JSON_PROPERTY_PIN,
     SubSignatureRequestTemplateSigner.JSON_PROPERTY_SMS_PHONE_NUMBER,
-    SubSignatureRequestTemplateSigner.JSON_PROPERTY_SMS_PHONE_NUMBER_TYPE
+    SubSignatureRequestTemplateSigner.JSON_PROPERTY_SMS_PHONE_NUMBER_TYPE,
+    SubSignatureRequestTemplateSigner.JSON_PROPERTY_WHATSAPP_PHONE_NUMBER
 })
 @javax.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
@@ -94,6 +95,9 @@ public class SubSignatureRequestTemplateSigner {
 
     public static final String JSON_PROPERTY_SMS_PHONE_NUMBER_TYPE = "sms_phone_number_type";
     @javax.annotation.Nullable private SmsPhoneNumberTypeEnum smsPhoneNumberType;
+
+    public static final String JSON_PROPERTY_WHATSAPP_PHONE_NUMBER = "whatsapp_phone_number";
+    @javax.annotation.Nullable private String whatsappPhoneNumber;
 
     public SubSignatureRequestTemplateSigner() {}
 
@@ -260,6 +264,34 @@ public class SubSignatureRequestTemplateSigner {
         this.smsPhoneNumberType = smsPhoneNumberType;
     }
 
+    public SubSignatureRequestTemplateSigner whatsappPhoneNumber(
+            @javax.annotation.Nullable String whatsappPhoneNumber) {
+        this.whatsappPhoneNumber = whatsappPhoneNumber;
+        return this;
+    }
+
+    /**
+     * An E.164-formatted phone number for receiving a link to complete the signature request via
+     * WhatsApp. By using this feature, you agree that you are responsible for obtaining each
+     * signer&#39;s consent to receive WhatsApp messages from Dropbox Sign about this signature
+     * request. Obtain consent from all signers who will receive WhatsApp messages before enabling
+     * WhatsApp delivery. **Note:** WhatsApp delivery requires the Multi-Channel Delivery add-on and
+     * is unavailable in test mode.
+     *
+     * @return whatsappPhoneNumber
+     */
+    @javax.annotation.Nullable @JsonProperty(value = JSON_PROPERTY_WHATSAPP_PHONE_NUMBER, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public String getWhatsappPhoneNumber() {
+        return whatsappPhoneNumber;
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_WHATSAPP_PHONE_NUMBER, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public void setWhatsappPhoneNumber(@javax.annotation.Nullable String whatsappPhoneNumber) {
+        this.whatsappPhoneNumber = whatsappPhoneNumber;
+    }
+
     /** Return true if this SubSignatureRequestTemplateSigner object is equal to o. */
     @Override
     public boolean equals(Object o) {
@@ -279,12 +311,22 @@ public class SubSignatureRequestTemplateSigner {
                         this.smsPhoneNumber, subSignatureRequestTemplateSigner.smsPhoneNumber)
                 && Objects.equals(
                         this.smsPhoneNumberType,
-                        subSignatureRequestTemplateSigner.smsPhoneNumberType);
+                        subSignatureRequestTemplateSigner.smsPhoneNumberType)
+                && Objects.equals(
+                        this.whatsappPhoneNumber,
+                        subSignatureRequestTemplateSigner.whatsappPhoneNumber);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(role, name, emailAddress, pin, smsPhoneNumber, smsPhoneNumberType);
+        return Objects.hash(
+                role,
+                name,
+                emailAddress,
+                pin,
+                smsPhoneNumber,
+                smsPhoneNumberType,
+                whatsappPhoneNumber);
     }
 
     @Override
@@ -298,6 +340,9 @@ public class SubSignatureRequestTemplateSigner {
         sb.append("    smsPhoneNumber: ").append(toIndentedString(smsPhoneNumber)).append("\n");
         sb.append("    smsPhoneNumberType: ")
                 .append(toIndentedString(smsPhoneNumberType))
+                .append("\n");
+        sb.append("    whatsappPhoneNumber: ")
+                .append(toIndentedString(whatsappPhoneNumber))
                 .append("\n");
         sb.append("}");
         return sb.toString();
@@ -421,6 +466,28 @@ public class SubSignatureRequestTemplateSigner {
                     map.put(
                             "sms_phone_number_type",
                             JSON.getDefault().getMapper().writeValueAsString(smsPhoneNumberType));
+                }
+            }
+            if (whatsappPhoneNumber != null) {
+                if (isFileTypeOrListOfFiles(whatsappPhoneNumber)) {
+                    fileTypeFound = true;
+                }
+
+                if (whatsappPhoneNumber.getClass().equals(java.io.File.class)
+                        || whatsappPhoneNumber.getClass().equals(Integer.class)
+                        || whatsappPhoneNumber.getClass().equals(String.class)
+                        || whatsappPhoneNumber.getClass().isEnum()) {
+                    map.put("whatsapp_phone_number", whatsappPhoneNumber);
+                } else if (isListOfFile(whatsappPhoneNumber)) {
+                    for (int i = 0; i < getListSize(whatsappPhoneNumber); i++) {
+                        map.put(
+                                "whatsapp_phone_number[" + i + "]",
+                                getFromList(whatsappPhoneNumber, i));
+                    }
+                } else {
+                    map.put(
+                            "whatsapp_phone_number",
+                            JSON.getDefault().getMapper().writeValueAsString(whatsappPhoneNumber));
                 }
             }
         } catch (Exception e) {

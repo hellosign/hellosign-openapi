@@ -49,6 +49,10 @@ export class SubSignatureRequestSigner {
    * Specifies the feature used with the `sms_phone_number`. Default `authentication`.  If `authentication`, signer is sent a verification code via SMS that is required to access the document.  If `delivery`, a link to complete the signature request is delivered via SMS (_and_ email).
    */
   "smsPhoneNumberType"?: SubSignatureRequestSigner.SmsPhoneNumberTypeEnum;
+  /**
+   * An E.164-formatted phone number for receiving a link to complete the signature request via WhatsApp.  By using this feature, you agree that you are responsible for obtaining each signer\'s consent to receive WhatsApp messages from Dropbox Sign about this signature request. Obtain consent from all signers who will receive WhatsApp messages before enabling WhatsApp delivery.  **Note:** WhatsApp delivery requires the Multi-Channel Delivery add-on and is unavailable in test mode.
+   */
+  "whatsappPhoneNumber"?: string;
 
   static discriminator: string | undefined = undefined;
 
@@ -82,6 +86,11 @@ export class SubSignatureRequestSigner {
       name: "smsPhoneNumberType",
       baseName: "sms_phone_number_type",
       type: "SubSignatureRequestSigner.SmsPhoneNumberTypeEnum",
+    },
+    {
+      name: "whatsappPhoneNumber",
+      baseName: "whatsapp_phone_number",
+      type: "string",
     },
   ];
 

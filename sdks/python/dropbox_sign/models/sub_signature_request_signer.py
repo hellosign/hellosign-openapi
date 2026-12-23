@@ -53,6 +53,10 @@ class SubSignatureRequestSigner(BaseModel):
         default=None,
         description="Specifies the feature used with the `sms_phone_number`. Default `authentication`.  If `authentication`, signer is sent a verification code via SMS that is required to access the document.  If `delivery`, a link to complete the signature request is delivered via SMS (_and_ email).",
     )
+    whatsapp_phone_number: Optional[StrictStr] = Field(
+        default=None,
+        description="An E.164-formatted phone number for receiving a link to complete the signature request via WhatsApp.  By using this feature, you agree that you are responsible for obtaining each signer's consent to receive WhatsApp messages from Dropbox Sign about this signature request. Obtain consent from all signers who will receive WhatsApp messages before enabling WhatsApp delivery.  **Note:** WhatsApp delivery requires the Multi-Channel Delivery add-on and is unavailable in test mode.",
+    )
     __properties: ClassVar[List[str]] = [
         "name",
         "email_address",
@@ -60,6 +64,7 @@ class SubSignatureRequestSigner(BaseModel):
         "pin",
         "sms_phone_number",
         "sms_phone_number_type",
+        "whatsapp_phone_number",
     ]
 
     @field_validator("sms_phone_number_type")
@@ -143,6 +148,7 @@ class SubSignatureRequestSigner(BaseModel):
                 "pin": obj.get("pin"),
                 "sms_phone_number": obj.get("sms_phone_number"),
                 "sms_phone_number_type": obj.get("sms_phone_number_type"),
+                "whatsapp_phone_number": obj.get("whatsapp_phone_number"),
             }
         )
         return _obj
@@ -166,6 +172,7 @@ class SubSignatureRequestSigner(BaseModel):
             "pin": "(str,)",
             "sms_phone_number": "(str,)",
             "sms_phone_number_type": "(str,)",
+            "whatsapp_phone_number": "(str,)",
         }
 
     @classmethod

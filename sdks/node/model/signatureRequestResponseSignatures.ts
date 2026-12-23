@@ -104,6 +104,14 @@ export class SignatureRequestResponseSignatures {
    * Error message pertaining to this signer, or null.
    */
   "error"?: string | null;
+  /**
+   * Whether WhatsApp delivery is enabled for this signer.
+   */
+  "hasWhatsappDelivery"?: boolean | null;
+  /**
+   * The WhatsApp phone number used for signature request delivery.
+   */
+  "whatsappPhoneNumber"?: string | null;
 
   static discriminator: string | undefined = undefined;
 
@@ -201,6 +209,16 @@ export class SignatureRequestResponseSignatures {
     {
       name: "error",
       baseName: "error",
+      type: "string",
+    },
+    {
+      name: "hasWhatsappDelivery",
+      baseName: "has_whatsapp_delivery",
+      type: "boolean",
+    },
+    {
+      name: "whatsappPhoneNumber",
+      baseName: "whatsapp_phone_number",
       type: "string",
     },
   ];

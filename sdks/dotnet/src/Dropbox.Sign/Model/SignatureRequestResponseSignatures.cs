@@ -60,7 +60,9 @@ namespace Dropbox.Sign.Model
         /// <param name="reassignmentReason">Reason provided by original signer who reassigned to this signer..</param>
         /// <param name="reassignedFrom">Previous signature identifier..</param>
         /// <param name="error">Error message pertaining to this signer, or null..</param>
-        public SignatureRequestResponseSignatures(string signatureId = default(string), string signerGroupGuid = default(string), string signerEmailAddress = default(string), string signerName = default(string), string signerRole = default(string), int? order = default(int?), string statusCode = default(string), string declineReason = default(string), int? signedAt = default(int?), int? lastViewedAt = default(int?), int? lastRemindedAt = default(int?), bool hasPin = default(bool), bool? hasSmsAuth = default(bool?), bool? hasSmsDelivery = default(bool?), string smsPhoneNumber = default(string), string reassignedBy = default(string), string reassignmentReason = default(string), string reassignedFrom = default(string), string error = default(string))
+        /// <param name="hasWhatsappDelivery">Whether WhatsApp delivery is enabled for this signer..</param>
+        /// <param name="whatsappPhoneNumber">The WhatsApp phone number used for signature request delivery..</param>
+        public SignatureRequestResponseSignatures(string signatureId = default(string), string signerGroupGuid = default(string), string signerEmailAddress = default(string), string signerName = default(string), string signerRole = default(string), int? order = default(int?), string statusCode = default(string), string declineReason = default(string), int? signedAt = default(int?), int? lastViewedAt = default(int?), int? lastRemindedAt = default(int?), bool hasPin = default(bool), bool? hasSmsAuth = default(bool?), bool? hasSmsDelivery = default(bool?), string smsPhoneNumber = default(string), string reassignedBy = default(string), string reassignmentReason = default(string), string reassignedFrom = default(string), string error = default(string), bool? hasWhatsappDelivery = default(bool?), string whatsappPhoneNumber = default(string))
         {
 
             this.SignatureId = signatureId;
@@ -82,6 +84,8 @@ namespace Dropbox.Sign.Model
             this.ReassignmentReason = reassignmentReason;
             this.ReassignedFrom = reassignedFrom;
             this.Error = error;
+            this.HasWhatsappDelivery = hasWhatsappDelivery;
+            this.WhatsappPhoneNumber = whatsappPhoneNumber;
         }
 
         /// <summary>
@@ -234,6 +238,20 @@ namespace Dropbox.Sign.Model
         public string Error { get; set; }
 
         /// <summary>
+        /// Whether WhatsApp delivery is enabled for this signer.
+        /// </summary>
+        /// <value>Whether WhatsApp delivery is enabled for this signer.</value>
+        [DataMember(Name = "has_whatsapp_delivery", EmitDefaultValue = true)]
+        public bool? HasWhatsappDelivery { get; set; }
+
+        /// <summary>
+        /// The WhatsApp phone number used for signature request delivery.
+        /// </summary>
+        /// <value>The WhatsApp phone number used for signature request delivery.</value>
+        [DataMember(Name = "whatsapp_phone_number", EmitDefaultValue = true)]
+        public string WhatsappPhoneNumber { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -260,6 +278,8 @@ namespace Dropbox.Sign.Model
             sb.Append("  ReassignmentReason: ").Append(ReassignmentReason).Append("\n");
             sb.Append("  ReassignedFrom: ").Append(ReassignedFrom).Append("\n");
             sb.Append("  Error: ").Append(Error).Append("\n");
+            sb.Append("  HasWhatsappDelivery: ").Append(HasWhatsappDelivery).Append("\n");
+            sb.Append("  WhatsappPhoneNumber: ").Append(WhatsappPhoneNumber).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -388,6 +408,16 @@ namespace Dropbox.Sign.Model
                     this.Error == input.Error ||
                     (this.Error != null &&
                     this.Error.Equals(input.Error))
+                ) &&
+                (
+                    this.HasWhatsappDelivery == input.HasWhatsappDelivery ||
+                    (this.HasWhatsappDelivery != null &&
+                    this.HasWhatsappDelivery.Equals(input.HasWhatsappDelivery))
+                ) &&
+                (
+                    this.WhatsappPhoneNumber == input.WhatsappPhoneNumber ||
+                    (this.WhatsappPhoneNumber != null &&
+                    this.WhatsappPhoneNumber.Equals(input.WhatsappPhoneNumber))
                 );
         }
 
@@ -472,6 +502,14 @@ namespace Dropbox.Sign.Model
                 if (this.Error != null)
                 {
                     hashCode = (hashCode * 59) + this.Error.GetHashCode();
+                }
+                if (this.HasWhatsappDelivery != null)
+                {
+                    hashCode = (hashCode * 59) + this.HasWhatsappDelivery.GetHashCode();
+                }
+                if (this.WhatsappPhoneNumber != null)
+                {
+                    hashCode = (hashCode * 59) + this.WhatsappPhoneNumber.GetHashCode();
                 }
                 return hashCode;
             }
@@ -621,6 +659,20 @@ namespace Dropbox.Sign.Model
                 Property = "Error",
                 Type = "string",
                 Value = Error,
+            });
+            types.Add(new OpenApiType()
+            {
+                Name = "has_whatsapp_delivery",
+                Property = "HasWhatsappDelivery",
+                Type = "bool?",
+                Value = HasWhatsappDelivery,
+            });
+            types.Add(new OpenApiType()
+            {
+                Name = "whatsapp_phone_number",
+                Property = "WhatsappPhoneNumber",
+                Type = "string",
+                Value = WhatsappPhoneNumber,
             });
 
             return types;

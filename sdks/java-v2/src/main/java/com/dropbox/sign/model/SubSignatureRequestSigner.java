@@ -38,7 +38,8 @@ import com.dropbox.sign.ApiException;
   SubSignatureRequestSigner.JSON_PROPERTY_ORDER,
   SubSignatureRequestSigner.JSON_PROPERTY_PIN,
   SubSignatureRequestSigner.JSON_PROPERTY_SMS_PHONE_NUMBER,
-  SubSignatureRequestSigner.JSON_PROPERTY_SMS_PHONE_NUMBER_TYPE
+  SubSignatureRequestSigner.JSON_PROPERTY_SMS_PHONE_NUMBER_TYPE,
+  SubSignatureRequestSigner.JSON_PROPERTY_WHATSAPP_PHONE_NUMBER
 })
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 @JsonIgnoreProperties(ignoreUnknown=true)
@@ -101,6 +102,10 @@ public class SubSignatureRequestSigner {
   public static final String JSON_PROPERTY_SMS_PHONE_NUMBER_TYPE = "sms_phone_number_type";
   @jakarta.annotation.Nullable
   private SmsPhoneNumberTypeEnum smsPhoneNumberType;
+
+  public static final String JSON_PROPERTY_WHATSAPP_PHONE_NUMBER = "whatsapp_phone_number";
+  @jakarta.annotation.Nullable
+  private String whatsappPhoneNumber;
 
   public SubSignatureRequestSigner() { 
   }
@@ -270,6 +275,31 @@ public class SubSignatureRequestSigner {
   }
 
 
+  public SubSignatureRequestSigner whatsappPhoneNumber(@jakarta.annotation.Nullable String whatsappPhoneNumber) {
+    this.whatsappPhoneNumber = whatsappPhoneNumber;
+    return this;
+  }
+
+  /**
+   * An E.164-formatted phone number for receiving a link to complete the signature request via WhatsApp.  By using this feature, you agree that you are responsible for obtaining each signer&#39;s consent to receive WhatsApp messages from Dropbox Sign about this signature request. Obtain consent from all signers who will receive WhatsApp messages before enabling WhatsApp delivery.  **Note:** WhatsApp delivery requires the Multi-Channel Delivery add-on and is unavailable in test mode.
+   * @return whatsappPhoneNumber
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_WHATSAPP_PHONE_NUMBER, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public String getWhatsappPhoneNumber() {
+    return whatsappPhoneNumber;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_WHATSAPP_PHONE_NUMBER, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setWhatsappPhoneNumber(@jakarta.annotation.Nullable String whatsappPhoneNumber) {
+    this.whatsappPhoneNumber = whatsappPhoneNumber;
+  }
+
+
   /**
    * Return true if this SubSignatureRequestSigner object is equal to o.
    */
@@ -287,12 +317,13 @@ public class SubSignatureRequestSigner {
         Objects.equals(this.order, subSignatureRequestSigner.order) &&
         Objects.equals(this.pin, subSignatureRequestSigner.pin) &&
         Objects.equals(this.smsPhoneNumber, subSignatureRequestSigner.smsPhoneNumber) &&
-        Objects.equals(this.smsPhoneNumberType, subSignatureRequestSigner.smsPhoneNumberType);
+        Objects.equals(this.smsPhoneNumberType, subSignatureRequestSigner.smsPhoneNumberType) &&
+        Objects.equals(this.whatsappPhoneNumber, subSignatureRequestSigner.whatsappPhoneNumber);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(name, emailAddress, order, pin, smsPhoneNumber, smsPhoneNumberType);
+    return Objects.hash(name, emailAddress, order, pin, smsPhoneNumber, smsPhoneNumberType, whatsappPhoneNumber);
   }
 
   @Override
@@ -305,6 +336,7 @@ public class SubSignatureRequestSigner {
     sb.append("    pin: ").append(toIndentedString(pin)).append("\n");
     sb.append("    smsPhoneNumber: ").append(toIndentedString(smsPhoneNumber)).append("\n");
     sb.append("    smsPhoneNumberType: ").append(toIndentedString(smsPhoneNumberType)).append("\n");
+    sb.append("    whatsappPhoneNumber: ").append(toIndentedString(whatsappPhoneNumber)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -425,6 +457,25 @@ public class SubSignatureRequestSigner {
         }
         else {
             map.put("sms_phone_number_type", JSON.getDefault().getMapper().writeValueAsString(smsPhoneNumberType));
+        }
+    }
+    if (whatsappPhoneNumber != null) {
+        if (isFileTypeOrListOfFiles(whatsappPhoneNumber)) {
+            fileTypeFound = true;
+        }
+
+        if (whatsappPhoneNumber.getClass().equals(java.io.File.class) ||
+            whatsappPhoneNumber.getClass().equals(Integer.class) ||
+            whatsappPhoneNumber.getClass().equals(String.class) ||
+            whatsappPhoneNumber.getClass().isEnum()) {
+            map.put("whatsapp_phone_number", whatsappPhoneNumber);
+        } else if (isListOfFile(whatsappPhoneNumber)) {
+            for(int i = 0; i< getListSize(whatsappPhoneNumber); i++) {
+                map.put("whatsapp_phone_number[" + i + "]", getFromList(whatsappPhoneNumber, i));
+            }
+        }
+        else {
+            map.put("whatsapp_phone_number", JSON.getDefault().getMapper().writeValueAsString(whatsappPhoneNumber));
         }
     }
     } catch (Exception e) {
