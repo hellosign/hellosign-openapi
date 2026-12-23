@@ -1298,6 +1298,13 @@
 
   If `delivery`, a link to complete the signature request is delivered via SMS (_and_ email).
 
+"Sub::SignatureRequestSigner::SIGNER_WHATSAPP_PHONE_NUMBER": |-
+  An E.164-formatted phone number for receiving a link to complete the signature request via WhatsApp.
+
+  By using this feature, you agree that you are responsible for obtaining each signer's consent to receive WhatsApp messages from Dropbox Sign about this signature request. Obtain consent from all signers who will receive WhatsApp messages before enabling WhatsApp delivery.
+
+  **Note:** WhatsApp delivery requires the Multi-Channel Delivery add-on and is unavailable in test mode.
+
 "SignatureRequestSignerExperience::DESCRIPTION": Configuration options for modifying the settings of the signer application. Supports changing the form view behavior.
 "Sub::SignatureRequestTemplateSigner::DESCRIPTION": Add Signers to your Templated-based Signature Request.
 "Sub::SignatureRequestTemplateSigner::EMAIL_ADDRESS": The email address of the signer.
@@ -1317,6 +1324,13 @@
   If `authentication`, signer is sent a verification code via SMS that is required to access the document.
 
   If `delivery`, a link to complete the signature request is delivered via SMS (_and_ email).
+
+"Sub::SignatureRequestTemplateSigner::WHATSAPP_PHONE_NUMBER": |-
+  An E.164-formatted phone number for receiving a link to complete the signature request via WhatsApp.
+
+  By using this feature, you agree that you are responsible for obtaining each signer's consent to receive WhatsApp messages from Dropbox Sign about this signature request. Obtain consent from all signers who will receive WhatsApp messages before enabling WhatsApp delivery.
+
+  **Note:** WhatsApp delivery requires the Multi-Channel Delivery add-on and is unavailable in test mode.
 
 "Sub::SenderOptions::DESCRIPTION": Controls which signer experience settings the sender can change and sets defaults for the signing experience. Omitted values inherit saved settings where available.
 "Sub::SenderOptions::SIGNER_EXPERIENCE_CONTROL": |-
@@ -1731,7 +1745,9 @@
 "SignatureRequestResponseSignatures::HAS_PIN": Boolean to indicate whether this signature requires a PIN to access.
 "SignatureRequestResponseSignatures::HAS_SMS_AUTH": Boolean to indicate whether this signature has SMS authentication enabled.
 "SignatureRequestResponseSignatures::HAS_SMS_DELIVERY": Boolean to indicate whether this signature has SMS delivery enabled.
+"SignatureRequestResponseSignatures::HAS_WHATSAPP_DELIVERY": Whether WhatsApp delivery is enabled for this signer.
 "SignatureRequestResponseSignatures::SMS_PHONE_NUMBER": The SMS phone number used for authentication or signature request delivery.
+"SignatureRequestResponseSignatures::WHATSAPP_PHONE_NUMBER": The WhatsApp phone number used for signature request delivery.
 "SignatureRequestResponseSignatures::LAST_VIEWED_AT": The time that the document was last viewed by this signer or null.
 "SignatureRequestResponseSignatures::LAST_REMINDED_AT": The time the last reminder email was sent to the signer or null.
 "SignatureRequestResponseSignatures::NUM_PAGES": Total number of pages available
