@@ -77,6 +77,8 @@ class SignatureRequestResponseSignatures implements ModelInterface, ArrayAccess,
         'reassignment_reason' => 'string',
         'reassigned_from' => 'string',
         'error' => 'string',
+        'has_whatsapp_delivery' => 'bool',
+        'whatsapp_phone_number' => 'string',
     ];
 
     /**
@@ -106,6 +108,8 @@ class SignatureRequestResponseSignatures implements ModelInterface, ArrayAccess,
         'reassignment_reason' => null,
         'reassigned_from' => null,
         'error' => null,
+        'has_whatsapp_delivery' => null,
+        'whatsapp_phone_number' => null,
     ];
 
     /**
@@ -133,6 +137,8 @@ class SignatureRequestResponseSignatures implements ModelInterface, ArrayAccess,
         'reassignment_reason' => true,
         'reassigned_from' => true,
         'error' => true,
+        'has_whatsapp_delivery' => true,
+        'whatsapp_phone_number' => true,
     ];
 
     /**
@@ -232,6 +238,8 @@ class SignatureRequestResponseSignatures implements ModelInterface, ArrayAccess,
         'reassignment_reason' => 'reassignment_reason',
         'reassigned_from' => 'reassigned_from',
         'error' => 'error',
+        'has_whatsapp_delivery' => 'has_whatsapp_delivery',
+        'whatsapp_phone_number' => 'whatsapp_phone_number',
     ];
 
     /**
@@ -259,6 +267,8 @@ class SignatureRequestResponseSignatures implements ModelInterface, ArrayAccess,
         'reassignment_reason' => 'setReassignmentReason',
         'reassigned_from' => 'setReassignedFrom',
         'error' => 'setError',
+        'has_whatsapp_delivery' => 'setHasWhatsappDelivery',
+        'whatsapp_phone_number' => 'setWhatsappPhoneNumber',
     ];
 
     /**
@@ -286,6 +296,8 @@ class SignatureRequestResponseSignatures implements ModelInterface, ArrayAccess,
         'reassignment_reason' => 'getReassignmentReason',
         'reassigned_from' => 'getReassignedFrom',
         'error' => 'getError',
+        'has_whatsapp_delivery' => 'getHasWhatsappDelivery',
+        'whatsapp_phone_number' => 'getWhatsappPhoneNumber',
     ];
 
     /**
@@ -363,6 +375,8 @@ class SignatureRequestResponseSignatures implements ModelInterface, ArrayAccess,
         $this->setIfExists('reassignment_reason', $data ?? [], null);
         $this->setIfExists('reassigned_from', $data ?? [], null);
         $this->setIfExists('error', $data ?? [], null);
+        $this->setIfExists('has_whatsapp_delivery', $data ?? [], null);
+        $this->setIfExists('whatsapp_phone_number', $data ?? [], null);
     }
 
     /**
@@ -1036,6 +1050,74 @@ class SignatureRequestResponseSignatures implements ModelInterface, ArrayAccess,
             }
         }
         $this->container['error'] = $error;
+
+        return $this;
+    }
+
+    /**
+     * Gets has_whatsapp_delivery
+     *
+     * @return bool|null
+     */
+    public function getHasWhatsappDelivery()
+    {
+        return $this->container['has_whatsapp_delivery'];
+    }
+
+    /**
+     * Sets has_whatsapp_delivery
+     *
+     * @param bool|null $has_whatsapp_delivery whether WhatsApp delivery is enabled for this signer
+     *
+     * @return self
+     */
+    public function setHasWhatsappDelivery(?bool $has_whatsapp_delivery)
+    {
+        if (is_null($has_whatsapp_delivery)) {
+            array_push($this->openAPINullablesSetToNull, 'has_whatsapp_delivery');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('has_whatsapp_delivery', $nullablesSetToNull);
+            if ($index !== false) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['has_whatsapp_delivery'] = $has_whatsapp_delivery;
+
+        return $this;
+    }
+
+    /**
+     * Gets whatsapp_phone_number
+     *
+     * @return string|null
+     */
+    public function getWhatsappPhoneNumber()
+    {
+        return $this->container['whatsapp_phone_number'];
+    }
+
+    /**
+     * Sets whatsapp_phone_number
+     *
+     * @param string|null $whatsapp_phone_number the WhatsApp phone number used for signature request delivery
+     *
+     * @return self
+     */
+    public function setWhatsappPhoneNumber(?string $whatsapp_phone_number)
+    {
+        if (is_null($whatsapp_phone_number)) {
+            array_push($this->openAPINullablesSetToNull, 'whatsapp_phone_number');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('whatsapp_phone_number', $nullablesSetToNull);
+            if ($index !== false) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['whatsapp_phone_number'] = $whatsapp_phone_number;
 
         return $this;
     }

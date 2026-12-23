@@ -27757,6 +27757,15 @@ components:
           enum:
             - authentication
             - delivery
+        whatsapp_phone_number:
+          description: |-
+            An E.164-formatted phone number for receiving a link to complete the signature request via WhatsApp.
+
+            By using this feature, you agree that you are responsible for obtaining each signer's consent to receive WhatsApp messages from Dropbox Sign about this signature request. Obtain consent from all signers who will receive WhatsApp messages before enabling WhatsApp delivery.
+
+            **Note:** WhatsApp delivery requires the Multi-Channel Delivery add-on and is unavailable in test mode.
+          type: string
+          x-fern-availability: beta
       type: object
     SubSignatureRequestTemplateSigner:
       required:
@@ -27798,6 +27807,15 @@ components:
           enum:
             - authentication
             - delivery
+        whatsapp_phone_number:
+          description: |-
+            An E.164-formatted phone number for receiving a link to complete the signature request via WhatsApp.
+
+            By using this feature, you agree that you are responsible for obtaining each signer's consent to receive WhatsApp messages from Dropbox Sign about this signature request. Obtain consent from all signers who will receive WhatsApp messages before enabling WhatsApp delivery.
+
+            **Note:** WhatsApp delivery requires the Multi-Channel Delivery add-on and is unavailable in test mode.
+          type: string
+          x-fern-availability: beta
       type: object
     SubUnclaimedDraftSigner:
       required:
@@ -30894,6 +30912,16 @@ components:
           description: 'Error message pertaining to this signer, or null.'
           type: string
           nullable: true
+        has_whatsapp_delivery:
+          description: Whether WhatsApp delivery is enabled for this signer.
+          type: boolean
+          nullable: true
+          x-fern-availability: beta
+        whatsapp_phone_number:
+          description: The WhatsApp phone number used for signature request delivery.
+          type: string
+          nullable: true
+          x-fern-availability: beta
       type: object
       x-internal-class: true
     SignatureRequestSignerExperience:

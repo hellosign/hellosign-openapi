@@ -74,7 +74,8 @@ namespace Dropbox.Sign.Model
         /// <param name="pin">The 4- to 12-character access code that will secure this signer&#39;s signature page..</param>
         /// <param name="smsPhoneNumber">An E.164 formatted phone number.  By using the feature, you agree you are responsible for obtaining a signer&#39;s consent to receive text messages from Dropbox Sign related to this signature request and confirm you have obtained such consent from all signers prior to enabling SMS delivery for this signature request. [Learn more](https://faq.hellosign.com/hc/en-us/articles/15815316468877-Dropbox-Sign-SMS-tools-add-on).  **NOTE:** Not available in test mode and requires a Standard plan or higher..</param>
         /// <param name="smsPhoneNumberType">Specifies the feature used with the &#x60;sms_phone_number&#x60;. Default &#x60;authentication&#x60;.  If &#x60;authentication&#x60;, signer is sent a verification code via SMS that is required to access the document.  If &#x60;delivery&#x60;, a link to complete the signature request is delivered via SMS (_and_ email)..</param>
-        public SubSignatureRequestTemplateSigner(string role = default(string), string name = default(string), string emailAddress = default(string), string pin = default(string), string smsPhoneNumber = default(string), SmsPhoneNumberTypeEnum? smsPhoneNumberType = default(SmsPhoneNumberTypeEnum?))
+        /// <param name="whatsappPhoneNumber">An E.164-formatted phone number for receiving a link to complete the signature request via WhatsApp.  By using this feature, you agree that you are responsible for obtaining each signer&#39;s consent to receive WhatsApp messages from Dropbox Sign about this signature request. Obtain consent from all signers who will receive WhatsApp messages before enabling WhatsApp delivery.  **Note:** WhatsApp delivery requires the Multi-Channel Delivery add-on and is unavailable in test mode..</param>
+        public SubSignatureRequestTemplateSigner(string role = default(string), string name = default(string), string emailAddress = default(string), string pin = default(string), string smsPhoneNumber = default(string), SmsPhoneNumberTypeEnum? smsPhoneNumberType = default(SmsPhoneNumberTypeEnum?), string whatsappPhoneNumber = default(string))
         {
 
             // to ensure "role" is required (not null)
@@ -98,6 +99,7 @@ namespace Dropbox.Sign.Model
             this.Pin = pin;
             this.SmsPhoneNumber = smsPhoneNumber;
             this.SmsPhoneNumberType = smsPhoneNumberType;
+            this.WhatsappPhoneNumber = whatsappPhoneNumber;
         }
 
         /// <summary>
@@ -152,6 +154,13 @@ namespace Dropbox.Sign.Model
         public string SmsPhoneNumber { get; set; }
 
         /// <summary>
+        /// An E.164-formatted phone number for receiving a link to complete the signature request via WhatsApp.  By using this feature, you agree that you are responsible for obtaining each signer&#39;s consent to receive WhatsApp messages from Dropbox Sign about this signature request. Obtain consent from all signers who will receive WhatsApp messages before enabling WhatsApp delivery.  **Note:** WhatsApp delivery requires the Multi-Channel Delivery add-on and is unavailable in test mode.
+        /// </summary>
+        /// <value>An E.164-formatted phone number for receiving a link to complete the signature request via WhatsApp.  By using this feature, you agree that you are responsible for obtaining each signer&#39;s consent to receive WhatsApp messages from Dropbox Sign about this signature request. Obtain consent from all signers who will receive WhatsApp messages before enabling WhatsApp delivery.  **Note:** WhatsApp delivery requires the Multi-Channel Delivery add-on and is unavailable in test mode.</value>
+        [DataMember(Name = "whatsapp_phone_number", EmitDefaultValue = true)]
+        public string WhatsappPhoneNumber { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -165,6 +174,7 @@ namespace Dropbox.Sign.Model
             sb.Append("  Pin: ").Append(Pin).Append("\n");
             sb.Append("  SmsPhoneNumber: ").Append(SmsPhoneNumber).Append("\n");
             sb.Append("  SmsPhoneNumberType: ").Append(SmsPhoneNumberType).Append("\n");
+            sb.Append("  WhatsappPhoneNumber: ").Append(WhatsappPhoneNumber).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -228,6 +238,11 @@ namespace Dropbox.Sign.Model
                 (
                     this.SmsPhoneNumberType == input.SmsPhoneNumberType ||
                     this.SmsPhoneNumberType.Equals(input.SmsPhoneNumberType)
+                ) &&
+                (
+                    this.WhatsappPhoneNumber == input.WhatsappPhoneNumber ||
+                    (this.WhatsappPhoneNumber != null &&
+                    this.WhatsappPhoneNumber.Equals(input.WhatsappPhoneNumber))
                 );
         }
 
@@ -261,6 +276,10 @@ namespace Dropbox.Sign.Model
                     hashCode = (hashCode * 59) + this.SmsPhoneNumber.GetHashCode();
                 }
                 hashCode = (hashCode * 59) + this.SmsPhoneNumberType.GetHashCode();
+                if (this.WhatsappPhoneNumber != null)
+                {
+                    hashCode = (hashCode * 59) + this.WhatsappPhoneNumber.GetHashCode();
+                }
                 return hashCode;
             }
         }
@@ -330,6 +349,13 @@ namespace Dropbox.Sign.Model
                 Property = "SmsPhoneNumberType",
                 Type = "string",
                 Value = SmsPhoneNumberType,
+            });
+            types.Add(new OpenApiType()
+            {
+                Name = "whatsapp_phone_number",
+                Property = "WhatsappPhoneNumber",
+                Type = "string",
+                Value = WhatsappPhoneNumber,
             });
 
             return types;

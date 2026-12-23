@@ -101,6 +101,14 @@ class SignatureRequestResponseSignatures(BaseModel):
     error: Optional[StrictStr] = Field(
         default=None, description="Error message pertaining to this signer, or null."
     )
+    has_whatsapp_delivery: Optional[StrictBool] = Field(
+        default=None,
+        description="Whether WhatsApp delivery is enabled for this signer.",
+    )
+    whatsapp_phone_number: Optional[StrictStr] = Field(
+        default=None,
+        description="The WhatsApp phone number used for signature request delivery.",
+    )
     __properties: ClassVar[List[str]] = [
         "signature_id",
         "signer_group_guid",
@@ -121,6 +129,8 @@ class SignatureRequestResponseSignatures(BaseModel):
         "reassignment_reason",
         "reassigned_from",
         "error",
+        "has_whatsapp_delivery",
+        "whatsapp_phone_number",
     ]
 
     model_config = ConfigDict(
@@ -205,6 +215,8 @@ class SignatureRequestResponseSignatures(BaseModel):
                 "reassignment_reason": obj.get("reassignment_reason"),
                 "reassigned_from": obj.get("reassigned_from"),
                 "error": obj.get("error"),
+                "has_whatsapp_delivery": obj.get("has_whatsapp_delivery"),
+                "whatsapp_phone_number": obj.get("whatsapp_phone_number"),
             }
         )
         return _obj
@@ -241,6 +253,8 @@ class SignatureRequestResponseSignatures(BaseModel):
             "reassignment_reason": "(str,)",
             "reassigned_from": "(str,)",
             "error": "(str,)",
+            "has_whatsapp_delivery": "(bool,)",
+            "whatsapp_phone_number": "(str,)",
         }
 
     @classmethod

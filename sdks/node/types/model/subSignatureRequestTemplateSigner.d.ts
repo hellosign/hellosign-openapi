@@ -6,6 +6,7 @@ export declare class SubSignatureRequestTemplateSigner {
     "pin"?: string;
     "smsPhoneNumber"?: string;
     "smsPhoneNumberType"?: SubSignatureRequestTemplateSigner.SmsPhoneNumberTypeEnum;
+    "whatsappPhoneNumber"?: string;
     static discriminator: string | undefined;
     static attributeTypeMap: AttributeTypeMap;
     static getAttributeTypeMap(): AttributeTypeMap;

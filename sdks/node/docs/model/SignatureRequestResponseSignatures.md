@@ -25,5 +25,7 @@ Name | Type | Description | Notes
 | `reassignmentReason` | ```string``` |  Reason provided by original signer who reassigned to this signer.  |  |
 | `reassignedFrom` | ```string``` |  Previous signature identifier.  |  |
 | `error` | ```string``` |  Error message pertaining to this signer, or null.  |  |
+| `hasWhatsappDelivery` | ```boolean``` |  Whether WhatsApp delivery is enabled for this signer.  |  |
+| `whatsappPhoneNumber` | ```string``` |  The WhatsApp phone number used for signature request delivery.  |  |
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

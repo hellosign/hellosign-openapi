@@ -27,6 +27,8 @@ An array of signature objects, 1 for each signer.
 | `reassignmentReason` | ```String``` |  Reason provided by original signer who reassigned to this signer.  |  |
 | `reassignedFrom` | ```String``` |  Previous signature identifier.  |  |
 | `error` | ```String``` |  Error message pertaining to this signer, or null.  |  |
+| `hasWhatsappDelivery` | ```Boolean``` |  Whether WhatsApp delivery is enabled for this signer.  |  |
+| `whatsappPhoneNumber` | ```String``` |  The WhatsApp phone number used for signature request delivery.  |  |
 
 
 

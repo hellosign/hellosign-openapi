@@ -19,6 +19,8 @@ export declare class SignatureRequestResponseSignatures {
     "reassignmentReason"?: string | null;
     "reassignedFrom"?: string | null;
     "error"?: string | null;
+    "hasWhatsappDelivery"?: boolean | null;
+    "whatsappPhoneNumber"?: string | null;
     static discriminator: string | undefined;
     static attributeTypeMap: AttributeTypeMap;
     static getAttributeTypeMap(): AttributeTypeMap;

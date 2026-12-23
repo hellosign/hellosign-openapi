@@ -42,6 +42,10 @@ module Dropbox::Sign
     # @return [String]
     attr_accessor :sms_phone_number_type
 
+    # An E.164-formatted phone number for receiving a link to complete the signature request via WhatsApp.  By using this feature, you agree that you are responsible for obtaining each signer's consent to receive WhatsApp messages from Dropbox Sign about this signature request. Obtain consent from all signers who will receive WhatsApp messages before enabling WhatsApp delivery.  **Note:** WhatsApp delivery requires the Multi-Channel Delivery add-on and is unavailable in test mode.
+    # @return [String]
+    attr_accessor :whatsapp_phone_number
+
     class EnumAttributeValidator
       attr_reader :datatype
       attr_reader :allowable_values
@@ -72,7 +76,8 @@ module Dropbox::Sign
         :'order' => :'order',
         :'pin' => :'pin',
         :'sms_phone_number' => :'sms_phone_number',
-        :'sms_phone_number_type' => :'sms_phone_number_type'
+        :'sms_phone_number_type' => :'sms_phone_number_type',
+        :'whatsapp_phone_number' => :'whatsapp_phone_number'
       }
     end
 
@@ -94,7 +99,8 @@ module Dropbox::Sign
         :'order' => :'Integer',
         :'pin' => :'String',
         :'sms_phone_number' => :'String',
-        :'sms_phone_number_type' => :'String'
+        :'sms_phone_number_type' => :'String',
+        :'whatsapp_phone_number' => :'String'
       }
     end
 
@@ -178,6 +184,10 @@ module Dropbox::Sign
 
       if attributes.key?(:'sms_phone_number_type')
         self.sms_phone_number_type = attributes[:'sms_phone_number_type']
+      end
+
+      if attributes.key?(:'whatsapp_phone_number')
+        self.whatsapp_phone_number = attributes[:'whatsapp_phone_number']
       end
     end
 
@@ -270,7 +280,8 @@ module Dropbox::Sign
           order == o.order &&
           pin == o.pin &&
           sms_phone_number == o.sms_phone_number &&
-          sms_phone_number_type == o.sms_phone_number_type
+          sms_phone_number_type == o.sms_phone_number_type &&
+          whatsapp_phone_number == o.whatsapp_phone_number
     end
 
     # @see the `==` method
@@ -282,7 +293,7 @@ module Dropbox::Sign
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [name, email_address, order, pin, sms_phone_number, sms_phone_number_type].hash
+      [name, email_address, order, pin, sms_phone_number, sms_phone_number_type, whatsapp_phone_number].hash
     end
 
     # Builds the object from hash

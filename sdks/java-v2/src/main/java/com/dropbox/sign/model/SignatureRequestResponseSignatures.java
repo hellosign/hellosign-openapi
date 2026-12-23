@@ -51,7 +51,9 @@ import com.dropbox.sign.ApiException;
   SignatureRequestResponseSignatures.JSON_PROPERTY_REASSIGNED_BY,
   SignatureRequestResponseSignatures.JSON_PROPERTY_REASSIGNMENT_REASON,
   SignatureRequestResponseSignatures.JSON_PROPERTY_REASSIGNED_FROM,
-  SignatureRequestResponseSignatures.JSON_PROPERTY_ERROR
+  SignatureRequestResponseSignatures.JSON_PROPERTY_ERROR,
+  SignatureRequestResponseSignatures.JSON_PROPERTY_HAS_WHATSAPP_DELIVERY,
+  SignatureRequestResponseSignatures.JSON_PROPERTY_WHATSAPP_PHONE_NUMBER
 })
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 @JsonIgnoreProperties(ignoreUnknown=true)
@@ -131,6 +133,14 @@ public class SignatureRequestResponseSignatures {
   public static final String JSON_PROPERTY_ERROR = "error";
   @jakarta.annotation.Nullable
   private String error;
+
+  public static final String JSON_PROPERTY_HAS_WHATSAPP_DELIVERY = "has_whatsapp_delivery";
+  @jakarta.annotation.Nullable
+  private Boolean hasWhatsappDelivery;
+
+  public static final String JSON_PROPERTY_WHATSAPP_PHONE_NUMBER = "whatsapp_phone_number";
+  @jakarta.annotation.Nullable
+  private String whatsappPhoneNumber;
 
   public SignatureRequestResponseSignatures() { 
   }
@@ -625,6 +635,56 @@ public class SignatureRequestResponseSignatures {
   }
 
 
+  public SignatureRequestResponseSignatures hasWhatsappDelivery(@jakarta.annotation.Nullable Boolean hasWhatsappDelivery) {
+    this.hasWhatsappDelivery = hasWhatsappDelivery;
+    return this;
+  }
+
+  /**
+   * Whether WhatsApp delivery is enabled for this signer.
+   * @return hasWhatsappDelivery
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_HAS_WHATSAPP_DELIVERY, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public Boolean getHasWhatsappDelivery() {
+    return hasWhatsappDelivery;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_HAS_WHATSAPP_DELIVERY, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setHasWhatsappDelivery(@jakarta.annotation.Nullable Boolean hasWhatsappDelivery) {
+    this.hasWhatsappDelivery = hasWhatsappDelivery;
+  }
+
+
+  public SignatureRequestResponseSignatures whatsappPhoneNumber(@jakarta.annotation.Nullable String whatsappPhoneNumber) {
+    this.whatsappPhoneNumber = whatsappPhoneNumber;
+    return this;
+  }
+
+  /**
+   * The WhatsApp phone number used for signature request delivery.
+   * @return whatsappPhoneNumber
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_WHATSAPP_PHONE_NUMBER, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public String getWhatsappPhoneNumber() {
+    return whatsappPhoneNumber;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_WHATSAPP_PHONE_NUMBER, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setWhatsappPhoneNumber(@jakarta.annotation.Nullable String whatsappPhoneNumber) {
+    this.whatsappPhoneNumber = whatsappPhoneNumber;
+  }
+
+
   /**
    * Return true if this SignatureRequestResponseSignatures object is equal to o.
    */
@@ -655,12 +715,14 @@ public class SignatureRequestResponseSignatures {
         Objects.equals(this.reassignedBy, signatureRequestResponseSignatures.reassignedBy) &&
         Objects.equals(this.reassignmentReason, signatureRequestResponseSignatures.reassignmentReason) &&
         Objects.equals(this.reassignedFrom, signatureRequestResponseSignatures.reassignedFrom) &&
-        Objects.equals(this.error, signatureRequestResponseSignatures.error);
+        Objects.equals(this.error, signatureRequestResponseSignatures.error) &&
+        Objects.equals(this.hasWhatsappDelivery, signatureRequestResponseSignatures.hasWhatsappDelivery) &&
+        Objects.equals(this.whatsappPhoneNumber, signatureRequestResponseSignatures.whatsappPhoneNumber);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(signatureId, signerGroupGuid, signerEmailAddress, signerName, signerRole, order, statusCode, declineReason, signedAt, lastViewedAt, lastRemindedAt, hasPin, hasSmsAuth, hasSmsDelivery, smsPhoneNumber, reassignedBy, reassignmentReason, reassignedFrom, error);
+    return Objects.hash(signatureId, signerGroupGuid, signerEmailAddress, signerName, signerRole, order, statusCode, declineReason, signedAt, lastViewedAt, lastRemindedAt, hasPin, hasSmsAuth, hasSmsDelivery, smsPhoneNumber, reassignedBy, reassignmentReason, reassignedFrom, error, hasWhatsappDelivery, whatsappPhoneNumber);
   }
 
   @Override
@@ -686,6 +748,8 @@ public class SignatureRequestResponseSignatures {
     sb.append("    reassignmentReason: ").append(toIndentedString(reassignmentReason)).append("\n");
     sb.append("    reassignedFrom: ").append(toIndentedString(reassignedFrom)).append("\n");
     sb.append("    error: ").append(toIndentedString(error)).append("\n");
+    sb.append("    hasWhatsappDelivery: ").append(toIndentedString(hasWhatsappDelivery)).append("\n");
+    sb.append("    whatsappPhoneNumber: ").append(toIndentedString(whatsappPhoneNumber)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -1053,6 +1117,44 @@ public class SignatureRequestResponseSignatures {
         }
         else {
             map.put("error", JSON.getDefault().getMapper().writeValueAsString(error));
+        }
+    }
+    if (hasWhatsappDelivery != null) {
+        if (isFileTypeOrListOfFiles(hasWhatsappDelivery)) {
+            fileTypeFound = true;
+        }
+
+        if (hasWhatsappDelivery.getClass().equals(java.io.File.class) ||
+            hasWhatsappDelivery.getClass().equals(Integer.class) ||
+            hasWhatsappDelivery.getClass().equals(String.class) ||
+            hasWhatsappDelivery.getClass().isEnum()) {
+            map.put("has_whatsapp_delivery", hasWhatsappDelivery);
+        } else if (isListOfFile(hasWhatsappDelivery)) {
+            for(int i = 0; i< getListSize(hasWhatsappDelivery); i++) {
+                map.put("has_whatsapp_delivery[" + i + "]", getFromList(hasWhatsappDelivery, i));
+            }
+        }
+        else {
+            map.put("has_whatsapp_delivery", JSON.getDefault().getMapper().writeValueAsString(hasWhatsappDelivery));
+        }
+    }
+    if (whatsappPhoneNumber != null) {
+        if (isFileTypeOrListOfFiles(whatsappPhoneNumber)) {
+            fileTypeFound = true;
+        }
+
+        if (whatsappPhoneNumber.getClass().equals(java.io.File.class) ||
+            whatsappPhoneNumber.getClass().equals(Integer.class) ||
+            whatsappPhoneNumber.getClass().equals(String.class) ||
+            whatsappPhoneNumber.getClass().isEnum()) {
+            map.put("whatsapp_phone_number", whatsappPhoneNumber);
+        } else if (isListOfFile(whatsappPhoneNumber)) {
+            for(int i = 0; i< getListSize(whatsappPhoneNumber); i++) {
+                map.put("whatsapp_phone_number[" + i + "]", getFromList(whatsappPhoneNumber, i));
+            }
+        }
+        else {
+            map.put("whatsapp_phone_number", JSON.getDefault().getMapper().writeValueAsString(whatsappPhoneNumber));
         }
     }
     } catch (Exception e) {
