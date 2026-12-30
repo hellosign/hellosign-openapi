@@ -39,10 +39,8 @@ See [EventCallbackExample](examples/EventCallbackExample.go).
 
 ## Example safety
 
-Examples that change account resources require `DROPBOX_SIGN_CONFIRM` set
-to the exact operation name, such as `TeamDelete`. Use a disposable account.
-A confirmed operation can remove a team or incur charges. Keep this variable
-scoped to one command.
+Use a disposable account when running examples that change resources.
+Some operations can delete a team or incur charges.
 
 The default HTTP client has a two-minute timeout. Configure your own client
 for longer transfers. Debug logging reports the HTTP method and status only.

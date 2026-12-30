@@ -11,9 +11,6 @@ import (
 )
 
 func main() {
-	if os.Getenv("DROPBOX_SIGN_CONFIRM") != "FaxLineCreate" {
-		log.Fatal("This example purchases a fax line. Set DROPBOX_SIGN_CONFIRM=FaxLineCreate to proceed.")
-	}
 	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
 	defer cancel()
 	key := os.Getenv("DROPBOX_SIGN_API_KEY")
