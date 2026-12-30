@@ -11,9 +11,6 @@ import (
 )
 
 func main() {
-	if os.Getenv("DROPBOX_SIGN_CONFIRM") != "ApiAppUpdate" {
-		log.Fatal("This example modifies the connected account or its resources. Set DROPBOX_SIGN_CONFIRM=ApiAppUpdate to proceed.")
-	}
 	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
 	defer cancel()
 	key := os.Getenv("DROPBOX_SIGN_API_KEY")

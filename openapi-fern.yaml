@@ -724,9 +724,6 @@ paths:
             )
 
             func main() {
-            	if os.Getenv("DROPBOX_SIGN_CONFIRM") != "AccountCreate" {
-            		log.Fatal("This example modifies the connected account or its resources. Set DROPBOX_SIGN_CONFIRM=AccountCreate to proceed.")
-            	}
             	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
             	defer cancel()
             	key := os.Getenv("DROPBOX_SIGN_API_KEY")
@@ -1293,9 +1290,6 @@ paths:
             )
 
             func main() {
-            	if os.Getenv("DROPBOX_SIGN_CONFIRM") != "AccountUpdate" {
-            		log.Fatal("This example modifies the connected account or its resources. Set DROPBOX_SIGN_CONFIRM=AccountUpdate to proceed.")
-            	}
             	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
             	defer cancel()
             	key := os.Getenv("DROPBOX_SIGN_API_KEY")
@@ -1974,9 +1968,6 @@ paths:
             )
 
             func main() {
-            	if os.Getenv("DROPBOX_SIGN_CONFIRM") != "AccountSettingsUpdate" {
-            		log.Fatal("This example disables tamper protection and unsets the company. Set DROPBOX_SIGN_CONFIRM=AccountSettingsUpdate to proceed.")
-            	}
             	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
             	defer cancel()
             	key := os.Getenv("DROPBOX_SIGN_API_KEY")
@@ -2688,9 +2679,6 @@ paths:
             )
 
             func main() {
-            	if os.Getenv("DROPBOX_SIGN_CONFIRM") != "ApiAppCreate" {
-            		log.Fatal("This example modifies the connected account or its resources. Set DROPBOX_SIGN_CONFIRM=ApiAppCreate to proceed.")
-            	}
             	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
             	defer cancel()
             	key := os.Getenv("DROPBOX_SIGN_API_KEY")
@@ -3401,9 +3389,6 @@ paths:
             )
 
             func main() {
-            	if os.Getenv("DROPBOX_SIGN_CONFIRM") != "ApiAppUpdate" {
-            		log.Fatal("This example modifies the connected account or its resources. Set DROPBOX_SIGN_CONFIRM=ApiAppUpdate to proceed.")
-            	}
             	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
             	defer cancel()
             	key := os.Getenv("DROPBOX_SIGN_API_KEY")
@@ -3674,9 +3659,6 @@ paths:
             )
 
             func main() {
-            	if os.Getenv("DROPBOX_SIGN_CONFIRM") != "ApiAppDelete" {
-            		log.Fatal("This example modifies the connected account or its resources. Set DROPBOX_SIGN_CONFIRM=ApiAppDelete to proceed.")
-            	}
             	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
             	defer cancel()
             	key := os.Getenv("DROPBOX_SIGN_API_KEY")
@@ -5953,9 +5935,6 @@ paths:
             )
 
             func main() {
-            	if os.Getenv("DROPBOX_SIGN_CONFIRM") != "FaxDelete" {
-            		log.Fatal("This example modifies the connected account or its resources. Set DROPBOX_SIGN_CONFIRM=FaxDelete to proceed.")
-            	}
             	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
             	defer cancel()
             	key := os.Getenv("DROPBOX_SIGN_API_KEY")
@@ -6506,9 +6485,6 @@ paths:
             )
 
             func main() {
-            	if os.Getenv("DROPBOX_SIGN_CONFIRM") != "FaxLineAddUser" {
-            		log.Fatal("This example modifies the connected account or its resources. Set DROPBOX_SIGN_CONFIRM=FaxLineAddUser to proceed.")
-            	}
             	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
             	defer cancel()
             	key := os.Getenv("DROPBOX_SIGN_API_KEY")
@@ -7154,9 +7130,6 @@ paths:
             )
 
             func main() {
-            	if os.Getenv("DROPBOX_SIGN_CONFIRM") != "FaxLineCreate" {
-            		log.Fatal("This example purchases a fax line. Set DROPBOX_SIGN_CONFIRM=FaxLineCreate to proceed.")
-            	}
             	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
             	defer cancel()
             	key := os.Getenv("DROPBOX_SIGN_API_KEY")
@@ -7686,9 +7659,6 @@ paths:
             )
 
             func main() {
-            	if os.Getenv("DROPBOX_SIGN_CONFIRM") != "FaxLineDelete" {
-            		log.Fatal("This example modifies the connected account or its resources. Set DROPBOX_SIGN_CONFIRM=FaxLineDelete to proceed.")
-            	}
             	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
             	defer cancel()
             	key := os.Getenv("DROPBOX_SIGN_API_KEY")
@@ -8272,9 +8242,6 @@ paths:
             )
 
             func main() {
-            	if os.Getenv("DROPBOX_SIGN_CONFIRM") != "FaxLineRemoveUser" {
-            		log.Fatal("This example modifies the connected account or its resources. Set DROPBOX_SIGN_CONFIRM=FaxLineRemoveUser to proceed.")
-            	}
             	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
             	defer cancel()
             	key := os.Getenv("DROPBOX_SIGN_API_KEY")
@@ -9820,9 +9787,6 @@ paths:
             )
 
             func main() {
-            	if os.Getenv("DROPBOX_SIGN_CONFIRM") != "ReportCreate" {
-            		log.Fatal("This example modifies the connected account or its resources. Set DROPBOX_SIGN_CONFIRM=ReportCreate to proceed.")
-            	}
             	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
             	defer cancel()
             	key := os.Getenv("DROPBOX_SIGN_API_KEY")
@@ -19161,9 +19125,6 @@ paths:
             )
 
             func main() {
-            	if os.Getenv("DROPBOX_SIGN_CONFIRM") != "TeamAddMember" {
-            		log.Fatal("This example modifies the connected account or its resources. Set DROPBOX_SIGN_CONFIRM=TeamAddMember to proceed.")
-            	}
             	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
             	defer cancel()
             	key := os.Getenv("DROPBOX_SIGN_API_KEY")
@@ -19456,9 +19417,6 @@ paths:
             )
 
             func main() {
-            	if os.Getenv("DROPBOX_SIGN_CONFIRM") != "TeamCreate" {
-            		log.Fatal("This example modifies the connected account or its resources. Set DROPBOX_SIGN_CONFIRM=TeamCreate to proceed.")
-            	}
             	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
             	defer cancel()
             	key := os.Getenv("DROPBOX_SIGN_API_KEY")
@@ -19689,9 +19647,6 @@ paths:
             )
 
             func main() {
-            	if os.Getenv("DROPBOX_SIGN_CONFIRM") != "TeamDelete" {
-            		log.Fatal("This example deletes the current team. Set DROPBOX_SIGN_CONFIRM=TeamDelete to proceed.")
-            	}
             	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
             	defer cancel()
             	key := os.Getenv("DROPBOX_SIGN_API_KEY")
@@ -20225,9 +20180,6 @@ paths:
             )
 
             func main() {
-            	if os.Getenv("DROPBOX_SIGN_CONFIRM") != "TeamUpdate" {
-            		log.Fatal("This example modifies the connected account or its resources. Set DROPBOX_SIGN_CONFIRM=TeamUpdate to proceed.")
-            	}
             	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
             	defer cancel()
             	key := os.Getenv("DROPBOX_SIGN_API_KEY")
@@ -21352,9 +21304,6 @@ paths:
             )
 
             func main() {
-            	if os.Getenv("DROPBOX_SIGN_CONFIRM") != "TeamRemoveMember" {
-            		log.Fatal("This example modifies the connected account or its resources. Set DROPBOX_SIGN_CONFIRM=TeamRemoveMember to proceed.")
-            	}
             	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
             	defer cancel()
             	key := os.Getenv("DROPBOX_SIGN_API_KEY")
@@ -22086,9 +22035,6 @@ paths:
             )
 
             func main() {
-            	if os.Getenv("DROPBOX_SIGN_CONFIRM") != "TeamSettingsUpdate" {
-            		log.Fatal("This example modifies the connected account or its resources. Set DROPBOX_SIGN_CONFIRM=TeamSettingsUpdate to proceed.")
-            	}
             	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
             	defer cancel()
             	key := os.Getenv("DROPBOX_SIGN_API_KEY")
@@ -22702,9 +22648,6 @@ paths:
             )
 
             func main() {
-            	if os.Getenv("DROPBOX_SIGN_CONFIRM") != "TemplateAddUser" {
-            		log.Fatal("This example modifies the connected account or its resources. Set DROPBOX_SIGN_CONFIRM=TemplateAddUser to proceed.")
-            	}
             	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
             	defer cancel()
             	key := os.Getenv("DROPBOX_SIGN_API_KEY")
@@ -24434,9 +24377,6 @@ paths:
             )
 
             func main() {
-            	if os.Getenv("DROPBOX_SIGN_CONFIRM") != "TemplateDelete" {
-            		log.Fatal("This example modifies the connected account or its resources. Set DROPBOX_SIGN_CONFIRM=TemplateDelete to proceed.")
-            	}
             	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
             	defer cancel()
             	key := os.Getenv("DROPBOX_SIGN_API_KEY")
@@ -26164,9 +26104,6 @@ paths:
             )
 
             func main() {
-            	if os.Getenv("DROPBOX_SIGN_CONFIRM") != "TemplateRemoveUser" {
-            		log.Fatal("This example modifies the connected account or its resources. Set DROPBOX_SIGN_CONFIRM=TemplateRemoveUser to proceed.")
-            	}
             	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
             	defer cancel()
             	key := os.Getenv("DROPBOX_SIGN_API_KEY")
@@ -26507,9 +26444,6 @@ paths:
             )
 
             func main() {
-            	if os.Getenv("DROPBOX_SIGN_CONFIRM") != "TemplateUpdateFiles" {
-            		log.Fatal("This example modifies the connected account or its resources. Set DROPBOX_SIGN_CONFIRM=TemplateUpdateFiles to proceed.")
-            	}
             	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
             	defer cancel()
             	key := os.Getenv("DROPBOX_SIGN_API_KEY")
