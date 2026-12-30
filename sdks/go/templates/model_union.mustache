@@ -1,0 +1,46 @@
+// {{classname}} holds a single concrete variant selected by the wire type.
+// Construct one with the concrete field's AsBase method.
+type {{classname}} struct {
+    value any
+}
+
+{{#variants}}
+// AsBase wraps a copy of v and selects the "{{tag}}" discriminator.
+func (v {{model}}) AsBase() {{classname}} {
+    v.SetType("{{tag}}")
+    return {{classname}}{value: &v}
+}
+
+{{/variants}}
+// GetActualInstance returns the concrete field pointer for a type switch.
+func (v {{classname}}) GetActualInstance() any { return v.value }
+
+func (v {{classname}}) MarshalJSON() ([]byte, error) {
+    if v.value == nil {
+        return nil, fmt.Errorf("empty {{classname}}")
+    }
+    return json.Marshal(v.value)
+}
+
+func (v *{{classname}}) UnmarshalJSON(data []byte) error {
+    var tag struct {
+        Type string `json:"type"`
+    }
+    if err := json.Unmarshal(data, &tag); err != nil {
+        return err
+    }
+    var value any
+    switch tag.Type {
+{{#variants}}
+    case "{{tag}}":
+        value = new({{model}})
+{{/variants}}
+    default:
+        return fmt.Errorf("unknown {{classname}} type %q", tag.Type)
+    }
+    if err := json.Unmarshal(data, value); err != nil {
+        return err
+    }
+    v.value = value
+    return nil
+}

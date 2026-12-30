@@ -1,0 +1,6 @@
+api/openapi.yaml
+git_push.sh
+.travis.yml
+.gitignore
+README.md
+test/**

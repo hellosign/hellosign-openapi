@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+set -euo pipefail
+DIR=$(cd "$(dirname "$0")" && pwd)
+trap 'rm -f "${DIR}/openapi-go.yaml"' EXIT
+"$DIR/../../bin/php" php sdks/go/bin/stage-openapi.php sdks/go/openapi-sdk.yaml sdks/go/openapi-go.yaml
+"$DIR/../../bin/docker-run" -v "$DIR:/local" openapitools/openapi-generator-cli:v7.26.0 generate \
+  -i /local/openapi-go.yaml -c /local/openapi-config.yaml -t /local/templates -o /local/
+"$DIR/../../bin/php" php sdks/go/bin/check-generated.php
+"$DIR/bin/go" bash -ec '
+  gofmt -w ./*.go
+  go mod tidy
+  go test -mod=readonly ./...
+'
