@@ -708,6 +708,41 @@ paths:
                     pprint(response)
                 except ApiException as e:
                     print("Exception when calling AccountApi#account_create: %s\n" % e)
+        - lang: Go
+          label: Go
+          source: |
+            package main
+
+            import (
+            	"context"
+            	"encoding/json"
+            	"log"
+            	"os"
+            	"time"
+
+            	sign "github.com/hellosign/dropbox-sign-go"
+            )
+
+            func main() {
+            	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+            	defer cancel()
+            	key := os.Getenv("DROPBOX_SIGN_API_KEY")
+            	if key == "" {
+            		log.Fatal("Set DROPBOX_SIGN_API_KEY")
+            	}
+            	ctx = context.WithValue(ctx, sign.ContextBasicAuth, sign.BasicAuth{UserName: key})
+            	client := sign.NewAPIClient(sign.NewConfiguration())
+            	body := sign.AccountCreateRequest{
+            		EmailAddress: "newuser@dropboxsign.com",
+            	}
+            	result, _, err := client.AccountAPI.AccountCreate(ctx).AccountCreateRequest(body).Execute()
+            	if err != nil {
+            		log.Fatal(err)
+            	}
+            	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+            		log.Print(err)
+            	}
+            }
         - lang: cURL
           label: cURL
           source: |
@@ -946,6 +981,36 @@ paths:
                     pprint(response)
                 except ApiException as e:
                     print("Exception when calling AccountApi#account_get: %s\n" % e)
+        - lang: Go
+          label: Go
+          source: |
+            package main
+
+            import (
+            	"context"
+            	"fmt"
+            	"log"
+            	"os"
+            	"time"
+
+            	sign "github.com/hellosign/dropbox-sign-go"
+            )
+
+            func main() {
+            	key := os.Getenv("DROPBOX_SIGN_API_KEY")
+            	if key == "" {
+            		log.Fatal("Set DROPBOX_SIGN_API_KEY")
+            	}
+            	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+            	defer cancel()
+            	ctx = context.WithValue(ctx, sign.ContextBasicAuth, sign.BasicAuth{UserName: key})
+            	client := sign.NewAPIClient(sign.NewConfiguration())
+            	result, _, err := client.AccountAPI.AccountGet(ctx).Execute()
+            	if err != nil {
+            		log.Fatal(err)
+            	}
+            	fmt.Println(result.Account.GetEmailAddress())
+            }
         - lang: cURL
           label: cURL
           source: |
@@ -1209,6 +1274,42 @@ paths:
                     pprint(response)
                 except ApiException as e:
                     print("Exception when calling AccountApi#account_update: %s\n" % e)
+        - lang: Go
+          label: Go
+          source: |
+            package main
+
+            import (
+            	"context"
+            	"encoding/json"
+            	"log"
+            	"os"
+            	"time"
+
+            	sign "github.com/hellosign/dropbox-sign-go"
+            )
+
+            func main() {
+            	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+            	defer cancel()
+            	key := os.Getenv("DROPBOX_SIGN_API_KEY")
+            	if key == "" {
+            		log.Fatal("Set DROPBOX_SIGN_API_KEY")
+            	}
+            	ctx = context.WithValue(ctx, sign.ContextBasicAuth, sign.BasicAuth{UserName: key})
+            	client := sign.NewAPIClient(sign.NewConfiguration())
+            	body := sign.AccountUpdateRequest{
+            		CallbackUrl: sign.PtrString("https://www.example.com/callback"),
+            		Locale:      sign.PtrString("en-US"),
+            	}
+            	result, _, err := client.AccountAPI.AccountUpdate(ctx).AccountUpdateRequest(body).Execute()
+            	if err != nil {
+            		log.Fatal(err)
+            	}
+            	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+            		log.Print(err)
+            	}
+            }
         - lang: cURL
           label: cURL
           source: |
@@ -1497,6 +1598,38 @@ paths:
                     })
                 except ApiException as e:
                     print("Exception when calling AccountApi#account_settings_get: %s\n" % e)
+        - lang: Go
+          label: Go
+          source: |
+            package main
+
+            import (
+            	"context"
+            	"encoding/json"
+            	"log"
+            	"os"
+            	"time"
+
+            	sign "github.com/hellosign/dropbox-sign-go"
+            )
+
+            func main() {
+            	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+            	defer cancel()
+            	key := os.Getenv("DROPBOX_SIGN_API_KEY")
+            	if key == "" {
+            		log.Fatal("Set DROPBOX_SIGN_API_KEY")
+            	}
+            	ctx = context.WithValue(ctx, sign.ContextBasicAuth, sign.BasicAuth{UserName: key})
+            	client := sign.NewAPIClient(sign.NewConfiguration())
+            	result, _, err := client.AccountAPI.AccountSettingsGet(ctx).Execute()
+            	if err != nil {
+            		log.Fatal(err)
+            	}
+            	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+            		log.Print(err)
+            	}
+            }
         - lang: cURL
           label: cURL
           source: |
@@ -1819,6 +1952,42 @@ paths:
                     pprint(response)
                 except ApiException as e:
                     print("Exception when calling AccountApi#account_settings_update: %s\n" % e)
+        - lang: Go
+          label: Go
+          source: |
+            package main
+
+            import (
+            	"context"
+            	"encoding/json"
+            	"log"
+            	"os"
+            	"time"
+
+            	sign "github.com/hellosign/dropbox-sign-go"
+            )
+
+            func main() {
+            	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+            	defer cancel()
+            	key := os.Getenv("DROPBOX_SIGN_API_KEY")
+            	if key == "" {
+            		log.Fatal("Set DROPBOX_SIGN_API_KEY")
+            	}
+            	ctx = context.WithValue(ctx, sign.ContextBasicAuth, sign.BasicAuth{UserName: key})
+            	client := sign.NewAPIClient(sign.NewConfiguration())
+            	body := sign.AccountSettingsUpdateRequest{
+            		Set:   map[string]any{"should_enable_tamper_proof": false},
+            		Unset: []string{"company"},
+            	}
+            	result, _, err := client.AccountAPI.AccountSettingsUpdate(ctx).AccountSettingsUpdateRequest(body).Execute()
+            	if err != nil {
+            		log.Fatal(err)
+            	}
+            	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+            		log.Print(err)
+            	}
+            }
         - lang: cURL
           label: cURL
           source: |
@@ -2086,6 +2255,41 @@ paths:
                     pprint(response)
                 except ApiException as e:
                     print("Exception when calling AccountApi#account_verify: %s\n" % e)
+        - lang: Go
+          label: Go
+          source: |
+            package main
+
+            import (
+            	"context"
+            	"encoding/json"
+            	"log"
+            	"os"
+            	"time"
+
+            	sign "github.com/hellosign/dropbox-sign-go"
+            )
+
+            func main() {
+            	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+            	defer cancel()
+            	key := os.Getenv("DROPBOX_SIGN_API_KEY")
+            	if key == "" {
+            		log.Fatal("Set DROPBOX_SIGN_API_KEY")
+            	}
+            	ctx = context.WithValue(ctx, sign.ContextBasicAuth, sign.BasicAuth{UserName: key})
+            	client := sign.NewAPIClient(sign.NewConfiguration())
+            	body := sign.AccountVerifyRequest{
+            		EmailAddress: "some_user@dropboxsign.com",
+            	}
+            	result, _, err := client.AccountAPI.AccountVerify(ctx).AccountVerifyRequest(body).Execute()
+            	if err != nil {
+            		log.Fatal(err)
+            	}
+            	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+            		log.Print(err)
+            	}
+            }
         - lang: cURL
           label: cURL
           source: |
@@ -2459,6 +2663,50 @@ paths:
                     pprint(response)
                 except ApiException as e:
                     print("Exception when calling ApiAppApi#api_app_create: %s\n" % e)
+        - lang: Go
+          label: Go
+          source: |
+            package main
+
+            import (
+            	"context"
+            	"encoding/json"
+            	"log"
+            	"os"
+            	"time"
+
+            	sign "github.com/hellosign/dropbox-sign-go"
+            )
+
+            func main() {
+            	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+            	defer cancel()
+            	key := os.Getenv("DROPBOX_SIGN_API_KEY")
+            	if key == "" {
+            		log.Fatal("Set DROPBOX_SIGN_API_KEY")
+            	}
+            	ctx = context.WithValue(ctx, sign.ContextBasicAuth, sign.BasicAuth{UserName: key})
+            	client := sign.NewAPIClient(sign.NewConfiguration())
+            	body := sign.ApiAppCreateRequest{
+            		Name:    "My Production App",
+            		Domains: []string{"example.com"},
+            		Oauth: &sign.SubOAuth{
+            			CallbackUrl: sign.PtrString("https://example.com/oauth"),
+            			Scopes:      []string{"basic_account_info", "request_signature"},
+            		},
+            		WhiteLabelingOptions: &sign.SubWhiteLabelingOptions{
+            			PrimaryButtonColor:     sign.PtrString("#00b3e6"),
+            			PrimaryButtonTextColor: sign.PtrString("#ffffff"),
+            		},
+            	}
+            	result, _, err := client.ApiAppAPI.ApiAppCreate(ctx).ApiAppCreateRequest(body).Execute()
+            	if err != nil {
+            		log.Fatal(err)
+            	}
+            	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+            		log.Print(err)
+            	}
+            }
         - lang: cURL
           label: cURL
           source: |
@@ -2702,6 +2950,38 @@ paths:
                     pprint(response)
                 except ApiException as e:
                     print("Exception when calling ApiAppApi#api_app_get: %s\n" % e)
+        - lang: Go
+          label: Go
+          source: |
+            package main
+
+            import (
+            	"context"
+            	"encoding/json"
+            	"log"
+            	"os"
+            	"time"
+
+            	sign "github.com/hellosign/dropbox-sign-go"
+            )
+
+            func main() {
+            	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+            	defer cancel()
+            	key := os.Getenv("DROPBOX_SIGN_API_KEY")
+            	if key == "" {
+            		log.Fatal("Set DROPBOX_SIGN_API_KEY")
+            	}
+            	ctx = context.WithValue(ctx, sign.ContextBasicAuth, sign.BasicAuth{UserName: key})
+            	client := sign.NewAPIClient(sign.NewConfiguration())
+            	result, _, err := client.ApiAppAPI.ApiAppGet(ctx, "YOUR_CLIENT_ID").Execute()
+            	if err != nil {
+            		log.Fatal(err)
+            	}
+            	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+            		log.Print(err)
+            	}
+            }
         - lang: cURL
           label: cURL
           source: |
@@ -3093,6 +3373,57 @@ paths:
                     pprint(response)
                 except ApiException as e:
                     print("Exception when calling ApiAppApi#api_app_update: %s\n" % e)
+        - lang: Go
+          label: Go
+          source: |
+            package main
+
+            import (
+            	"context"
+            	"encoding/json"
+            	"log"
+            	"os"
+            	"time"
+
+            	sign "github.com/hellosign/dropbox-sign-go"
+            )
+
+            func main() {
+            	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+            	defer cancel()
+            	key := os.Getenv("DROPBOX_SIGN_API_KEY")
+            	if key == "" {
+            		log.Fatal("Set DROPBOX_SIGN_API_KEY")
+            	}
+            	ctx = context.WithValue(ctx, sign.ContextBasicAuth, sign.BasicAuth{UserName: key})
+            	client := sign.NewAPIClient(sign.NewConfiguration())
+            	file, err := os.Open("logo.png")
+            	if err != nil {
+            		log.Fatal(err)
+            	}
+            	defer file.Close()
+            	body := sign.ApiAppUpdateRequest{
+            		Name:        sign.PtrString("New Name"),
+            		CallbackUrl: sign.PtrString("https://example.com/dropboxsign"),
+            		Domains:     []string{"example.com"},
+            		Oauth: &sign.SubOAuth{
+            			CallbackUrl: sign.PtrString("https://example.com/oauth"),
+            			Scopes:      []string{"basic_account_info", "request_signature"},
+            		},
+            		WhiteLabelingOptions: &sign.SubWhiteLabelingOptions{
+            			PrimaryButtonColor:     sign.PtrString("#00b3e6"),
+            			PrimaryButtonTextColor: sign.PtrString("#ffffff"),
+            		},
+            	}
+            	body.CustomLogoFile = file
+            	result, _, err := client.ApiAppAPI.ApiAppUpdate(ctx, "YOUR_CLIENT_ID").ApiAppUpdateRequest(body).Execute()
+            	if err != nil {
+            		log.Fatal(err)
+            	}
+            	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+            		log.Print(err)
+            	}
+            }
         - lang: cURL
           label: cURL
           source: |
@@ -3313,6 +3644,35 @@ paths:
                     )
                 except ApiException as e:
                     print("Exception when calling ApiAppApi#api_app_delete: %s\n" % e)
+        - lang: Go
+          label: Go
+          source: |
+            package main
+
+            import (
+            	"context"
+            	"log"
+            	"os"
+            	"time"
+
+            	sign "github.com/hellosign/dropbox-sign-go"
+            )
+
+            func main() {
+            	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+            	defer cancel()
+            	key := os.Getenv("DROPBOX_SIGN_API_KEY")
+            	if key == "" {
+            		log.Fatal("Set DROPBOX_SIGN_API_KEY")
+            	}
+            	ctx = context.WithValue(ctx, sign.ContextBasicAuth, sign.BasicAuth{UserName: key})
+            	client := sign.NewAPIClient(sign.NewConfiguration())
+            	res, err := client.ApiAppAPI.ApiAppDelete(ctx, "YOUR_CLIENT_ID").Execute()
+            	if err != nil {
+            		log.Fatal(err)
+            	}
+            	log.Println(res.Status)
+            }
         - lang: cURL
           label: cURL
           source: |
@@ -3560,6 +3920,38 @@ paths:
                     pprint(response)
                 except ApiException as e:
                     print("Exception when calling ApiAppApi#api_app_list: %s\n" % e)
+        - lang: Go
+          label: Go
+          source: |
+            package main
+
+            import (
+            	"context"
+            	"encoding/json"
+            	"log"
+            	"os"
+            	"time"
+
+            	sign "github.com/hellosign/dropbox-sign-go"
+            )
+
+            func main() {
+            	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+            	defer cancel()
+            	key := os.Getenv("DROPBOX_SIGN_API_KEY")
+            	if key == "" {
+            		log.Fatal("Set DROPBOX_SIGN_API_KEY")
+            	}
+            	ctx = context.WithValue(ctx, sign.ContextBasicAuth, sign.BasicAuth{UserName: key})
+            	client := sign.NewAPIClient(sign.NewConfiguration())
+            	result, _, err := client.ApiAppAPI.ApiAppList(ctx).Page(1).PageSize(20).Execute()
+            	if err != nil {
+            		log.Fatal(err)
+            	}
+            	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+            		log.Print(err)
+            	}
+            }
         - lang: cURL
           label: cURL
           source: |
@@ -3821,6 +4213,38 @@ paths:
                     pprint(response)
                 except ApiException as e:
                     print("Exception when calling BulkSendJobApi#bulk_send_job_get: %s\n" % e)
+        - lang: Go
+          label: Go
+          source: |
+            package main
+
+            import (
+            	"context"
+            	"encoding/json"
+            	"log"
+            	"os"
+            	"time"
+
+            	sign "github.com/hellosign/dropbox-sign-go"
+            )
+
+            func main() {
+            	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+            	defer cancel()
+            	key := os.Getenv("DROPBOX_SIGN_API_KEY")
+            	if key == "" {
+            		log.Fatal("Set DROPBOX_SIGN_API_KEY")
+            	}
+            	ctx = context.WithValue(ctx, sign.ContextBasicAuth, sign.BasicAuth{UserName: key})
+            	client := sign.NewAPIClient(sign.NewConfiguration())
+            	result, _, err := client.BulkSendJobAPI.BulkSendJobGet(ctx, "YOUR_BULK_SEND_JOB_ID").Page(1).PageSize(20).Execute()
+            	if err != nil {
+            		log.Fatal(err)
+            	}
+            	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+            		log.Print(err)
+            	}
+            }
         - lang: cURL
           label: cURL
           source: |
@@ -4069,6 +4493,38 @@ paths:
                     pprint(response)
                 except ApiException as e:
                     print("Exception when calling BulkSendJobApi#bulk_send_job_list: %s\n" % e)
+        - lang: Go
+          label: Go
+          source: |
+            package main
+
+            import (
+            	"context"
+            	"encoding/json"
+            	"log"
+            	"os"
+            	"time"
+
+            	sign "github.com/hellosign/dropbox-sign-go"
+            )
+
+            func main() {
+            	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+            	defer cancel()
+            	key := os.Getenv("DROPBOX_SIGN_API_KEY")
+            	if key == "" {
+            		log.Fatal("Set DROPBOX_SIGN_API_KEY")
+            	}
+            	ctx = context.WithValue(ctx, sign.ContextBasicAuth, sign.BasicAuth{UserName: key})
+            	client := sign.NewAPIClient(sign.NewConfiguration())
+            	result, _, err := client.BulkSendJobAPI.BulkSendJobList(ctx).Page(1).PageSize(20).Execute()
+            	if err != nil {
+            		log.Fatal(err)
+            	}
+            	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+            		log.Print(err)
+            	}
+            }
         - lang: cURL
           label: cURL
           source: |
@@ -4340,6 +4796,45 @@ paths:
                     pprint(response)
                 except ApiException as e:
                     print("Exception when calling DocumentApi#document_detect_fields: %s\n" % e)
+        - lang: Go
+          label: Go
+          source: |
+            package main
+
+            import (
+            	"context"
+            	"encoding/json"
+            	"log"
+            	"os"
+            	"time"
+
+            	sign "github.com/hellosign/dropbox-sign-go"
+            )
+
+            func main() {
+            	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+            	defer cancel()
+            	key := os.Getenv("DROPBOX_SIGN_API_KEY")
+            	if key == "" {
+            		log.Fatal("Set DROPBOX_SIGN_API_KEY")
+            	}
+            	ctx = context.WithValue(ctx, sign.ContextBasicAuth, sign.BasicAuth{UserName: key})
+            	client := sign.NewAPIClient(sign.NewConfiguration())
+            	file, err := os.Open("example.pdf")
+            	if err != nil {
+            		log.Fatal(err)
+            	}
+            	defer file.Close()
+            	body := sign.DocumentFieldDetectionRequest{}
+            	body.File = file
+            	result, _, err := client.DocumentAPI.DocumentDetectFields(ctx).DocumentFieldDetectionRequest(body).Execute()
+            	if err != nil {
+            		log.Fatal(err)
+            	}
+            	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+            		log.Print(err)
+            	}
+            }
         - lang: cURL
           label: cURL
           source: |
@@ -4649,6 +5144,42 @@ paths:
                     pprint(response)
                 except ApiException as e:
                     print("Exception when calling EmbeddedApi#embedded_edit_url: %s\n" % e)
+        - lang: Go
+          label: Go
+          source: |
+            package main
+
+            import (
+            	"context"
+            	"encoding/json"
+            	"log"
+            	"os"
+            	"time"
+
+            	sign "github.com/hellosign/dropbox-sign-go"
+            )
+
+            func main() {
+            	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+            	defer cancel()
+            	key := os.Getenv("DROPBOX_SIGN_API_KEY")
+            	if key == "" {
+            		log.Fatal("Set DROPBOX_SIGN_API_KEY")
+            	}
+            	ctx = context.WithValue(ctx, sign.ContextBasicAuth, sign.BasicAuth{UserName: key})
+            	client := sign.NewAPIClient(sign.NewConfiguration())
+            	body := sign.EmbeddedEditUrlRequest{
+            		CcRoles:     []string{""},
+            		MergeFields: []sign.SubMergeField{},
+            	}
+            	result, _, err := client.EmbeddedAPI.EmbeddedEditUrl(ctx, "YOUR_TEMPLATE_ID").EmbeddedEditUrlRequest(body).Execute()
+            	if err != nil {
+            		log.Fatal(err)
+            	}
+            	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+            		log.Print(err)
+            	}
+            }
         - lang: cURL
           label: cURL
           source: |
@@ -4889,6 +5420,38 @@ paths:
                     pprint(response)
                 except ApiException as e:
                     print("Exception when calling EmbeddedApi#embedded_sign_url: %s\n" % e)
+        - lang: Go
+          label: Go
+          source: |
+            package main
+
+            import (
+            	"context"
+            	"encoding/json"
+            	"log"
+            	"os"
+            	"time"
+
+            	sign "github.com/hellosign/dropbox-sign-go"
+            )
+
+            func main() {
+            	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+            	defer cancel()
+            	key := os.Getenv("DROPBOX_SIGN_API_KEY")
+            	if key == "" {
+            		log.Fatal("Set DROPBOX_SIGN_API_KEY")
+            	}
+            	ctx = context.WithValue(ctx, sign.ContextBasicAuth, sign.BasicAuth{UserName: key})
+            	client := sign.NewAPIClient(sign.NewConfiguration())
+            	result, _, err := client.EmbeddedAPI.EmbeddedSignUrl(ctx, "YOUR_SIGNATURE_ID").Execute()
+            	if err != nil {
+            		log.Fatal(err)
+            	}
+            	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+            		log.Print(err)
+            	}
+            }
         - lang: cURL
           label: cURL
           source: |
@@ -5117,6 +5680,38 @@ paths:
                     pprint(response)
                 except ApiException as e:
                     print("Exception when calling FaxApi#fax_get: %s\n" % e)
+        - lang: Go
+          label: Go
+          source: |
+            package main
+
+            import (
+            	"context"
+            	"encoding/json"
+            	"log"
+            	"os"
+            	"time"
+
+            	sign "github.com/hellosign/dropbox-sign-go"
+            )
+
+            func main() {
+            	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+            	defer cancel()
+            	key := os.Getenv("DROPBOX_SIGN_API_KEY")
+            	if key == "" {
+            		log.Fatal("Set DROPBOX_SIGN_API_KEY")
+            	}
+            	ctx = context.WithValue(ctx, sign.ContextBasicAuth, sign.BasicAuth{UserName: key})
+            	client := sign.NewAPIClient(sign.NewConfiguration())
+            	result, _, err := client.FaxAPI.FaxGet(ctx, "YOUR_FAX_ID").Execute()
+            	if err != nil {
+            		log.Fatal(err)
+            	}
+            	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+            		log.Print(err)
+            	}
+            }
         - lang: cURL
           label: cURL
           source: |
@@ -5325,6 +5920,35 @@ paths:
                     )
                 except ApiException as e:
                     print("Exception when calling FaxApi#fax_delete: %s\n" % e)
+        - lang: Go
+          label: Go
+          source: |
+            package main
+
+            import (
+            	"context"
+            	"log"
+            	"os"
+            	"time"
+
+            	sign "github.com/hellosign/dropbox-sign-go"
+            )
+
+            func main() {
+            	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+            	defer cancel()
+            	key := os.Getenv("DROPBOX_SIGN_API_KEY")
+            	if key == "" {
+            		log.Fatal("Set DROPBOX_SIGN_API_KEY")
+            	}
+            	ctx = context.WithValue(ctx, sign.ContextBasicAuth, sign.BasicAuth{UserName: key})
+            	client := sign.NewAPIClient(sign.NewConfiguration())
+            	res, err := client.FaxAPI.FaxDelete(ctx, "YOUR_FAX_ID").Execute()
+            	if err != nil {
+            		log.Fatal(err)
+            	}
+            	log.Println(res.Status)
+            }
         - lang: cURL
           label: cURL
           source: |
@@ -5554,6 +6178,40 @@ paths:
                     open("./file_response", "wb").write(response.read())
                 except ApiException as e:
                     print("Exception when calling FaxApi#fax_files: %s\n" % e)
+        - lang: Go
+          label: Go
+          source: |
+            package main
+
+            import (
+            	"context"
+            	"io"
+            	"log"
+            	"os"
+            	"time"
+
+            	sign "github.com/hellosign/dropbox-sign-go"
+            )
+
+            func main() {
+            	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+            	defer cancel()
+            	key := os.Getenv("DROPBOX_SIGN_API_KEY")
+            	if key == "" {
+            		log.Fatal("Set DROPBOX_SIGN_API_KEY")
+            	}
+            	ctx = context.WithValue(ctx, sign.ContextBasicAuth, sign.BasicAuth{UserName: key})
+            	client := sign.NewAPIClient(sign.NewConfiguration())
+            	result, _, err := client.FaxAPI.FaxFiles(ctx, "YOUR_FAX_ID").Execute()
+            	if err != nil {
+            		log.Fatal(err)
+            	}
+            	defer os.Remove(result.Name())
+            	defer result.Close()
+            	if _, err := io.Copy(os.Stdout, result); err != nil {
+            		log.Print(err)
+            	}
+            }
         - lang: cURL
           label: cURL
           source: |-
@@ -5811,6 +6469,42 @@ paths:
                     pprint(response)
                 except ApiException as e:
                     print("Exception when calling FaxLineApi#fax_line_add_user: %s\n" % e)
+        - lang: Go
+          label: Go
+          source: |
+            package main
+
+            import (
+            	"context"
+            	"encoding/json"
+            	"log"
+            	"os"
+            	"time"
+
+            	sign "github.com/hellosign/dropbox-sign-go"
+            )
+
+            func main() {
+            	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+            	defer cancel()
+            	key := os.Getenv("DROPBOX_SIGN_API_KEY")
+            	if key == "" {
+            		log.Fatal("Set DROPBOX_SIGN_API_KEY")
+            	}
+            	ctx = context.WithValue(ctx, sign.ContextBasicAuth, sign.BasicAuth{UserName: key})
+            	client := sign.NewAPIClient(sign.NewConfiguration())
+            	body := sign.FaxLineAddUserRequest{
+            		Number:       "[FAX_NUMBER]",
+            		EmailAddress: sign.PtrString("member@dropboxsign.com"),
+            	}
+            	result, _, err := client.FaxLineAPI.FaxLineAddUser(ctx).FaxLineAddUserRequest(body).Execute()
+            	if err != nil {
+            		log.Fatal(err)
+            	}
+            	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+            		log.Print(err)
+            	}
+            }
         - lang: cURL
           label: cURL
           source: |
@@ -6130,6 +6824,38 @@ paths:
                     pprint(response)
                 except ApiException as e:
                     print("Exception when calling FaxLineApi#fax_line_area_code_get: %s\n" % e)
+        - lang: Go
+          label: Go
+          source: |
+            package main
+
+            import (
+            	"context"
+            	"encoding/json"
+            	"log"
+            	"os"
+            	"time"
+
+            	sign "github.com/hellosign/dropbox-sign-go"
+            )
+
+            func main() {
+            	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+            	defer cancel()
+            	key := os.Getenv("DROPBOX_SIGN_API_KEY")
+            	if key == "" {
+            		log.Fatal("Set DROPBOX_SIGN_API_KEY")
+            	}
+            	ctx = context.WithValue(ctx, sign.ContextBasicAuth, sign.BasicAuth{UserName: key})
+            	client := sign.NewAPIClient(sign.NewConfiguration())
+            	result, _, err := client.FaxLineAPI.FaxLineAreaCodeGet(ctx).Country("US").Execute()
+            	if err != nil {
+            		log.Fatal(err)
+            	}
+            	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+            		log.Print(err)
+            	}
+            }
         - lang: cURL
           label: cURL
           source: |
@@ -6388,6 +7114,42 @@ paths:
                     pprint(response)
                 except ApiException as e:
                     print("Exception when calling FaxLineApi#fax_line_create: %s\n" % e)
+        - lang: Go
+          label: Go
+          source: |
+            package main
+
+            import (
+            	"context"
+            	"encoding/json"
+            	"log"
+            	"os"
+            	"time"
+
+            	sign "github.com/hellosign/dropbox-sign-go"
+            )
+
+            func main() {
+            	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+            	defer cancel()
+            	key := os.Getenv("DROPBOX_SIGN_API_KEY")
+            	if key == "" {
+            		log.Fatal("Set DROPBOX_SIGN_API_KEY")
+            	}
+            	ctx = context.WithValue(ctx, sign.ContextBasicAuth, sign.BasicAuth{UserName: key})
+            	client := sign.NewAPIClient(sign.NewConfiguration())
+            	body := sign.FaxLineCreateRequest{
+            		AreaCode: 209,
+            		Country:  "US",
+            	}
+            	result, _, err := client.FaxLineAPI.FaxLineCreate(ctx).FaxLineCreateRequest(body).Execute()
+            	if err != nil {
+            		log.Fatal(err)
+            	}
+            	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+            		log.Print(err)
+            	}
+            }
         - lang: cURL
           label: cURL
           source: |
@@ -6618,6 +7380,38 @@ paths:
                     pprint(response)
                 except ApiException as e:
                     print("Exception when calling FaxLineApi#fax_line_get: %s\n" % e)
+        - lang: Go
+          label: Go
+          source: |
+            package main
+
+            import (
+            	"context"
+            	"encoding/json"
+            	"log"
+            	"os"
+            	"time"
+
+            	sign "github.com/hellosign/dropbox-sign-go"
+            )
+
+            func main() {
+            	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+            	defer cancel()
+            	key := os.Getenv("DROPBOX_SIGN_API_KEY")
+            	if key == "" {
+            		log.Fatal("Set DROPBOX_SIGN_API_KEY")
+            	}
+            	ctx = context.WithValue(ctx, sign.ContextBasicAuth, sign.BasicAuth{UserName: key})
+            	client := sign.NewAPIClient(sign.NewConfiguration())
+            	result, _, err := client.FaxLineAPI.FaxLineGet(ctx).Number("16690000000").Execute()
+            	if err != nil {
+            		log.Fatal(err)
+            	}
+            	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+            		log.Print(err)
+            	}
+            }
         - lang: cURL
           label: cURL
           source: |
@@ -6850,6 +7644,38 @@ paths:
                     )
                 except ApiException as e:
                     print("Exception when calling FaxLineApi#fax_line_delete: %s\n" % e)
+        - lang: Go
+          label: Go
+          source: |
+            package main
+
+            import (
+            	"context"
+            	"log"
+            	"os"
+            	"time"
+
+            	sign "github.com/hellosign/dropbox-sign-go"
+            )
+
+            func main() {
+            	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+            	defer cancel()
+            	key := os.Getenv("DROPBOX_SIGN_API_KEY")
+            	if key == "" {
+            		log.Fatal("Set DROPBOX_SIGN_API_KEY")
+            	}
+            	ctx = context.WithValue(ctx, sign.ContextBasicAuth, sign.BasicAuth{UserName: key})
+            	client := sign.NewAPIClient(sign.NewConfiguration())
+            	body := sign.FaxLineDeleteRequest{
+            		Number: "[FAX_NUMBER]",
+            	}
+            	res, err := client.FaxLineAPI.FaxLineDelete(ctx).FaxLineDeleteRequest(body).Execute()
+            	if err != nil {
+            		log.Fatal(err)
+            	}
+            	log.Println(res.Status)
+            }
         - lang: cURL
           label: cURL
           source: |
@@ -7112,6 +7938,38 @@ paths:
                     pprint(response)
                 except ApiException as e:
                     print("Exception when calling FaxLineApi#fax_line_list: %s\n" % e)
+        - lang: Go
+          label: Go
+          source: |
+            package main
+
+            import (
+            	"context"
+            	"encoding/json"
+            	"log"
+            	"os"
+            	"time"
+
+            	sign "github.com/hellosign/dropbox-sign-go"
+            )
+
+            func main() {
+            	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+            	defer cancel()
+            	key := os.Getenv("DROPBOX_SIGN_API_KEY")
+            	if key == "" {
+            		log.Fatal("Set DROPBOX_SIGN_API_KEY")
+            	}
+            	ctx = context.WithValue(ctx, sign.ContextBasicAuth, sign.BasicAuth{UserName: key})
+            	client := sign.NewAPIClient(sign.NewConfiguration())
+            	result, _, err := client.FaxLineAPI.FaxLineList(ctx).Page(1).PageSize(20).Execute()
+            	if err != nil {
+            		log.Fatal(err)
+            	}
+            	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+            		log.Print(err)
+            	}
+            }
         - lang: cURL
           label: cURL
           source: |
@@ -7368,6 +8226,42 @@ paths:
                     pprint(response)
                 except ApiException as e:
                     print("Exception when calling FaxLineApi#fax_line_remove_user: %s\n" % e)
+        - lang: Go
+          label: Go
+          source: |
+            package main
+
+            import (
+            	"context"
+            	"encoding/json"
+            	"log"
+            	"os"
+            	"time"
+
+            	sign "github.com/hellosign/dropbox-sign-go"
+            )
+
+            func main() {
+            	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+            	defer cancel()
+            	key := os.Getenv("DROPBOX_SIGN_API_KEY")
+            	if key == "" {
+            		log.Fatal("Set DROPBOX_SIGN_API_KEY")
+            	}
+            	ctx = context.WithValue(ctx, sign.ContextBasicAuth, sign.BasicAuth{UserName: key})
+            	client := sign.NewAPIClient(sign.NewConfiguration())
+            	body := sign.FaxLineRemoveUserRequest{
+            		Number:       "[FAX_NUMBER]",
+            		EmailAddress: sign.PtrString("member@dropboxsign.com"),
+            	}
+            	result, _, err := client.FaxLineAPI.FaxLineRemoveUser(ctx).FaxLineRemoveUserRequest(body).Execute()
+            	if err != nil {
+            		log.Fatal(err)
+            	}
+            	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+            		log.Print(err)
+            	}
+            }
         - lang: cURL
           label: cURL
           source: |
@@ -7614,6 +8508,38 @@ paths:
                     pprint(response)
                 except ApiException as e:
                     print("Exception when calling FaxApi#fax_list: %s\n" % e)
+        - lang: Go
+          label: Go
+          source: |
+            package main
+
+            import (
+            	"context"
+            	"encoding/json"
+            	"log"
+            	"os"
+            	"time"
+
+            	sign "github.com/hellosign/dropbox-sign-go"
+            )
+
+            func main() {
+            	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+            	defer cancel()
+            	key := os.Getenv("DROPBOX_SIGN_API_KEY")
+            	if key == "" {
+            		log.Fatal("Set DROPBOX_SIGN_API_KEY")
+            	}
+            	ctx = context.WithValue(ctx, sign.ContextBasicAuth, sign.BasicAuth{UserName: key})
+            	client := sign.NewAPIClient(sign.NewConfiguration())
+            	result, _, err := client.FaxAPI.FaxList(ctx).Page(1).PageSize(20).Execute()
+            	if err != nil {
+            		log.Fatal(err)
+            	}
+            	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+            		log.Print(err)
+            	}
+            }
         - lang: cURL
           label: cURL
           source: |
@@ -7924,6 +8850,48 @@ paths:
                     pprint(response)
                 except ApiException as e:
                     print("Exception when calling FaxApi#fax_send: %s\n" % e)
+        - lang: Go
+          label: Go
+          source: |
+            package main
+
+            import (
+            	"context"
+            	"encoding/json"
+            	"log"
+            	"os"
+            	"time"
+
+            	sign "github.com/hellosign/dropbox-sign-go"
+            )
+
+            func main() {
+            	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+            	defer cancel()
+            	key := os.Getenv("DROPBOX_SIGN_API_KEY")
+            	if key == "" {
+            		log.Fatal("Set DROPBOX_SIGN_API_KEY")
+            	}
+            	ctx = context.WithValue(ctx, sign.ContextBasicAuth, sign.BasicAuth{UserName: key})
+            	client := sign.NewAPIClient(sign.NewConfiguration())
+            	body := sign.FaxSendRequest{
+            		FileUrls:         []string{"https://www.dropbox.com/s/ad9qnhbrjjn64tu/mutual-NDA-example.pdf?dl=1"},
+            		TestMode:         sign.PtrBool(true),
+            		Recipient:        "16690000001",
+            		Sender:           sign.PtrString("16690000000"),
+            		CoverPageTo:      sign.PtrString("Jill Fax"),
+            		CoverPageMessage: sign.PtrString("I'm sending you a fax!"),
+            		CoverPageFrom:    sign.PtrString("Faxer Faxerson"),
+            		Title:            sign.PtrString("This is what the fax is about!"),
+            	}
+            	result, _, err := client.FaxAPI.FaxSend(ctx).FaxSendRequest(body).Execute()
+            	if err != nil {
+            		log.Fatal(err)
+            	}
+            	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+            		log.Print(err)
+            	}
+            }
         - lang: cURL
           label: cURL
           source: |-
@@ -8199,6 +9167,38 @@ paths:
                     pprint(response)
                 except ApiException as e:
                     print("Exception when calling OAuthApi#oauth_token_generate: %s\n" % e)
+        - lang: Go
+          label: Go
+          source: |
+            package main
+
+            import (
+            	"context"
+            	"log"
+            	"os"
+            	"time"
+
+            	sign "github.com/hellosign/dropbox-sign-go"
+            )
+
+            func main() {
+            	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+            	defer cancel()
+            	client := sign.NewAPIClient(sign.NewConfiguration())
+            	body := sign.OAuthTokenGenerateRequest{
+            		State:        os.Getenv("STATE"),
+            		Code:         os.Getenv("CODE"),
+            		GrantType:    "authorization_code",
+            		ClientId:     os.Getenv("CLIENT_ID"),
+            		ClientSecret: os.Getenv("CLIENT_SECRET"),
+            	}
+            	result, _, err := client.OAuthAPI.OauthTokenGenerate(ctx).OAuthTokenGenerateRequest(body).Execute()
+            	if err != nil {
+            		log.Fatal(err)
+            	}
+            	// Store the returned tokens securely.
+            	log.Println("Token lifetime:", result.GetExpiresIn())
+            }
         - lang: cURL
           label: cURL
           source: |
@@ -8453,6 +9453,35 @@ paths:
                     pprint(response)
                 except ApiException as e:
                     print("Exception when calling OAuthApi#oauth_token_refresh: %s\n" % e)
+        - lang: Go
+          label: Go
+          source: |
+            package main
+
+            import (
+            	"context"
+            	"log"
+            	"os"
+            	"time"
+
+            	sign "github.com/hellosign/dropbox-sign-go"
+            )
+
+            func main() {
+            	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+            	defer cancel()
+            	client := sign.NewAPIClient(sign.NewConfiguration())
+            	body := sign.OAuthTokenRefreshRequest{
+            		GrantType:    "refresh_token",
+            		RefreshToken: os.Getenv("REFRESH_TOKEN"),
+            	}
+            	result, _, err := client.OAuthAPI.OauthTokenRefresh(ctx).OAuthTokenRefreshRequest(body).Execute()
+            	if err != nil {
+            		log.Fatal(err)
+            	}
+            	// Store the returned tokens securely.
+            	log.Println("Token lifetime:", result.GetExpiresIn())
+            }
         - lang: cURL
           label: cURL
           source: |
@@ -8736,6 +9765,43 @@ paths:
                     pprint(response)
                 except ApiException as e:
                     print("Exception when calling ReportApi#report_create: %s\n" % e)
+        - lang: Go
+          label: Go
+          source: |
+            package main
+
+            import (
+            	"context"
+            	"encoding/json"
+            	"log"
+            	"os"
+            	"time"
+
+            	sign "github.com/hellosign/dropbox-sign-go"
+            )
+
+            func main() {
+            	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+            	defer cancel()
+            	key := os.Getenv("DROPBOX_SIGN_API_KEY")
+            	if key == "" {
+            		log.Fatal("Set DROPBOX_SIGN_API_KEY")
+            	}
+            	ctx = context.WithValue(ctx, sign.ContextBasicAuth, sign.BasicAuth{UserName: key})
+            	client := sign.NewAPIClient(sign.NewConfiguration())
+            	body := sign.ReportCreateRequest{
+            		StartDate:  "09/01/2020",
+            		EndDate:    "09/01/2020",
+            		ReportType: []string{"user_activity", "document_status"},
+            	}
+            	result, _, err := client.ReportAPI.ReportCreate(ctx).ReportCreateRequest(body).Execute()
+            	if err != nil {
+            		log.Fatal(err)
+            	}
+            	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+            		log.Print(err)
+            	}
+            }
         - lang: cURL
           label: cURL
           source: |
@@ -9415,6 +10481,72 @@ paths:
                     pprint(response)
                 except ApiException as e:
                     print("Exception when calling SignatureRequestApi#signature_request_bulk_create_embedded_with_template: %s\n" % e)
+        - lang: Go
+          label: Go
+          source: |
+            package main
+
+            import (
+            	"context"
+            	"encoding/json"
+            	"log"
+            	"os"
+            	"time"
+
+            	sign "github.com/hellosign/dropbox-sign-go"
+            )
+
+            func main() {
+            	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+            	defer cancel()
+            	key := os.Getenv("DROPBOX_SIGN_API_KEY")
+            	if key == "" {
+            		log.Fatal("Set DROPBOX_SIGN_API_KEY")
+            	}
+            	ctx = context.WithValue(ctx, sign.ContextBasicAuth, sign.BasicAuth{UserName: key})
+            	client := sign.NewAPIClient(sign.NewConfiguration())
+            	body := sign.SignatureRequestBulkCreateEmbeddedWithTemplateRequest{
+            		ClientId:    "1a659d9ad95bccd307ecad78d72192f8",
+            		TemplateIds: []string{"c26b8a16784a872da37ea946b9ddec7c1e11dff6"},
+            		Subject:     sign.PtrString("Purchase Order"),
+            		Message:     sign.PtrString("Glad we could come to an agreement."),
+            		SignerList: []sign.SubBulkSignerList{sign.SubBulkSignerList{
+            			Signers: []sign.SubSignatureRequestTemplateSigner{sign.SubSignatureRequestTemplateSigner{
+            				Role:         "Client",
+            				Name:         "George",
+            				EmailAddress: "george@example.com",
+            				Pin:          sign.PtrString("d79a3td"),
+            			}},
+            			CustomFields: []sign.SubBulkSignerListCustomField{sign.SubBulkSignerListCustomField{
+            				Name:  "company",
+            				Value: "ABC Corp",
+            			}},
+            		}, sign.SubBulkSignerList{
+            			Signers: []sign.SubSignatureRequestTemplateSigner{sign.SubSignatureRequestTemplateSigner{
+            				Role:         "Client",
+            				Name:         "Mary",
+            				EmailAddress: "mary@example.com",
+            				Pin:          sign.PtrString("gd9as5b"),
+            			}},
+            			CustomFields: []sign.SubBulkSignerListCustomField{sign.SubBulkSignerListCustomField{
+            				Name:  "company",
+            				Value: "123 LLC",
+            			}},
+            		}},
+            		Ccs: []sign.SubCC{sign.SubCC{
+            			Role:         "Accounting",
+            			EmailAddress: "accounting@example.com",
+            		}},
+            		TestMode: sign.PtrBool(true),
+            	}
+            	result, _, err := client.SignatureRequestAPI.SignatureRequestBulkCreateEmbeddedWithTemplate(ctx).SignatureRequestBulkCreateEmbeddedWithTemplateRequest(body).Execute()
+            	if err != nil {
+            		log.Fatal(err)
+            	}
+            	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+            		log.Print(err)
+            	}
+            }
         - lang: cURL
           label: cURL
           source: |
@@ -10110,6 +11242,54 @@ paths:
                     pprint(response)
                 except ApiException as e:
                     print("Exception when calling SignatureRequestApi#signature_request_bulk_send_with_template: %s\n" % e)
+        - lang: Go
+          label: Go
+          source: |
+            package main
+
+            import (
+            	"context"
+            	"encoding/json"
+            	"log"
+            	"os"
+            	"time"
+
+            	sign "github.com/hellosign/dropbox-sign-go"
+            )
+
+            func main() {
+            	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+            	defer cancel()
+            	key := os.Getenv("DROPBOX_SIGN_API_KEY")
+            	if key == "" {
+            		log.Fatal("Set DROPBOX_SIGN_API_KEY")
+            	}
+            	ctx = context.WithValue(ctx, sign.ContextBasicAuth, sign.BasicAuth{UserName: key})
+            	client := sign.NewAPIClient(sign.NewConfiguration())
+            	file, err := os.Open("signers.csv")
+            	if err != nil {
+            		log.Fatal(err)
+            	}
+            	defer file.Close()
+            	body := sign.SignatureRequestBulkSendWithTemplateRequest{
+            		TemplateIds: []string{"c26b8a16784a872da37ea946b9ddec7c1e11dff6"},
+            		Subject:     sign.PtrString("Purchase Order"),
+            		Message:     sign.PtrString("Glad we could come to an agreement."),
+            		Ccs: []sign.SubCC{sign.SubCC{
+            			Role:         "Accounting",
+            			EmailAddress: "accounting@example.com",
+            		}},
+            		TestMode: sign.PtrBool(true),
+            	}
+            	body.SignerFile = file
+            	result, _, err := client.SignatureRequestAPI.SignatureRequestBulkSendWithTemplate(ctx).SignatureRequestBulkSendWithTemplateRequest(body).Execute()
+            	if err != nil {
+            		log.Fatal(err)
+            	}
+            	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+            		log.Print(err)
+            	}
+            }
         - lang: cURL
           label: cURL
           source: |
@@ -10361,6 +11541,35 @@ paths:
                     )
                 except ApiException as e:
                     print("Exception when calling SignatureRequestApi#signature_request_cancel: %s\n" % e)
+        - lang: Go
+          label: Go
+          source: |
+            package main
+
+            import (
+            	"context"
+            	"log"
+            	"os"
+            	"time"
+
+            	sign "github.com/hellosign/dropbox-sign-go"
+            )
+
+            func main() {
+            	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+            	defer cancel()
+            	key := os.Getenv("DROPBOX_SIGN_API_KEY")
+            	if key == "" {
+            		log.Fatal("Set DROPBOX_SIGN_API_KEY")
+            	}
+            	ctx = context.WithValue(ctx, sign.ContextBasicAuth, sign.BasicAuth{UserName: key})
+            	client := sign.NewAPIClient(sign.NewConfiguration())
+            	res, err := client.SignatureRequestAPI.SignatureRequestCancel(ctx, "YOUR_SIGNATURE_REQUEST_ID").Execute()
+            	if err != nil {
+            		log.Fatal(err)
+            	}
+            	log.Println(res.Status)
+            }
         - lang: cURL
           label: cURL
           source: |
@@ -10853,6 +12062,64 @@ paths:
                     pprint(response)
                 except ApiException as e:
                     print("Exception when calling SignatureRequestApi#signature_request_create_embedded: %s\n" % e)
+        - lang: Go
+          label: Go
+          source: |
+            package main
+
+            import (
+            	"context"
+            	"encoding/json"
+            	"log"
+            	"os"
+            	"time"
+
+            	sign "github.com/hellosign/dropbox-sign-go"
+            )
+
+            func main() {
+            	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+            	defer cancel()
+            	key := os.Getenv("DROPBOX_SIGN_API_KEY")
+            	if key == "" {
+            		log.Fatal("Set DROPBOX_SIGN_API_KEY")
+            	}
+            	ctx = context.WithValue(ctx, sign.ContextBasicAuth, sign.BasicAuth{UserName: key})
+            	client := sign.NewAPIClient(sign.NewConfiguration())
+            	body := sign.SignatureRequestCreateEmbeddedRequest{
+            		ClientId: "b6b8e7deaf8f0b95c029dca049356d4a2cf9710a",
+            		Title:    sign.PtrString("NDA with Acme Co."),
+            		Subject:  sign.PtrString("The NDA we talked about"),
+            		Message:  sign.PtrString("Please sign this NDA and then we can discuss more. Let me know if you\nhave any questions."),
+            		Signers: []sign.SubSignatureRequestSigner{sign.SubSignatureRequestSigner{
+            			EmailAddress: "jack@example.com",
+            			Name:         "Jack",
+            			Order:        *sign.NewNullableInt32(sign.PtrInt32(0)),
+            		}, sign.SubSignatureRequestSigner{
+            			EmailAddress: "jill@example.com",
+            			Name:         "Jill",
+            			Order:        *sign.NewNullableInt32(sign.PtrInt32(1)),
+            		}},
+            		CcEmailAddresses: []string{"lawyer1@dropboxsign.com", "lawyer2@dropboxsign.com"},
+            		FileUrls:         []string{"https://www.dropbox.com/s/ad9qnhbrjjn64tu/mutual-NDA-example.pdf?dl=1"},
+            		SigningOptions: &sign.SubSigningOptions{
+            			Draw:                          sign.PtrBool(true),
+            			Type:                          sign.PtrBool(true),
+            			Upload:                        sign.PtrBool(true),
+            			Phone:                         sign.PtrBool(false),
+            			DefaultType:                   "draw",
+            			ForceAdvancedSignatureDetails: sign.PtrBool(false),
+            		},
+            		TestMode: sign.PtrBool(true),
+            	}
+            	result, _, err := client.SignatureRequestAPI.SignatureRequestCreateEmbedded(ctx).SignatureRequestCreateEmbeddedRequest(body).Execute()
+            	if err != nil {
+            		log.Fatal(err)
+            	}
+            	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+            		log.Print(err)
+            	}
+            }
         - lang: cURL
           label: cURL
           source: |
@@ -11291,6 +12558,58 @@ paths:
                     pprint(response)
                 except ApiException as e:
                     print("Exception when calling SignatureRequestApi#signature_request_create_embedded_with_template: %s\n" % e)
+        - lang: Go
+          label: Go
+          source: |
+            package main
+
+            import (
+            	"context"
+            	"encoding/json"
+            	"log"
+            	"os"
+            	"time"
+
+            	sign "github.com/hellosign/dropbox-sign-go"
+            )
+
+            func main() {
+            	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+            	defer cancel()
+            	key := os.Getenv("DROPBOX_SIGN_API_KEY")
+            	if key == "" {
+            		log.Fatal("Set DROPBOX_SIGN_API_KEY")
+            	}
+            	ctx = context.WithValue(ctx, sign.ContextBasicAuth, sign.BasicAuth{UserName: key})
+            	client := sign.NewAPIClient(sign.NewConfiguration())
+            	body := sign.SignatureRequestCreateEmbeddedWithTemplateRequest{
+            		ClientId:    "b6b8e7deaf8f0b95c029dca049356d4a2cf9710a",
+            		TemplateIds: []string{"c26b8a16784a872da37ea946b9ddec7c1e11dff6"},
+            		Subject:     sign.PtrString("Purchase Order"),
+            		Message:     sign.PtrString("Glad we could come to an agreement."),
+            		Signers: []sign.SubSignatureRequestTemplateSigner{sign.SubSignatureRequestTemplateSigner{
+            			Role:         "Client",
+            			Name:         "George",
+            			EmailAddress: "george@example.com",
+            		}},
+            		SigningOptions: &sign.SubSigningOptions{
+            			Draw:                          sign.PtrBool(true),
+            			Type:                          sign.PtrBool(true),
+            			Upload:                        sign.PtrBool(true),
+            			Phone:                         sign.PtrBool(false),
+            			DefaultType:                   "draw",
+            			ForceAdvancedSignatureDetails: sign.PtrBool(false),
+            		},
+            		TestMode: sign.PtrBool(true),
+            	}
+            	result, _, err := client.SignatureRequestAPI.SignatureRequestCreateEmbeddedWithTemplate(ctx).SignatureRequestCreateEmbeddedWithTemplateRequest(body).Execute()
+            	if err != nil {
+            		log.Fatal(err)
+            	}
+            	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+            		log.Print(err)
+            	}
+            }
         - lang: cURL
           label: cURL
           source: |
@@ -11867,6 +13186,66 @@ paths:
                     pprint(response)
                 except ApiException as e:
                     print("Exception when calling SignatureRequestApi#signature_request_edit: %s\n" % e)
+        - lang: Go
+          label: Go
+          source: |
+            package main
+
+            import (
+            	"context"
+            	"encoding/json"
+            	"log"
+            	"os"
+            	"time"
+
+            	sign "github.com/hellosign/dropbox-sign-go"
+            )
+
+            func main() {
+            	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+            	defer cancel()
+            	key := os.Getenv("DROPBOX_SIGN_API_KEY")
+            	if key == "" {
+            		log.Fatal("Set DROPBOX_SIGN_API_KEY")
+            	}
+            	ctx = context.WithValue(ctx, sign.ContextBasicAuth, sign.BasicAuth{UserName: key})
+            	client := sign.NewAPIClient(sign.NewConfiguration())
+            	body := sign.SignatureRequestEditRequest{
+            		Title:   sign.PtrString("NDA with Acme Co."),
+            		Subject: sign.PtrString("The NDA we talked about"),
+            		Message: sign.PtrString("Please sign this NDA and then we can discuss more. Let me know if you\nhave any questions."),
+            		Signers: []sign.SubSignatureRequestSigner{sign.SubSignatureRequestSigner{
+            			EmailAddress: "jack@example.com",
+            			Name:         "Jack",
+            			Order:        *sign.NewNullableInt32(sign.PtrInt32(0)),
+            		}, sign.SubSignatureRequestSigner{
+            			EmailAddress: "jill@example.com",
+            			Name:         "Jill",
+            			Order:        *sign.NewNullableInt32(sign.PtrInt32(1)),
+            		}},
+            		CcEmailAddresses: []string{"lawyer1@dropboxsign.com", "lawyer2@dropboxsign.com"},
+            		FileUrls:         []string{"https://www.dropbox.com/s/ad9qnhbrjjn64tu/mutual-NDA-example.pdf?dl=1"},
+            		Metadata:         map[string]any{"custom_id": 1234, "custom_text": "NDA #9"},
+            		SigningOptions: &sign.SubSigningOptions{
+            			Draw:        sign.PtrBool(true),
+            			Type:        sign.PtrBool(true),
+            			Upload:      sign.PtrBool(true),
+            			Phone:       sign.PtrBool(false),
+            			DefaultType: "draw",
+            		},
+            		FieldOptions: &sign.SubFieldOptions{
+            			DateFormat: "DD - MM - YYYY",
+            		},
+            		TestMode: sign.PtrBool(true),
+            	}
+            	result, _, err := client.SignatureRequestAPI.SignatureRequestEdit(ctx, "YOUR_SIGNATURE_REQUEST_ID").SignatureRequestEditRequest(body).Execute()
+            	if err != nil {
+            		log.Fatal(err)
+            	}
+            	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+            		log.Print(err)
+            	}
+            }
         - lang: cURL
           label: cURL
           source: |
@@ -12393,6 +13772,63 @@ paths:
                     pprint(response)
                 except ApiException as e:
                     print("Exception when calling SignatureRequestApi#signature_request_edit_embedded: %s\n" % e)
+        - lang: Go
+          label: Go
+          source: |
+            package main
+
+            import (
+            	"context"
+            	"encoding/json"
+            	"log"
+            	"os"
+            	"time"
+
+            	sign "github.com/hellosign/dropbox-sign-go"
+            )
+
+            func main() {
+            	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+            	defer cancel()
+            	key := os.Getenv("DROPBOX_SIGN_API_KEY")
+            	if key == "" {
+            		log.Fatal("Set DROPBOX_SIGN_API_KEY")
+            	}
+            	ctx = context.WithValue(ctx, sign.ContextBasicAuth, sign.BasicAuth{UserName: key})
+            	client := sign.NewAPIClient(sign.NewConfiguration())
+            	body := sign.SignatureRequestEditEmbeddedRequest{
+            		ClientId: "b6b8e7deaf8f0b95c029dca049356d4a2cf9710a",
+            		Title:    sign.PtrString("NDA with Acme Co."),
+            		Subject:  sign.PtrString("The NDA we talked about"),
+            		Message:  sign.PtrString("Please sign this NDA and then we can discuss more. Let me know if you\nhave any questions."),
+            		Signers: []sign.SubSignatureRequestSigner{sign.SubSignatureRequestSigner{
+            			EmailAddress: "jack@example.com",
+            			Name:         "Jack",
+            			Order:        *sign.NewNullableInt32(sign.PtrInt32(0)),
+            		}, sign.SubSignatureRequestSigner{
+            			EmailAddress: "jill@example.com",
+            			Name:         "Jill",
+            			Order:        *sign.NewNullableInt32(sign.PtrInt32(1)),
+            		}},
+            		CcEmailAddresses: []string{"lawyer1@dropboxsign.com", "lawyer2@dropboxsign.com"},
+            		FileUrls:         []string{"https://www.dropbox.com/s/ad9qnhbrjjn64tu/mutual-NDA-example.pdf?dl=1"},
+            		SigningOptions: &sign.SubSigningOptions{
+            			Draw:        sign.PtrBool(true),
+            			Type:        sign.PtrBool(true),
+            			Upload:      sign.PtrBool(true),
+            			Phone:       sign.PtrBool(false),
+            			DefaultType: "draw",
+            		},
+            		TestMode: sign.PtrBool(true),
+            	}
+            	result, _, err := client.SignatureRequestAPI.SignatureRequestEditEmbedded(ctx, "YOUR_SIGNATURE_REQUEST_ID").SignatureRequestEditEmbeddedRequest(body).Execute()
+            	if err != nil {
+            		log.Fatal(err)
+            	}
+            	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+            		log.Print(err)
+            	}
+            }
         - lang: cURL
           label: cURL
           source: |
@@ -12843,6 +14279,57 @@ paths:
                     pprint(response)
                 except ApiException as e:
                     print("Exception when calling SignatureRequestApi#signature_request_edit_embedded_with_template: %s\n" % e)
+        - lang: Go
+          label: Go
+          source: |
+            package main
+
+            import (
+            	"context"
+            	"encoding/json"
+            	"log"
+            	"os"
+            	"time"
+
+            	sign "github.com/hellosign/dropbox-sign-go"
+            )
+
+            func main() {
+            	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+            	defer cancel()
+            	key := os.Getenv("DROPBOX_SIGN_API_KEY")
+            	if key == "" {
+            		log.Fatal("Set DROPBOX_SIGN_API_KEY")
+            	}
+            	ctx = context.WithValue(ctx, sign.ContextBasicAuth, sign.BasicAuth{UserName: key})
+            	client := sign.NewAPIClient(sign.NewConfiguration())
+            	body := sign.SignatureRequestEditEmbeddedWithTemplateRequest{
+            		ClientId:    "b6b8e7deaf8f0b95c029dca049356d4a2cf9710a",
+            		TemplateIds: []string{"c26b8a16784a872da37ea946b9ddec7c1e11dff6"},
+            		Subject:     sign.PtrString("Purchase Order"),
+            		Message:     sign.PtrString("Glad we could come to an agreement."),
+            		Signers: []sign.SubSignatureRequestTemplateSigner{sign.SubSignatureRequestTemplateSigner{
+            			Role:         "Client",
+            			Name:         "George",
+            			EmailAddress: "george@example.com",
+            		}},
+            		SigningOptions: &sign.SubSigningOptions{
+            			Draw:        sign.PtrBool(true),
+            			Type:        sign.PtrBool(true),
+            			Upload:      sign.PtrBool(true),
+            			Phone:       sign.PtrBool(false),
+            			DefaultType: "draw",
+            		},
+            		TestMode: sign.PtrBool(true),
+            	}
+            	result, _, err := client.SignatureRequestAPI.SignatureRequestEditEmbeddedWithTemplate(ctx, "YOUR_SIGNATURE_REQUEST_ID").SignatureRequestEditEmbeddedWithTemplateRequest(body).Execute()
+            	if err != nil {
+            		log.Fatal(err)
+            	}
+            	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+            		log.Print(err)
+            	}
+            }
         - lang: cURL
           label: cURL
           source: |
@@ -13410,6 +14897,66 @@ paths:
                     pprint(response)
                 except ApiException as e:
                     print("Exception when calling SignatureRequestApi#signature_request_edit_with_template: %s\n" % e)
+        - lang: Go
+          label: Go
+          source: |
+            package main
+
+            import (
+            	"context"
+            	"encoding/json"
+            	"log"
+            	"os"
+            	"time"
+
+            	sign "github.com/hellosign/dropbox-sign-go"
+            )
+
+            func main() {
+            	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+            	defer cancel()
+            	key := os.Getenv("DROPBOX_SIGN_API_KEY")
+            	if key == "" {
+            		log.Fatal("Set DROPBOX_SIGN_API_KEY")
+            	}
+            	ctx = context.WithValue(ctx, sign.ContextBasicAuth, sign.BasicAuth{UserName: key})
+            	client := sign.NewAPIClient(sign.NewConfiguration())
+            	body := sign.SignatureRequestEditWithTemplateRequest{
+            		TemplateIds: []string{"61a832ff0d8423f91d503e76bfbcc750f7417c78"},
+            		Subject:     sign.PtrString("Purchase Order"),
+            		Message:     sign.PtrString("Glad we could come to an agreement."),
+            		Signers: []sign.SubSignatureRequestTemplateSigner{sign.SubSignatureRequestTemplateSigner{
+            			Role:         "Client",
+            			Name:         "George",
+            			EmailAddress: "george@example.com",
+            		}},
+            		Ccs: []sign.SubCC{sign.SubCC{
+            			Role:         "Accounting",
+            			EmailAddress: "accounting@example.com",
+            		}},
+            		CustomFields: []sign.SubCustomField{sign.SubCustomField{
+            			Name:     "Cost",
+            			Value:    sign.PtrString("$20,000"),
+            			Editor:   sign.PtrString("Client"),
+            			Required: sign.PtrBool(true),
+            		}},
+            		SigningOptions: &sign.SubSigningOptions{
+            			Draw:        sign.PtrBool(true),
+            			Type:        sign.PtrBool(true),
+            			Upload:      sign.PtrBool(true),
+            			Phone:       sign.PtrBool(false),
+            			DefaultType: "draw",
+            		},
+            		TestMode: sign.PtrBool(true),
+            	}
+            	result, _, err := client.SignatureRequestAPI.SignatureRequestEditWithTemplate(ctx, "YOUR_SIGNATURE_REQUEST_ID").SignatureRequestEditWithTemplateRequest(body).Execute()
+            	if err != nil {
+            		log.Fatal(err)
+            	}
+            	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+            		log.Print(err)
+            	}
+            }
         - lang: cURL
           label: cURL
           source: |
@@ -13693,6 +15240,40 @@ paths:
                     open("./file_response", "wb").write(response.read())
                 except ApiException as e:
                     print("Exception when calling SignatureRequestApi#signature_request_files: %s\n" % e)
+        - lang: Go
+          label: Go
+          source: |
+            package main
+
+            import (
+            	"context"
+            	"io"
+            	"log"
+            	"os"
+            	"time"
+
+            	sign "github.com/hellosign/dropbox-sign-go"
+            )
+
+            func main() {
+            	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+            	defer cancel()
+            	key := os.Getenv("DROPBOX_SIGN_API_KEY")
+            	if key == "" {
+            		log.Fatal("Set DROPBOX_SIGN_API_KEY")
+            	}
+            	ctx = context.WithValue(ctx, sign.ContextBasicAuth, sign.BasicAuth{UserName: key})
+            	client := sign.NewAPIClient(sign.NewConfiguration())
+            	result, _, err := client.SignatureRequestAPI.SignatureRequestFiles(ctx, "YOUR_SIGNATURE_REQUEST_ID").FileType("pdf").Execute()
+            	if err != nil {
+            		log.Fatal(err)
+            	}
+            	defer os.Remove(result.Name())
+            	defer result.Close()
+            	if _, err := io.Copy(os.Stdout, result); err != nil {
+            		log.Print(err)
+            	}
+            }
         - lang: cURL
           label: cURL
           source: |
@@ -13938,6 +15519,38 @@ paths:
                     pprint(response)
                 except ApiException as e:
                     print("Exception when calling SignatureRequestApi#signature_request_files_as_data_uri: %s\n" % e)
+        - lang: Go
+          label: Go
+          source: |
+            package main
+
+            import (
+            	"context"
+            	"encoding/json"
+            	"log"
+            	"os"
+            	"time"
+
+            	sign "github.com/hellosign/dropbox-sign-go"
+            )
+
+            func main() {
+            	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+            	defer cancel()
+            	key := os.Getenv("DROPBOX_SIGN_API_KEY")
+            	if key == "" {
+            		log.Fatal("Set DROPBOX_SIGN_API_KEY")
+            	}
+            	ctx = context.WithValue(ctx, sign.ContextBasicAuth, sign.BasicAuth{UserName: key})
+            	client := sign.NewAPIClient(sign.NewConfiguration())
+            	result, _, err := client.SignatureRequestAPI.SignatureRequestFilesAsDataUri(ctx, "YOUR_SIGNATURE_REQUEST_ID").Execute()
+            	if err != nil {
+            		log.Fatal(err)
+            	}
+            	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+            		log.Print(err)
+            	}
+            }
         - lang: cURL
           label: cURL
           source: |
@@ -14196,6 +15809,38 @@ paths:
                     pprint(response)
                 except ApiException as e:
                     print("Exception when calling SignatureRequestApi#signature_request_files_as_file_url: %s\n" % e)
+        - lang: Go
+          label: Go
+          source: |
+            package main
+
+            import (
+            	"context"
+            	"encoding/json"
+            	"log"
+            	"os"
+            	"time"
+
+            	sign "github.com/hellosign/dropbox-sign-go"
+            )
+
+            func main() {
+            	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+            	defer cancel()
+            	key := os.Getenv("DROPBOX_SIGN_API_KEY")
+            	if key == "" {
+            		log.Fatal("Set DROPBOX_SIGN_API_KEY")
+            	}
+            	ctx = context.WithValue(ctx, sign.ContextBasicAuth, sign.BasicAuth{UserName: key})
+            	client := sign.NewAPIClient(sign.NewConfiguration())
+            	result, _, err := client.SignatureRequestAPI.SignatureRequestFilesAsFileUrl(ctx, "YOUR_SIGNATURE_REQUEST_ID").Execute()
+            	if err != nil {
+            		log.Fatal(err)
+            	}
+            	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+            		log.Print(err)
+            	}
+            }
         - lang: cURL
           label: cURL
           source: |
@@ -14435,6 +16080,38 @@ paths:
                     pprint(response)
                 except ApiException as e:
                     print("Exception when calling SignatureRequestApi#signature_request_get: %s\n" % e)
+        - lang: Go
+          label: Go
+          source: |
+            package main
+
+            import (
+            	"context"
+            	"encoding/json"
+            	"log"
+            	"os"
+            	"time"
+
+            	sign "github.com/hellosign/dropbox-sign-go"
+            )
+
+            func main() {
+            	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+            	defer cancel()
+            	key := os.Getenv("DROPBOX_SIGN_API_KEY")
+            	if key == "" {
+            		log.Fatal("Set DROPBOX_SIGN_API_KEY")
+            	}
+            	ctx = context.WithValue(ctx, sign.ContextBasicAuth, sign.BasicAuth{UserName: key})
+            	client := sign.NewAPIClient(sign.NewConfiguration())
+            	result, _, err := client.SignatureRequestAPI.SignatureRequestGet(ctx, "YOUR_SIGNATURE_REQUEST_ID").Execute()
+            	if err != nil {
+            		log.Fatal(err)
+            	}
+            	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+            		log.Print(err)
+            	}
+            }
         - lang: cURL
           label: cURL
           source: |
@@ -14705,6 +16382,38 @@ paths:
                     pprint(response)
                 except ApiException as e:
                     print("Exception when calling SignatureRequestApi#signature_request_list: %s\n" % e)
+        - lang: Go
+          label: Go
+          source: |
+            package main
+
+            import (
+            	"context"
+            	"encoding/json"
+            	"log"
+            	"os"
+            	"time"
+
+            	sign "github.com/hellosign/dropbox-sign-go"
+            )
+
+            func main() {
+            	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+            	defer cancel()
+            	key := os.Getenv("DROPBOX_SIGN_API_KEY")
+            	if key == "" {
+            		log.Fatal("Set DROPBOX_SIGN_API_KEY")
+            	}
+            	ctx = context.WithValue(ctx, sign.ContextBasicAuth, sign.BasicAuth{UserName: key})
+            	client := sign.NewAPIClient(sign.NewConfiguration())
+            	result, _, err := client.SignatureRequestAPI.SignatureRequestList(ctx).Page(1).PageSize(20).Execute()
+            	if err != nil {
+            		log.Fatal(err)
+            	}
+            	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+            		log.Print(err)
+            	}
+            }
         - lang: cURL
           label: cURL
           source: |
@@ -14941,6 +16650,38 @@ paths:
                     pprint(response)
                 except ApiException as e:
                     print("Exception when calling SignatureRequestApi#signature_request_release_hold: %s\n" % e)
+        - lang: Go
+          label: Go
+          source: |
+            package main
+
+            import (
+            	"context"
+            	"encoding/json"
+            	"log"
+            	"os"
+            	"time"
+
+            	sign "github.com/hellosign/dropbox-sign-go"
+            )
+
+            func main() {
+            	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+            	defer cancel()
+            	key := os.Getenv("DROPBOX_SIGN_API_KEY")
+            	if key == "" {
+            		log.Fatal("Set DROPBOX_SIGN_API_KEY")
+            	}
+            	ctx = context.WithValue(ctx, sign.ContextBasicAuth, sign.BasicAuth{UserName: key})
+            	client := sign.NewAPIClient(sign.NewConfiguration())
+            	result, _, err := client.SignatureRequestAPI.SignatureRequestReleaseHold(ctx, "YOUR_SIGNATURE_REQUEST_ID").Execute()
+            	if err != nil {
+            		log.Fatal(err)
+            	}
+            	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+            		log.Print(err)
+            	}
+            }
         - lang: cURL
           label: cURL
           source: |
@@ -15221,6 +16962,41 @@ paths:
                     pprint(response)
                 except ApiException as e:
                     print("Exception when calling SignatureRequestApi#signature_request_remind: %s\n" % e)
+        - lang: Go
+          label: Go
+          source: |
+            package main
+
+            import (
+            	"context"
+            	"encoding/json"
+            	"log"
+            	"os"
+            	"time"
+
+            	sign "github.com/hellosign/dropbox-sign-go"
+            )
+
+            func main() {
+            	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+            	defer cancel()
+            	key := os.Getenv("DROPBOX_SIGN_API_KEY")
+            	if key == "" {
+            		log.Fatal("Set DROPBOX_SIGN_API_KEY")
+            	}
+            	ctx = context.WithValue(ctx, sign.ContextBasicAuth, sign.BasicAuth{UserName: key})
+            	client := sign.NewAPIClient(sign.NewConfiguration())
+            	body := sign.SignatureRequestRemindRequest{
+            		EmailAddress: "john@example.com",
+            	}
+            	result, _, err := client.SignatureRequestAPI.SignatureRequestRemind(ctx, "YOUR_SIGNATURE_REQUEST_ID").SignatureRequestRemindRequest(body).Execute()
+            	if err != nil {
+            		log.Fatal(err)
+            	}
+            	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+            		log.Print(err)
+            	}
+            }
         - lang: cURL
           label: cURL
           source: |
@@ -15442,6 +17218,35 @@ paths:
                     )
                 except ApiException as e:
                     print("Exception when calling SignatureRequestApi#signature_request_remove: %s\n" % e)
+        - lang: Go
+          label: Go
+          source: |
+            package main
+
+            import (
+            	"context"
+            	"log"
+            	"os"
+            	"time"
+
+            	sign "github.com/hellosign/dropbox-sign-go"
+            )
+
+            func main() {
+            	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+            	defer cancel()
+            	key := os.Getenv("DROPBOX_SIGN_API_KEY")
+            	if key == "" {
+            		log.Fatal("Set DROPBOX_SIGN_API_KEY")
+            	}
+            	ctx = context.WithValue(ctx, sign.ContextBasicAuth, sign.BasicAuth{UserName: key})
+            	client := sign.NewAPIClient(sign.NewConfiguration())
+            	res, err := client.SignatureRequestAPI.SignatureRequestRemove(ctx, "YOUR_SIGNATURE_REQUEST_ID").Execute()
+            	if err != nil {
+            		log.Fatal(err)
+            	}
+            	log.Println(res.Status)
+            }
         - lang: cURL
           label: cURL
           source: |
@@ -15991,6 +17796,72 @@ paths:
                     pprint(response)
                 except ApiException as e:
                     print("Exception when calling SignatureRequestApi#signature_request_send: %s\n" % e)
+        - lang: Go
+          label: Go
+          source: |
+            package main
+
+            import (
+            	"context"
+            	"encoding/json"
+            	"log"
+            	"os"
+            	"time"
+
+            	sign "github.com/hellosign/dropbox-sign-go"
+            )
+
+            func main() {
+            	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+            	defer cancel()
+            	key := os.Getenv("DROPBOX_SIGN_API_KEY")
+            	if key == "" {
+            		log.Fatal("Set DROPBOX_SIGN_API_KEY")
+            	}
+            	ctx = context.WithValue(ctx, sign.ContextBasicAuth, sign.BasicAuth{UserName: key})
+            	client := sign.NewAPIClient(sign.NewConfiguration())
+            	file, err := os.Open("example.pdf")
+            	if err != nil {
+            		log.Fatal(err)
+            	}
+            	defer file.Close()
+            	body := sign.SignatureRequestSendRequest{
+            		Title:   sign.PtrString("NDA with Acme Co."),
+            		Subject: sign.PtrString("The NDA we talked about"),
+            		Message: sign.PtrString("Please sign this NDA and then we can discuss more. Let me know if you\nhave any questions."),
+            		Signers: []sign.SubSignatureRequestSigner{sign.SubSignatureRequestSigner{
+            			EmailAddress: "jack@example.com",
+            			Name:         "Jack",
+            			Order:        *sign.NewNullableInt32(sign.PtrInt32(0)),
+            		}, sign.SubSignatureRequestSigner{
+            			EmailAddress: "jill@example.com",
+            			Name:         "Jill",
+            			Order:        *sign.NewNullableInt32(sign.PtrInt32(1)),
+            		}},
+            		CcEmailAddresses: []string{"lawyer1@dropboxsign.com", "lawyer2@dropboxsign.com"},
+            		Metadata:         map[string]any{"custom_id": 1234, "custom_text": "NDA #9"},
+            		SigningOptions: &sign.SubSigningOptions{
+            			Draw:                          sign.PtrBool(true),
+            			Type:                          sign.PtrBool(true),
+            			Upload:                        sign.PtrBool(true),
+            			Phone:                         sign.PtrBool(false),
+            			DefaultType:                   "draw",
+            			ForceAdvancedSignatureDetails: sign.PtrBool(false),
+            		},
+            		FieldOptions: &sign.SubFieldOptions{
+            			DateFormat: "DD - MM - YYYY",
+            		},
+            		TestMode: sign.PtrBool(true),
+            	}
+            	body.Files = []*os.File{file}
+            	result, _, err := client.SignatureRequestAPI.SignatureRequestSend(ctx).SignatureRequestSendRequest(body).Execute()
+            	if err != nil {
+            		log.Fatal(err)
+            	}
+            	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+            		log.Print(err)
+            	}
+            }
         - lang: cURL
           label: cURL
           source: |
@@ -16552,6 +18423,67 @@ paths:
                     pprint(response)
                 except ApiException as e:
                     print("Exception when calling SignatureRequestApi#signature_request_send_with_template: %s\n" % e)
+        - lang: Go
+          label: Go
+          source: |
+            package main
+
+            import (
+            	"context"
+            	"encoding/json"
+            	"log"
+            	"os"
+            	"time"
+
+            	sign "github.com/hellosign/dropbox-sign-go"
+            )
+
+            func main() {
+            	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+            	defer cancel()
+            	key := os.Getenv("DROPBOX_SIGN_API_KEY")
+            	if key == "" {
+            		log.Fatal("Set DROPBOX_SIGN_API_KEY")
+            	}
+            	ctx = context.WithValue(ctx, sign.ContextBasicAuth, sign.BasicAuth{UserName: key})
+            	client := sign.NewAPIClient(sign.NewConfiguration())
+            	body := sign.SignatureRequestSendWithTemplateRequest{
+            		TemplateIds: []string{"61a832ff0d8423f91d503e76bfbcc750f7417c78"},
+            		Subject:     sign.PtrString("Purchase Order"),
+            		Message:     sign.PtrString("Glad we could come to an agreement."),
+            		Signers: []sign.SubSignatureRequestTemplateSigner{sign.SubSignatureRequestTemplateSigner{
+            			Role:         "Client",
+            			Name:         "George",
+            			EmailAddress: "george@example.com",
+            		}},
+            		Ccs: []sign.SubCC{sign.SubCC{
+            			Role:         "Accounting",
+            			EmailAddress: "accounting@example.com",
+            		}},
+            		CustomFields: []sign.SubCustomField{sign.SubCustomField{
+            			Name:     "Cost",
+            			Value:    sign.PtrString("$20,000"),
+            			Editor:   sign.PtrString("Client"),
+            			Required: sign.PtrBool(true),
+            		}},
+            		SigningOptions: &sign.SubSigningOptions{
+            			Draw:                          sign.PtrBool(true),
+            			Type:                          sign.PtrBool(true),
+            			Upload:                        sign.PtrBool(true),
+            			Phone:                         sign.PtrBool(false),
+            			DefaultType:                   "draw",
+            			ForceAdvancedSignatureDetails: sign.PtrBool(false),
+            		},
+            		TestMode: sign.PtrBool(true),
+            	}
+            	result, _, err := client.SignatureRequestAPI.SignatureRequestSendWithTemplate(ctx).SignatureRequestSendWithTemplateRequest(body).Execute()
+            	if err != nil {
+            		log.Fatal(err)
+            	}
+            	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+            		log.Print(err)
+            	}
+            }
         - lang: cURL
           label: cURL
           source: |
@@ -16857,6 +18789,42 @@ paths:
                     pprint(response)
                 except ApiException as e:
                     print("Exception when calling SignatureRequestApi#signature_request_update: %s\n" % e)
+        - lang: Go
+          label: Go
+          source: |
+            package main
+
+            import (
+            	"context"
+            	"encoding/json"
+            	"log"
+            	"os"
+            	"time"
+
+            	sign "github.com/hellosign/dropbox-sign-go"
+            )
+
+            func main() {
+            	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+            	defer cancel()
+            	key := os.Getenv("DROPBOX_SIGN_API_KEY")
+            	if key == "" {
+            		log.Fatal("Set DROPBOX_SIGN_API_KEY")
+            	}
+            	ctx = context.WithValue(ctx, sign.ContextBasicAuth, sign.BasicAuth{UserName: key})
+            	client := sign.NewAPIClient(sign.NewConfiguration())
+            	body := sign.SignatureRequestUpdateRequest{
+            		EmailAddress: sign.PtrString("john@example.com"),
+            		SignatureId:  "2f9781e1a8e2045224d808c153c2e1d3df6f8f2f",
+            	}
+            	result, _, err := client.SignatureRequestAPI.SignatureRequestUpdate(ctx, "YOUR_SIGNATURE_REQUEST_ID").SignatureRequestUpdateRequest(body).Execute()
+            	if err != nil {
+            		log.Fatal(err)
+            	}
+            	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+            		log.Print(err)
+            	}
+            }
         - lang: cURL
           label: cURL
           source: |
@@ -17135,6 +19103,41 @@ paths:
                     pprint(response)
                 except ApiException as e:
                     print("Exception when calling TeamApi#team_add_member: %s\n" % e)
+        - lang: Go
+          label: Go
+          source: |
+            package main
+
+            import (
+            	"context"
+            	"encoding/json"
+            	"log"
+            	"os"
+            	"time"
+
+            	sign "github.com/hellosign/dropbox-sign-go"
+            )
+
+            func main() {
+            	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+            	defer cancel()
+            	key := os.Getenv("DROPBOX_SIGN_API_KEY")
+            	if key == "" {
+            		log.Fatal("Set DROPBOX_SIGN_API_KEY")
+            	}
+            	ctx = context.WithValue(ctx, sign.ContextBasicAuth, sign.BasicAuth{UserName: key})
+            	client := sign.NewAPIClient(sign.NewConfiguration())
+            	body := sign.TeamAddMemberRequest{
+            		EmailAddress: sign.PtrString("george@example.com"),
+            	}
+            	result, _, err := client.TeamAPI.TeamAddMember(ctx).TeamAddMemberRequest(body).Execute()
+            	if err != nil {
+            		log.Fatal(err)
+            	}
+            	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+            		log.Print(err)
+            	}
+            }
         - lang: cURL
           label: cURL
           source: |
@@ -17392,6 +19395,41 @@ paths:
                     pprint(response)
                 except ApiException as e:
                     print("Exception when calling TeamApi#team_create: %s\n" % e)
+        - lang: Go
+          label: Go
+          source: |
+            package main
+
+            import (
+            	"context"
+            	"encoding/json"
+            	"log"
+            	"os"
+            	"time"
+
+            	sign "github.com/hellosign/dropbox-sign-go"
+            )
+
+            func main() {
+            	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+            	defer cancel()
+            	key := os.Getenv("DROPBOX_SIGN_API_KEY")
+            	if key == "" {
+            		log.Fatal("Set DROPBOX_SIGN_API_KEY")
+            	}
+            	ctx = context.WithValue(ctx, sign.ContextBasicAuth, sign.BasicAuth{UserName: key})
+            	client := sign.NewAPIClient(sign.NewConfiguration())
+            	body := sign.TeamCreateRequest{
+            		Name: sign.PtrString("New Team Name"),
+            	}
+            	result, _, err := client.TeamAPI.TeamCreate(ctx).TeamCreateRequest(body).Execute()
+            	if err != nil {
+            		log.Fatal(err)
+            	}
+            	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+            		log.Print(err)
+            	}
+            }
         - lang: cURL
           label: cURL
           source: |
@@ -17588,6 +19626,35 @@ paths:
                     api.TeamApi(api_client).team_delete()
                 except ApiException as e:
                     print("Exception when calling TeamApi#team_delete: %s\n" % e)
+        - lang: Go
+          label: Go
+          source: |
+            package main
+
+            import (
+            	"context"
+            	"log"
+            	"os"
+            	"time"
+
+            	sign "github.com/hellosign/dropbox-sign-go"
+            )
+
+            func main() {
+            	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+            	defer cancel()
+            	key := os.Getenv("DROPBOX_SIGN_API_KEY")
+            	if key == "" {
+            		log.Fatal("Set DROPBOX_SIGN_API_KEY")
+            	}
+            	ctx = context.WithValue(ctx, sign.ContextBasicAuth, sign.BasicAuth{UserName: key})
+            	client := sign.NewAPIClient(sign.NewConfiguration())
+            	res, err := client.TeamAPI.TeamDelete(ctx).Execute()
+            	if err != nil {
+            		log.Fatal(err)
+            	}
+            	log.Println(res.Status)
+            }
         - lang: cURL
           label: cURL
           source: |
@@ -17804,6 +19871,38 @@ paths:
                     pprint(response)
                 except ApiException as e:
                     print("Exception when calling TeamApi#team_get: %s\n" % e)
+        - lang: Go
+          label: Go
+          source: |
+            package main
+
+            import (
+            	"context"
+            	"encoding/json"
+            	"log"
+            	"os"
+            	"time"
+
+            	sign "github.com/hellosign/dropbox-sign-go"
+            )
+
+            func main() {
+            	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+            	defer cancel()
+            	key := os.Getenv("DROPBOX_SIGN_API_KEY")
+            	if key == "" {
+            		log.Fatal("Set DROPBOX_SIGN_API_KEY")
+            	}
+            	ctx = context.WithValue(ctx, sign.ContextBasicAuth, sign.BasicAuth{UserName: key})
+            	client := sign.NewAPIClient(sign.NewConfiguration())
+            	result, _, err := client.TeamAPI.TeamGet(ctx).Execute()
+            	if err != nil {
+            		log.Fatal(err)
+            	}
+            	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+            		log.Print(err)
+            	}
+            }
         - lang: cURL
           label: cURL
           source: |
@@ -18059,6 +20158,41 @@ paths:
                     pprint(response)
                 except ApiException as e:
                     print("Exception when calling TeamApi#team_update: %s\n" % e)
+        - lang: Go
+          label: Go
+          source: |
+            package main
+
+            import (
+            	"context"
+            	"encoding/json"
+            	"log"
+            	"os"
+            	"time"
+
+            	sign "github.com/hellosign/dropbox-sign-go"
+            )
+
+            func main() {
+            	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+            	defer cancel()
+            	key := os.Getenv("DROPBOX_SIGN_API_KEY")
+            	if key == "" {
+            		log.Fatal("Set DROPBOX_SIGN_API_KEY")
+            	}
+            	ctx = context.WithValue(ctx, sign.ContextBasicAuth, sign.BasicAuth{UserName: key})
+            	client := sign.NewAPIClient(sign.NewConfiguration())
+            	body := sign.TeamUpdateRequest{
+            		Name: sign.PtrString("New Team Name"),
+            	}
+            	result, _, err := client.TeamAPI.TeamUpdate(ctx).TeamUpdateRequest(body).Execute()
+            	if err != nil {
+            		log.Fatal(err)
+            	}
+            	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+            		log.Print(err)
+            	}
+            }
         - lang: cURL
           label: cURL
           source: |
@@ -18298,6 +20432,38 @@ paths:
                     pprint(response)
                 except ApiException as e:
                     print("Exception when calling TeamApi#team_info: %s\n" % e)
+        - lang: Go
+          label: Go
+          source: |
+            package main
+
+            import (
+            	"context"
+            	"encoding/json"
+            	"log"
+            	"os"
+            	"time"
+
+            	sign "github.com/hellosign/dropbox-sign-go"
+            )
+
+            func main() {
+            	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+            	defer cancel()
+            	key := os.Getenv("DROPBOX_SIGN_API_KEY")
+            	if key == "" {
+            		log.Fatal("Set DROPBOX_SIGN_API_KEY")
+            	}
+            	ctx = context.WithValue(ctx, sign.ContextBasicAuth, sign.BasicAuth{UserName: key})
+            	client := sign.NewAPIClient(sign.NewConfiguration())
+            	result, _, err := client.TeamAPI.TeamInfo(ctx).Execute()
+            	if err != nil {
+            		log.Fatal(err)
+            	}
+            	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+            		log.Print(err)
+            	}
+            }
         - lang: cURL
           label: cURL
           source: |
@@ -18522,6 +20688,38 @@ paths:
                     pprint(response)
                 except ApiException as e:
                     print("Exception when calling TeamApi#team_invites: %s\n" % e)
+        - lang: Go
+          label: Go
+          source: |
+            package main
+
+            import (
+            	"context"
+            	"encoding/json"
+            	"log"
+            	"os"
+            	"time"
+
+            	sign "github.com/hellosign/dropbox-sign-go"
+            )
+
+            func main() {
+            	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+            	defer cancel()
+            	key := os.Getenv("DROPBOX_SIGN_API_KEY")
+            	if key == "" {
+            		log.Fatal("Set DROPBOX_SIGN_API_KEY")
+            	}
+            	ctx = context.WithValue(ctx, sign.ContextBasicAuth, sign.BasicAuth{UserName: key})
+            	client := sign.NewAPIClient(sign.NewConfiguration())
+            	result, _, err := client.TeamAPI.TeamInvites(ctx).Execute()
+            	if err != nil {
+            		log.Fatal(err)
+            	}
+            	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+            		log.Print(err)
+            	}
+            }
         - lang: cURL
           label: cURL
           source: |
@@ -18786,6 +20984,38 @@ paths:
                     pprint(response)
                 except ApiException as e:
                     print("Exception when calling TeamApi#team_members: %s\n" % e)
+        - lang: Go
+          label: Go
+          source: |
+            package main
+
+            import (
+            	"context"
+            	"encoding/json"
+            	"log"
+            	"os"
+            	"time"
+
+            	sign "github.com/hellosign/dropbox-sign-go"
+            )
+
+            func main() {
+            	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+            	defer cancel()
+            	key := os.Getenv("DROPBOX_SIGN_API_KEY")
+            	if key == "" {
+            		log.Fatal("Set DROPBOX_SIGN_API_KEY")
+            	}
+            	ctx = context.WithValue(ctx, sign.ContextBasicAuth, sign.BasicAuth{UserName: key})
+            	client := sign.NewAPIClient(sign.NewConfiguration())
+            	result, _, err := client.TeamAPI.TeamMembers(ctx, "YOUR_TEAM_ID").Page(1).PageSize(20).Execute()
+            	if err != nil {
+            		log.Fatal(err)
+            	}
+            	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+            		log.Print(err)
+            	}
+            }
         - lang: cURL
           label: cURL
           source: |
@@ -19052,6 +21282,42 @@ paths:
                     pprint(response)
                 except ApiException as e:
                     print("Exception when calling TeamApi#team_remove_member: %s\n" % e)
+        - lang: Go
+          label: Go
+          source: |
+            package main
+
+            import (
+            	"context"
+            	"encoding/json"
+            	"log"
+            	"os"
+            	"time"
+
+            	sign "github.com/hellosign/dropbox-sign-go"
+            )
+
+            func main() {
+            	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+            	defer cancel()
+            	key := os.Getenv("DROPBOX_SIGN_API_KEY")
+            	if key == "" {
+            		log.Fatal("Set DROPBOX_SIGN_API_KEY")
+            	}
+            	ctx = context.WithValue(ctx, sign.ContextBasicAuth, sign.BasicAuth{UserName: key})
+            	client := sign.NewAPIClient(sign.NewConfiguration())
+            	body := sign.TeamRemoveMemberRequest{
+            		EmailAddress:         sign.PtrString("teammate@dropboxsign.com"),
+            		NewOwnerEmailAddress: sign.PtrString("new_teammate@dropboxsign.com"),
+            	}
+            	result, _, err := client.TeamAPI.TeamRemoveMember(ctx).TeamRemoveMemberRequest(body).Execute()
+            	if err != nil {
+            		log.Fatal(err)
+            	}
+            	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+            		log.Print(err)
+            	}
+            }
         - lang: cURL
           label: cURL
           source: |
@@ -19398,6 +21664,38 @@ paths:
                     })
                 except ApiException as e:
                     print("Exception when calling TeamApi#team_settings_get: %s\n" % e)
+        - lang: Go
+          label: Go
+          source: |
+            package main
+
+            import (
+            	"context"
+            	"encoding/json"
+            	"log"
+            	"os"
+            	"time"
+
+            	sign "github.com/hellosign/dropbox-sign-go"
+            )
+
+            func main() {
+            	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+            	defer cancel()
+            	key := os.Getenv("DROPBOX_SIGN_API_KEY")
+            	if key == "" {
+            		log.Fatal("Set DROPBOX_SIGN_API_KEY")
+            	}
+            	ctx = context.WithValue(ctx, sign.ContextBasicAuth, sign.BasicAuth{UserName: key})
+            	client := sign.NewAPIClient(sign.NewConfiguration())
+            	result, _, err := client.TeamAPI.TeamSettingsGet(ctx).Execute()
+            	if err != nil {
+            		log.Fatal(err)
+            	}
+            	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+            		log.Print(err)
+            	}
+            }
         - lang: cURL
           label: cURL
           source: |
@@ -19715,6 +22013,41 @@ paths:
                     pprint(response)
                 except ApiException as e:
                     print("Exception when calling TeamApi#team_settings_update: %s\n" % e)
+        - lang: Go
+          label: Go
+          source: |
+            package main
+
+            import (
+            	"context"
+            	"encoding/json"
+            	"log"
+            	"os"
+            	"time"
+
+            	sign "github.com/hellosign/dropbox-sign-go"
+            )
+
+            func main() {
+            	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+            	defer cancel()
+            	key := os.Getenv("DROPBOX_SIGN_API_KEY")
+            	if key == "" {
+            		log.Fatal("Set DROPBOX_SIGN_API_KEY")
+            	}
+            	ctx = context.WithValue(ctx, sign.ContextBasicAuth, sign.BasicAuth{UserName: key})
+            	client := sign.NewAPIClient(sign.NewConfiguration())
+            	body := sign.TeamSettingsUpdateRequest{
+            		Set: map[string]any{"company": "Northwind"},
+            	}
+            	result, _, err := client.TeamAPI.TeamSettingsUpdate(ctx).TeamSettingsUpdateRequest(body).Execute()
+            	if err != nil {
+            		log.Fatal(err)
+            	}
+            	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+            		log.Print(err)
+            	}
+            }
         - lang: cURL
           label: cURL
           source: |
@@ -19989,6 +22322,38 @@ paths:
                     pprint(response)
                 except ApiException as e:
                     print("Exception when calling TeamApi#team_sub_teams: %s\n" % e)
+        - lang: Go
+          label: Go
+          source: |
+            package main
+
+            import (
+            	"context"
+            	"encoding/json"
+            	"log"
+            	"os"
+            	"time"
+
+            	sign "github.com/hellosign/dropbox-sign-go"
+            )
+
+            func main() {
+            	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+            	defer cancel()
+            	key := os.Getenv("DROPBOX_SIGN_API_KEY")
+            	if key == "" {
+            		log.Fatal("Set DROPBOX_SIGN_API_KEY")
+            	}
+            	ctx = context.WithValue(ctx, sign.ContextBasicAuth, sign.BasicAuth{UserName: key})
+            	client := sign.NewAPIClient(sign.NewConfiguration())
+            	result, _, err := client.TeamAPI.TeamSubTeams(ctx, "YOUR_TEAM_ID").Page(1).PageSize(20).Execute()
+            	if err != nil {
+            		log.Fatal(err)
+            	}
+            	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+            		log.Print(err)
+            	}
+            }
         - lang: cURL
           label: cURL
           source: |
@@ -20261,6 +22626,41 @@ paths:
                     pprint(response)
                 except ApiException as e:
                     print("Exception when calling TemplateApi#template_add_user: %s\n" % e)
+        - lang: Go
+          label: Go
+          source: |
+            package main
+
+            import (
+            	"context"
+            	"encoding/json"
+            	"log"
+            	"os"
+            	"time"
+
+            	sign "github.com/hellosign/dropbox-sign-go"
+            )
+
+            func main() {
+            	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+            	defer cancel()
+            	key := os.Getenv("DROPBOX_SIGN_API_KEY")
+            	if key == "" {
+            		log.Fatal("Set DROPBOX_SIGN_API_KEY")
+            	}
+            	ctx = context.WithValue(ctx, sign.ContextBasicAuth, sign.BasicAuth{UserName: key})
+            	client := sign.NewAPIClient(sign.NewConfiguration())
+            	body := sign.TemplateAddUserRequest{
+            		EmailAddress: sign.PtrString("george@dropboxsign.com"),
+            	}
+            	result, _, err := client.TemplateAPI.TemplateAddUser(ctx, "YOUR_TEMPLATE_ID").TemplateAddUserRequest(body).Execute()
+            	if err != nil {
+            		log.Fatal(err)
+            	}
+            	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+            		log.Print(err)
+            	}
+            }
         - lang: cURL
           label: cURL
           source: |
@@ -21019,6 +23419,91 @@ paths:
                     pprint(response)
                 except ApiException as e:
                     print("Exception when calling TemplateApi#template_create: %s\n" % e)
+        - lang: Go
+          label: Go
+          source: |
+            package main
+
+            import (
+            	"context"
+            	"encoding/json"
+            	"log"
+            	"os"
+            	"time"
+
+            	sign "github.com/hellosign/dropbox-sign-go"
+            )
+
+            func main() {
+            	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+            	defer cancel()
+            	key := os.Getenv("DROPBOX_SIGN_API_KEY")
+            	if key == "" {
+            		log.Fatal("Set DROPBOX_SIGN_API_KEY")
+            	}
+            	ctx = context.WithValue(ctx, sign.ContextBasicAuth, sign.BasicAuth{UserName: key})
+            	client := sign.NewAPIClient(sign.NewConfiguration())
+            	body := sign.TemplateCreateRequest{
+            		ClientId: sign.PtrString("37dee8d8440c66d54cfa05d92c160882"),
+            		FileUrls: []string{"https://www.dropbox.com/s/ad9qnhbrjjn64tu/mutual-NDA-example.pdf?dl=1"},
+            		Title:    sign.PtrString("Test Template"),
+            		Subject:  sign.PtrString("Please sign this document"),
+            		Message:  sign.PtrString("For your approval"),
+            		SignerRoles: []sign.SubTemplateRole{sign.SubTemplateRole{
+            			Name:  sign.PtrString("Client"),
+            			Order: *sign.NewNullableInt32(sign.PtrInt32(0)),
+            		}, sign.SubTemplateRole{
+            			Name:  sign.PtrString("Witness"),
+            			Order: *sign.NewNullableInt32(sign.PtrInt32(1)),
+            		}},
+            		CcRoles: []string{"Manager"},
+            		MergeFields: []sign.SubMergeField{sign.SubMergeField{
+            			Name: "Full Name",
+            			Type: "text",
+            		}, sign.SubMergeField{
+            			Name: "Is Registered?",
+            			Type: "checkbox",
+            		}},
+            		FieldOptions: &sign.SubFieldOptions{
+            			DateFormat: "DD - MM - YYYY",
+            		},
+            		FormFieldsPerDocument: []sign.SubFormFieldsPerDocumentBase{sign.SubFormFieldsPerDocumentText{
+            			DocumentIndex:  0,
+            			ApiId:          "uniqueIdHere_1",
+            			Name:           sign.PtrString(""),
+            			Placeholder:    sign.PtrString(""),
+            			Type:           "text",
+            			X:              112,
+            			Y:              328,
+            			Width:          100,
+            			Height:         16,
+            			Required:       true,
+            			Signer:         sign.SignerIndex(1),
+            			Page:           *sign.NewNullableInt32(sign.PtrInt32(1)),
+            			ValidationType: sign.PtrString("numbers_only"),
+            		}.AsBase(), sign.SubFormFieldsPerDocumentSignature{
+            			DocumentIndex: 0,
+            			ApiId:         "uniqueIdHere_2",
+            			Name:          sign.PtrString(""),
+            			Type:          "signature",
+            			X:             530,
+            			Y:             415,
+            			Width:         120,
+            			Height:        30,
+            			Required:      true,
+            			Signer:        sign.SignerIndex(0),
+            			Page:          *sign.NewNullableInt32(sign.PtrInt32(1)),
+            		}.AsBase()},
+            		TestMode: sign.PtrBool(true),
+            	}
+            	result, _, err := client.TemplateAPI.TemplateCreate(ctx).TemplateCreateRequest(body).Execute()
+            	if err != nil {
+            		log.Fatal(err)
+            	}
+            	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+            		log.Print(err)
+            	}
+            }
         - lang: cURL
           label: cURL
           source: |
@@ -21576,6 +24061,64 @@ paths:
                     pprint(response)
                 except ApiException as e:
                     print("Exception when calling TemplateApi#template_create_embedded_draft: %s\n" % e)
+        - lang: Go
+          label: Go
+          source: |
+            package main
+
+            import (
+            	"context"
+            	"encoding/json"
+            	"log"
+            	"os"
+            	"time"
+
+            	sign "github.com/hellosign/dropbox-sign-go"
+            )
+
+            func main() {
+            	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+            	defer cancel()
+            	key := os.Getenv("DROPBOX_SIGN_API_KEY")
+            	if key == "" {
+            		log.Fatal("Set DROPBOX_SIGN_API_KEY")
+            	}
+            	ctx = context.WithValue(ctx, sign.ContextBasicAuth, sign.BasicAuth{UserName: key})
+            	client := sign.NewAPIClient(sign.NewConfiguration())
+            	body := sign.TemplateCreateEmbeddedDraftRequest{
+            		ClientId: "37dee8d8440c66d54cfa05d92c160882",
+            		FileUrls: []string{"https://www.dropbox.com/s/ad9qnhbrjjn64tu/mutual-NDA-example.pdf?dl=1"},
+            		Title:    sign.PtrString("Test Template"),
+            		Subject:  sign.PtrString("Please sign this document"),
+            		Message:  sign.PtrString("For your approval"),
+            		SignerRoles: []sign.SubTemplateRole{sign.SubTemplateRole{
+            			Name:  sign.PtrString("Client"),
+            			Order: *sign.NewNullableInt32(sign.PtrInt32(0)),
+            		}, sign.SubTemplateRole{
+            			Name:  sign.PtrString("Witness"),
+            			Order: *sign.NewNullableInt32(sign.PtrInt32(1)),
+            		}},
+            		CcRoles: []string{"Manager"},
+            		MergeFields: []sign.SubMergeField{sign.SubMergeField{
+            			Name: "Full Name",
+            			Type: "text",
+            		}, sign.SubMergeField{
+            			Name: "Is Registered?",
+            			Type: "checkbox",
+            		}},
+            		FieldOptions: &sign.SubFieldOptions{
+            			DateFormat: "DD - MM - YYYY",
+            		},
+            		TestMode: sign.PtrBool(true),
+            	}
+            	result, _, err := client.TemplateAPI.TemplateCreateEmbeddedDraft(ctx).TemplateCreateEmbeddedDraftRequest(body).Execute()
+            	if err != nil {
+            		log.Fatal(err)
+            	}
+            	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+            		log.Print(err)
+            	}
+            }
         - lang: cURL
           label: cURL
           source: |
@@ -21813,6 +24356,35 @@ paths:
                     )
                 except ApiException as e:
                     print("Exception when calling TemplateApi#template_delete: %s\n" % e)
+        - lang: Go
+          label: Go
+          source: |
+            package main
+
+            import (
+            	"context"
+            	"log"
+            	"os"
+            	"time"
+
+            	sign "github.com/hellosign/dropbox-sign-go"
+            )
+
+            func main() {
+            	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+            	defer cancel()
+            	key := os.Getenv("DROPBOX_SIGN_API_KEY")
+            	if key == "" {
+            		log.Fatal("Set DROPBOX_SIGN_API_KEY")
+            	}
+            	ctx = context.WithValue(ctx, sign.ContextBasicAuth, sign.BasicAuth{UserName: key})
+            	client := sign.NewAPIClient(sign.NewConfiguration())
+            	res, err := client.TemplateAPI.TemplateDelete(ctx, "YOUR_TEMPLATE_ID").Execute()
+            	if err != nil {
+            		log.Fatal(err)
+            	}
+            	log.Println(res.Status)
+            }
         - lang: cURL
           label: cURL
           source: |
@@ -22069,6 +24641,40 @@ paths:
                     open("./file_response", "wb").write(response.read())
                 except ApiException as e:
                     print("Exception when calling TemplateApi#template_files: %s\n" % e)
+        - lang: Go
+          label: Go
+          source: |
+            package main
+
+            import (
+            	"context"
+            	"io"
+            	"log"
+            	"os"
+            	"time"
+
+            	sign "github.com/hellosign/dropbox-sign-go"
+            )
+
+            func main() {
+            	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+            	defer cancel()
+            	key := os.Getenv("DROPBOX_SIGN_API_KEY")
+            	if key == "" {
+            		log.Fatal("Set DROPBOX_SIGN_API_KEY")
+            	}
+            	ctx = context.WithValue(ctx, sign.ContextBasicAuth, sign.BasicAuth{UserName: key})
+            	client := sign.NewAPIClient(sign.NewConfiguration())
+            	result, _, err := client.TemplateAPI.TemplateFiles(ctx, "YOUR_TEMPLATE_ID").FileType("pdf").Execute()
+            	if err != nil {
+            		log.Fatal(err)
+            	}
+            	defer os.Remove(result.Name())
+            	defer result.Close()
+            	if _, err := io.Copy(os.Stdout, result); err != nil {
+            		log.Print(err)
+            	}
+            }
         - lang: cURL
           label: cURL
           source: |
@@ -22313,6 +24919,38 @@ paths:
                     pprint(response)
                 except ApiException as e:
                     print("Exception when calling TemplateApi#template_files_as_data_uri: %s\n" % e)
+        - lang: Go
+          label: Go
+          source: |
+            package main
+
+            import (
+            	"context"
+            	"encoding/json"
+            	"log"
+            	"os"
+            	"time"
+
+            	sign "github.com/hellosign/dropbox-sign-go"
+            )
+
+            func main() {
+            	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+            	defer cancel()
+            	key := os.Getenv("DROPBOX_SIGN_API_KEY")
+            	if key == "" {
+            		log.Fatal("Set DROPBOX_SIGN_API_KEY")
+            	}
+            	ctx = context.WithValue(ctx, sign.ContextBasicAuth, sign.BasicAuth{UserName: key})
+            	client := sign.NewAPIClient(sign.NewConfiguration())
+            	result, _, err := client.TemplateAPI.TemplateFilesAsDataUri(ctx, "YOUR_TEMPLATE_ID").Execute()
+            	if err != nil {
+            		log.Fatal(err)
+            	}
+            	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+            		log.Print(err)
+            	}
+            }
         - lang: cURL
           label: cURL
           source: |
@@ -22570,6 +25208,38 @@ paths:
                     pprint(response)
                 except ApiException as e:
                     print("Exception when calling TemplateApi#template_files_as_file_url: %s\n" % e)
+        - lang: Go
+          label: Go
+          source: |
+            package main
+
+            import (
+            	"context"
+            	"encoding/json"
+            	"log"
+            	"os"
+            	"time"
+
+            	sign "github.com/hellosign/dropbox-sign-go"
+            )
+
+            func main() {
+            	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+            	defer cancel()
+            	key := os.Getenv("DROPBOX_SIGN_API_KEY")
+            	if key == "" {
+            		log.Fatal("Set DROPBOX_SIGN_API_KEY")
+            	}
+            	ctx = context.WithValue(ctx, sign.ContextBasicAuth, sign.BasicAuth{UserName: key})
+            	client := sign.NewAPIClient(sign.NewConfiguration())
+            	result, _, err := client.TemplateAPI.TemplateFilesAsFileUrl(ctx, "YOUR_TEMPLATE_ID").Execute()
+            	if err != nil {
+            		log.Fatal(err)
+            	}
+            	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+            		log.Print(err)
+            	}
+            }
         - lang: cURL
           label: cURL
           source: |
@@ -22806,6 +25476,38 @@ paths:
                     pprint(response)
                 except ApiException as e:
                     print("Exception when calling TemplateApi#template_get: %s\n" % e)
+        - lang: Go
+          label: Go
+          source: |
+            package main
+
+            import (
+            	"context"
+            	"encoding/json"
+            	"log"
+            	"os"
+            	"time"
+
+            	sign "github.com/hellosign/dropbox-sign-go"
+            )
+
+            func main() {
+            	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+            	defer cancel()
+            	key := os.Getenv("DROPBOX_SIGN_API_KEY")
+            	if key == "" {
+            		log.Fatal("Set DROPBOX_SIGN_API_KEY")
+            	}
+            	ctx = context.WithValue(ctx, sign.ContextBasicAuth, sign.BasicAuth{UserName: key})
+            	client := sign.NewAPIClient(sign.NewConfiguration())
+            	result, _, err := client.TemplateAPI.TemplateGet(ctx, "YOUR_TEMPLATE_ID").Execute()
+            	if err != nil {
+            		log.Fatal(err)
+            	}
+            	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+            		log.Print(err)
+            	}
+            }
         - lang: cURL
           label: cURL
           source: |
@@ -23076,6 +25778,38 @@ paths:
                     pprint(response)
                 except ApiException as e:
                     print("Exception when calling TemplateApi#template_list: %s\n" % e)
+        - lang: Go
+          label: Go
+          source: |
+            package main
+
+            import (
+            	"context"
+            	"encoding/json"
+            	"log"
+            	"os"
+            	"time"
+
+            	sign "github.com/hellosign/dropbox-sign-go"
+            )
+
+            func main() {
+            	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+            	defer cancel()
+            	key := os.Getenv("DROPBOX_SIGN_API_KEY")
+            	if key == "" {
+            		log.Fatal("Set DROPBOX_SIGN_API_KEY")
+            	}
+            	ctx = context.WithValue(ctx, sign.ContextBasicAuth, sign.BasicAuth{UserName: key})
+            	client := sign.NewAPIClient(sign.NewConfiguration())
+            	result, _, err := client.TemplateAPI.TemplateList(ctx).Page(1).PageSize(20).Execute()
+            	if err != nil {
+            		log.Fatal(err)
+            	}
+            	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+            		log.Print(err)
+            	}
+            }
         - lang: cURL
           label: cURL
           source: |
@@ -23348,6 +26082,41 @@ paths:
                     pprint(response)
                 except ApiException as e:
                     print("Exception when calling TemplateApi#template_remove_user: %s\n" % e)
+        - lang: Go
+          label: Go
+          source: |
+            package main
+
+            import (
+            	"context"
+            	"encoding/json"
+            	"log"
+            	"os"
+            	"time"
+
+            	sign "github.com/hellosign/dropbox-sign-go"
+            )
+
+            func main() {
+            	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+            	defer cancel()
+            	key := os.Getenv("DROPBOX_SIGN_API_KEY")
+            	if key == "" {
+            		log.Fatal("Set DROPBOX_SIGN_API_KEY")
+            	}
+            	ctx = context.WithValue(ctx, sign.ContextBasicAuth, sign.BasicAuth{UserName: key})
+            	client := sign.NewAPIClient(sign.NewConfiguration())
+            	body := sign.TemplateRemoveUserRequest{
+            		EmailAddress: sign.PtrString("george@dropboxsign.com"),
+            	}
+            	result, _, err := client.TemplateAPI.TemplateRemoveUser(ctx, "YOUR_TEMPLATE_ID").TemplateRemoveUserRequest(body).Execute()
+            	if err != nil {
+            		log.Fatal(err)
+            	}
+            	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+            		log.Print(err)
+            	}
+            }
         - lang: cURL
           label: cURL
           source: |
@@ -23653,6 +26422,41 @@ paths:
                     pprint(response)
                 except ApiException as e:
                     print("Exception when calling TemplateApi#template_update_files: %s\n" % e)
+        - lang: Go
+          label: Go
+          source: |
+            package main
+
+            import (
+            	"context"
+            	"encoding/json"
+            	"log"
+            	"os"
+            	"time"
+
+            	sign "github.com/hellosign/dropbox-sign-go"
+            )
+
+            func main() {
+            	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+            	defer cancel()
+            	key := os.Getenv("DROPBOX_SIGN_API_KEY")
+            	if key == "" {
+            		log.Fatal("Set DROPBOX_SIGN_API_KEY")
+            	}
+            	ctx = context.WithValue(ctx, sign.ContextBasicAuth, sign.BasicAuth{UserName: key})
+            	client := sign.NewAPIClient(sign.NewConfiguration())
+            	body := sign.TemplateUpdateFilesRequest{
+            		FileUrls: []string{"https://www.dropbox.com/s/ad9qnhbrjjn64tu/mutual-NDA-example.pdf?dl=1"},
+            	}
+            	result, _, err := client.TemplateAPI.TemplateUpdateFiles(ctx, "YOUR_TEMPLATE_ID").TemplateUpdateFilesRequest(body).Execute()
+            	if err != nil {
+            		log.Fatal(err)
+            	}
+            	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+            		log.Print(err)
+            	}
+            }
         - lang: cURL
           label: cURL
           source: |
@@ -24010,6 +26814,48 @@ paths:
                     pprint(response)
                 except ApiException as e:
                     print("Exception when calling UnclaimedDraftApi#unclaimed_draft_create: %s\n" % e)
+        - lang: Go
+          label: Go
+          source: |
+            package main
+
+            import (
+            	"context"
+            	"encoding/json"
+            	"log"
+            	"os"
+            	"time"
+
+            	sign "github.com/hellosign/dropbox-sign-go"
+            )
+
+            func main() {
+            	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+            	defer cancel()
+            	key := os.Getenv("DROPBOX_SIGN_API_KEY")
+            	if key == "" {
+            		log.Fatal("Set DROPBOX_SIGN_API_KEY")
+            	}
+            	ctx = context.WithValue(ctx, sign.ContextBasicAuth, sign.BasicAuth{UserName: key})
+            	client := sign.NewAPIClient(sign.NewConfiguration())
+            	body := sign.UnclaimedDraftCreateRequest{
+            		FileUrls: []string{"https://www.dropbox.com/s/ad9qnhbrjjn64tu/mutual-NDA-example.pdf?dl=1"},
+            		Signers: []sign.SubUnclaimedDraftSigner{sign.SubUnclaimedDraftSigner{
+            			EmailAddress: "jack@example.com",
+            			Name:         "Jack",
+            			Order:        *sign.NewNullableInt32(sign.PtrInt32(0)),
+            		}},
+            		Type:     "request_signature",
+            		TestMode: sign.PtrBool(true),
+            	}
+            	result, _, err := client.UnclaimedDraftAPI.UnclaimedDraftCreate(ctx).UnclaimedDraftCreateRequest(body).Execute()
+            	if err != nil {
+            		log.Fatal(err)
+            	}
+            	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+            		log.Print(err)
+            	}
+            }
         - lang: cURL
           label: cURL
           source: |
@@ -24337,6 +27183,44 @@ paths:
                     pprint(response)
                 except ApiException as e:
                     print("Exception when calling UnclaimedDraftApi#unclaimed_draft_create_embedded: %s\n" % e)
+        - lang: Go
+          label: Go
+          source: |
+            package main
+
+            import (
+            	"context"
+            	"encoding/json"
+            	"log"
+            	"os"
+            	"time"
+
+            	sign "github.com/hellosign/dropbox-sign-go"
+            )
+
+            func main() {
+            	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+            	defer cancel()
+            	key := os.Getenv("DROPBOX_SIGN_API_KEY")
+            	if key == "" {
+            		log.Fatal("Set DROPBOX_SIGN_API_KEY")
+            	}
+            	ctx = context.WithValue(ctx, sign.ContextBasicAuth, sign.BasicAuth{UserName: key})
+            	client := sign.NewAPIClient(sign.NewConfiguration())
+            	body := sign.UnclaimedDraftCreateEmbeddedRequest{
+            		ClientId:              "b6b8e7deaf8f0b95c029dca049356d4a2cf9710a",
+            		FileUrls:              []string{"https://www.dropbox.com/s/ad9qnhbrjjn64tu/mutual-NDA-example.pdf?dl=1"},
+            		RequesterEmailAddress: "jack@dropboxsign.com",
+            		TestMode:              sign.PtrBool(true),
+            	}
+            	result, _, err := client.UnclaimedDraftAPI.UnclaimedDraftCreateEmbedded(ctx).UnclaimedDraftCreateEmbeddedRequest(body).Execute()
+            	if err != nil {
+            		log.Fatal(err)
+            	}
+            	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+            		log.Print(err)
+            	}
+            }
         - lang: cURL
           label: cURL
           source: |
@@ -24759,6 +27643,53 @@ paths:
                     pprint(response)
                 except ApiException as e:
                     print("Exception when calling UnclaimedDraftApi#unclaimed_draft_create_embedded_with_template: %s\n" % e)
+        - lang: Go
+          label: Go
+          source: |
+            package main
+
+            import (
+            	"context"
+            	"encoding/json"
+            	"log"
+            	"os"
+            	"time"
+
+            	sign "github.com/hellosign/dropbox-sign-go"
+            )
+
+            func main() {
+            	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+            	defer cancel()
+            	key := os.Getenv("DROPBOX_SIGN_API_KEY")
+            	if key == "" {
+            		log.Fatal("Set DROPBOX_SIGN_API_KEY")
+            	}
+            	ctx = context.WithValue(ctx, sign.ContextBasicAuth, sign.BasicAuth{UserName: key})
+            	client := sign.NewAPIClient(sign.NewConfiguration())
+            	body := sign.UnclaimedDraftCreateEmbeddedWithTemplateRequest{
+            		ClientId:              "b6b8e7deaf8f0b95c029dca049356d4a2cf9710a",
+            		TemplateIds:           []string{"61a832ff0d8423f91d503e76bfbcc750f7417c78"},
+            		RequesterEmailAddress: "jack@dropboxsign.com",
+            		Signers: []sign.SubUnclaimedDraftTemplateSigner{sign.SubUnclaimedDraftTemplateSigner{
+            			Role:         "Client",
+            			Name:         "George",
+            			EmailAddress: "george@example.com",
+            		}},
+            		Ccs: []sign.SubCC{sign.SubCC{
+            			Role:         "Accounting",
+            			EmailAddress: "accounting@dropboxsign.com",
+            		}},
+            		TestMode: sign.PtrBool(false),
+            	}
+            	result, _, err := client.UnclaimedDraftAPI.UnclaimedDraftCreateEmbeddedWithTemplate(ctx).UnclaimedDraftCreateEmbeddedWithTemplateRequest(body).Execute()
+            	if err != nil {
+            		log.Fatal(err)
+            	}
+            	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+            		log.Print(err)
+            	}
+            }
         - lang: cURL
           label: cURL
           source: |
@@ -25054,6 +27985,42 @@ paths:
                     pprint(response)
                 except ApiException as e:
                     print("Exception when calling UnclaimedDraftApi#unclaimed_draft_edit_and_resend: %s\n" % e)
+        - lang: Go
+          label: Go
+          source: |
+            package main
+
+            import (
+            	"context"
+            	"encoding/json"
+            	"log"
+            	"os"
+            	"time"
+
+            	sign "github.com/hellosign/dropbox-sign-go"
+            )
+
+            func main() {
+            	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+            	defer cancel()
+            	key := os.Getenv("DROPBOX_SIGN_API_KEY")
+            	if key == "" {
+            		log.Fatal("Set DROPBOX_SIGN_API_KEY")
+            	}
+            	ctx = context.WithValue(ctx, sign.ContextBasicAuth, sign.BasicAuth{UserName: key})
+            	client := sign.NewAPIClient(sign.NewConfiguration())
+            	body := sign.UnclaimedDraftEditAndResendRequest{
+            		ClientId: "b6b8e7deaf8f0b95c029dca049356d4a2cf9710a",
+            		TestMode: sign.PtrBool(false),
+            	}
+            	result, _, err := client.UnclaimedDraftAPI.UnclaimedDraftEditAndResend(ctx, "YOUR_SIGNATURE_REQUEST_ID").UnclaimedDraftEditAndResendRequest(body).Execute()
+            	if err != nil {
+            		log.Fatal(err)
+            	}
+            	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+            		log.Print(err)
+            	}
+            }
         - lang: cURL
           label: cURL
           source: |
