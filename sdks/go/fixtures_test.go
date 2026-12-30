@@ -42,6 +42,7 @@ func TestPublicFixtures(t *testing.T) {
 		"SignatureRequestSendRequest":                           &SignatureRequestSendRequest{},
 		"SignatureRequestSendWithTemplateRequest":               &SignatureRequestSendWithTemplateRequest{},
 		"SignatureRequestUpdateRequest":                         &SignatureRequestUpdateRequest{},
+		"SubFormFieldsPerDocument":                              &SubFormFieldsPerDocumentBase{},
 		"TeamAddMemberRequest":                                  &TeamAddMemberRequest{},
 		"TeamCreateRequest":                                     &TeamCreateRequest{},
 		"TeamGetResponse":                                       &TeamGetResponse{},

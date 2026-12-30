@@ -113,3 +113,11 @@ func TestExtensionsCannotOverrideDeclaredProperties(t *testing.T) {
 		t.Fatalf("unexpected extensions: %s", wire)
 	}
 }
+
+func TestSignatureRequestEditRoundTrips(t *testing.T) {
+	checkModelRoundTrip(t, `{"message":"Updated","test_mode":false}`, &SignatureRequestEditRequest{})
+	checkModelRoundTrip(t, `{"client_id":"app","metadata":{"id":9007199254740993}}`, &SignatureRequestEditEmbeddedRequest{})
+	const template = `"template_ids":["template"],"signers":[{"role":"Reviewer","name":"Pat","email_address":"pat@example.com"}]`
+	checkModelRoundTrip(t, "{"+template+"}", &SignatureRequestEditWithTemplateRequest{})
+	checkModelRoundTrip(t, `{"client_id":"app",`+template+"}", &SignatureRequestEditEmbeddedWithTemplateRequest{})
+}
