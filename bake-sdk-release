@@ -136,7 +136,11 @@ function main() {
     printf "Done: %s %s\n" "$sdk" "$ver"
   done
 
-  printf "\nSuccess! All SDKs committed and pushed.\n"
+  if [[ "$DRY_RUN" -eq 1 ]]; then
+    printf "\nDry run complete. No changes committed or pushed.\n"
+  else
+    printf "\nSuccess! All SDKs committed and pushed.\n"
+  fi
   exit 0
 }
 

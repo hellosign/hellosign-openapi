@@ -30,7 +30,7 @@ for file in openapi-go.yaml openapi-sdk-testing.yaml api/openapi.yaml .docker; d
   test ! -e "repos/go/$file"
 done
 diff -qr sdks/go/examples repos/go/examples
-cp repos/go/examples/AccountGetExample.go consumer/main.go
+cp "$root/examples/AccountGetExample.go" consumer/main.go
 # Use an independent module so the consumer cannot rely on internals or a workspace.
 "$root/bin/docker-run" -v "$tmp/repos/go:/sdk:ro" -v "$tmp/consumer:/consumer" \
   -e HOME=/tmp -e GOWORK=off -e GOTOOLCHAIN=local -w /sdk golang:1.23.12-bookworm bash -ec '
