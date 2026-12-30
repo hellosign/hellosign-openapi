@@ -31,6 +31,13 @@ foreach ($source->paths as $url => $path) {
     }
 }
 foreach ($source->components->schemas as $name => $schema) {
+    if (in_array($name, ['AccountSettingsUpdateRequest', 'TeamSettingsUpdateRequest'], true)) {
+        foreach (['set', 'lock'] as $key) {
+            if (isset($schema->properties->{$key}->additionalProperties)) {
+                unset($schema->properties->{$key}->properties);
+            }
+        }
+    }
     if (!isset($schema->discriminator)) {
         continue;
     }

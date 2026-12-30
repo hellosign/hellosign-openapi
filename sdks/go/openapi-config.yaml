@@ -5,6 +5,7 @@ gitRepoId: dropbox-sign-go
 additionalProperties:
   packageName: dropboxsign
   enumClassPrefix: true
+  useOneOfDiscriminatorLookup: true
   packageVersion: 1.0.0-dev
   hideGenerationTimestamp: true
   disallowAdditionalPropertiesIfNotPresent: false

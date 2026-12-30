@@ -10,6 +10,16 @@ declare(strict_types=1);
 function stageModels(array &$data): void
 {
     $schemas = &$data['components']['schemas'];
+    // The testing spec expands hidden setting names alongside additionalProperties.
+    // Preserve the open public map types for the same wire values in both builds.
+    foreach (['AccountSettingsUpdateRequest', 'TeamSettingsUpdateRequest'] as $request) {
+        foreach (['set', 'lock'] as $key) {
+            if (isset($schemas[$request]['properties'][$key]['additionalProperties'])) {
+                unset($schemas[$request]['properties'][$key]['properties']);
+            }
+        }
+    }
+
     foreach ($schemas as $name => $base) {
         if (!isset($base['discriminator'])) {
             continue;
