@@ -20,6 +20,41 @@ function stageModels(array &$data): void
         }
     }
 
+    // Keep documented settings required, but allow new server-side settings.
+    foreach (['AccountSettingsResponseSettings', 'TeamSettingsResponseSettings'] as $settings) {
+        $schemas[$settings]['additionalProperties'] = true;
+    }
+
+    // Slices and maps have no generated Nullable wrapper. Preserve an explicit
+    // null in response containers, including metadata sent as null by Sign.
+    foreach ($schemas as $name => $model) {
+        if (strpos($name, 'Response') === false) {
+            continue;
+        }
+        foreach ($model['properties'] ?? [] as $key => $field) {
+            if (!in_array($key, $model['required'] ?? [], true)
+                && (($key === 'metadata' && ($field['type'] ?? '') === 'object')
+                    || (($field['type'] ?? '') === 'array' && !empty($field['nullable'])))
+            ) {
+                $schemas[$name]['properties'][$key]['x-sign-preserve-null'] = true;
+            }
+        }
+    }
+
+    // Testing-only webhook payloads discriminate on a nested property.
+    $events = [];
+    foreach ($schemas['EventCallbackPayload']['oneOf'] ?? [] as $choice) {
+        $model = basename($choice['$ref']);
+        $tags = $schemas[$model]['properties']['event']['allOf'][1]['properties']['event_type']['enum'] ?? [];
+        if (count($tags) !== 1 || isset($events[$tags[0]])) {
+            throw new RuntimeException("Missing or ambiguous callback type on {$model}");
+        }
+        $events[$tags[0]] = ['tag' => $tags[0], 'model' => $model];
+    }
+    if ($events) {
+        $schemas['EventCallbackPayload']['x-sign-callback'] = ['events' => array_values($events)];
+    }
+
     foreach ($schemas as $name => $base) {
         if (!isset($base['discriminator'])) {
             continue;
@@ -42,7 +77,13 @@ function stageModels(array &$data): void
                 throw new RuntimeException("Unsupported variant {$model} of {$name}");
             }
 
-            $variants[] = ['tag' => $tag, 'model' => $model];
+            $variants[] = [
+                'tag' => $tag,
+                'model' => $model,
+                'senderDate' => $tag === 'date_signed' && in_array($name, [
+                    'SignatureRequestResponseDataBase', 'TemplateResponseDocumentStaticFieldBase',
+                ], true),
+            ];
             unset($child['allOf']);
             $child['type'] = 'object';
             $child['properties'] = array_replace($base['properties'], $parts[1]['properties']);
@@ -55,6 +96,6 @@ function stageModels(array &$data): void
             $schemas[$model] = $child;
         }
 
-        $schemas[$name]['x-sign-union'] = ['variants' => $variants];
+        $schemas[$name]['x-sign-union'] = ['variants' => $variants, 'response' => strpos($name, 'Response') !== false];
     }
 }

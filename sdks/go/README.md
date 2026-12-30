@@ -29,3 +29,29 @@ This stages fixtures, compiles each example separately and runs the tests in
 Docker. Use `sdks/go/bin/go go test -mod=readonly ./...` for a focused rerun.
 The templates override OpenAPI Generator v7.26.0. Make changes in templates,
 the staging scripts or shared helpers, then regenerate.
+
+## Callback verification
+
+Decode the webhook's JSON form field into an EventCallbackRequest. Use
+`EventCallbackHelper{}.IsValid(apiKey, &callback)` before classifying the
+event with `GetCallbackType`. The hash covers the time and event type only.
+See [EventCallbackExample](examples/EventCallbackExample.go).
+
+## Example safety
+
+Examples that change account resources require `DROPBOX_SIGN_CONFIRM` set
+to the exact operation name, such as `TeamDelete`. Use a disposable account.
+A confirmed operation can remove a team or incur charges. Keep this variable
+scoped to one command.
+
+The default HTTP client has a two-minute timeout. Configure your own client
+for longer transfers. Debug logging reports the HTTP method and status only.
+For multipart requests, null fields are omitted and empty file or URL lists
+do not conflict. Downloads accept PDF, ZIP and generic binary responses.
+
+Allow temporary disk space for multipart uploads and downloads. Uploads are
+removed after dispatch. For downloads, close and remove the returned file
+when finished. Read the HTTP response body before closing that file.
+
+The standalone module includes tests and `bin/build-examples`. Generation
+scripts and Docker wrappers live in the OpenAPI repository only.

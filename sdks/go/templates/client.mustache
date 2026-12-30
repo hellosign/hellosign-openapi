@@ -12,7 +12,6 @@ import (
 	"log"
 	"mime/multipart"
 	"net/http"
-	"net/http/httputil"
 	"net/url"
 	"os"
 	"path/filepath"
@@ -62,11 +61,11 @@ type service struct {
 	client *APIClient
 }
 
-// NewAPIClient creates a new API client. Requires a userAgent string describing your application.
-// optionally a custom http.Client to allow for advanced features such as caching.
+// NewAPIClient creates a new API client. Supply cfg.HTTPClient to override
+// the default two-minute timeout, including file transfers.
 func NewAPIClient(cfg *Configuration) *APIClient {
 	if cfg.HTTPClient == nil {
-		cfg.HTTPClient = http.DefaultClient
+		cfg.HTTPClient = &http.Client{Timeout: 2 * time.Minute}
 	}
 
 	c := &APIClient{}
@@ -306,29 +305,28 @@ func parameterToJson(obj interface{}) (string, error) {
 	return string(jsonBuf), err
 }
 
-// callAPI do the request.
+// Log only the method and status. URLs, headers and bodies may contain
+// credentials, personal information or document bytes.
 func (c *APIClient) callAPI(request *http.Request) (*http.Response, error) {
-	if c.cfg.Debug {
-		dump, err := httputil.DumpRequestOut(request, true)
-		if err != nil {
-			return nil, err
-		}
-		log.Printf("\n%s\n", string(dump))
+	// The transport closes each body, including redirects. Keep their shared
+	// backing file until the entire request (including replays) is complete.
+	if upload, ok := request.Body.(*multipartUpload); ok {
+		defer upload.remove()
 	}
-
 	resp, err := c.cfg.HTTPClient.Do(request)
-	if err != nil {
-		return resp, err
-	}
-
 	if c.cfg.Debug {
-		dump, err := httputil.DumpResponse(resp, true)
-		if err != nil {
-			return resp, err
+		if resp != nil {
+			log.Printf("Dropbox Sign %s: HTTP %d", request.Method, resp.StatusCode)
+		} else {
+			log.Printf("Dropbox Sign %s: transport failure", request.Method)
 		}
-		log.Printf("\n%s\n", string(dump))
 	}
 	return resp, err
+}
+
+func validPathID(id string) bool {
+	trimmed := strings.TrimSpace(id)
+	return trimmed != "" && trimmed != "." && trimmed != ".." && !strings.ContainsAny(id, `/\`)
 }
 
 // Allow modification of underlying config for alternate implementations and testing
@@ -350,9 +348,10 @@ func (c *APIClient) prepareRequest(
 	headerParams map[string]string,
 	queryParams url.Values,
 	formParams url.Values,
-	formFiles []formFile) (localVarRequest *http.Request, err error) {
+	formFiles []formFile, authenticated bool) (localVarRequest *http.Request, err error) {
 
 	var body *bytes.Buffer
+	var upload *multipartUpload
 
 	// Detect postBody type and post.
 	if postBody != nil {
@@ -373,8 +372,17 @@ func (c *APIClient) prepareRequest(
 		if body != nil {
 			return nil, errors.New("Cannot specify postBody and multipart form at the same time.")
 		}
-		body = &bytes.Buffer{}
-		w := multipart.NewWriter(body)
+		file, err := os.CreateTemp("", "dropbox-sign-upload-*")
+		if err != nil {
+			return nil, err
+		}
+		upload = &multipartUpload{file: file}
+		defer func() {
+			if localVarRequest == nil {
+				upload.remove()
+			}
+		}()
+		w := multipart.NewWriter(file)
 		for key, values := range formParams {
 			for _, value := range values {
 				if err := w.WriteField(key, value); err != nil {
@@ -390,15 +398,20 @@ func (c *APIClient) prepareRequest(
 			if err != nil {
 				return nil, err
 			}
-			if _, err := io.Copy(part, upload.file); err != nil {
+			if _, err := io.Copy(part, transferReader{ctx, upload.file}); err != nil {
 				return nil, fmt.Errorf("%s: %w", upload.field, err)
 			}
 		}
 		if err := w.Close(); err != nil {
 			return nil, err
 		}
+		length, err := file.Seek(0, io.SeekCurrent)
+		if err != nil {
+			return nil, err
+		}
+		upload.SectionReader = io.NewSectionReader(file, 0, length)
 		headerParams["Content-Type"] = w.FormDataContentType()
-		headerParams["Content-Length"] = strconv.Itoa(body.Len())
+		headerParams["Content-Length"] = strconv.FormatInt(length, 10)
 	}
 
 	if strings.HasPrefix(headerParams["Content-Type"], "application/x-www-form-urlencoded") && len(formParams) > 0 {
@@ -427,23 +440,31 @@ func (c *APIClient) prepareRequest(
 		url.Scheme = c.cfg.Scheme
 	}
 
-	// Adding Query Param
-	query := url.Query()
-	for k, v := range queryParams {
-		for _, iv := range v {
-			query.Add(k, iv)
+	// Leave literal query flags (notably /oauth/token?refresh) untouched.
+	if len(queryParams) != 0 {
+		query := url.Query()
+		for k, v := range queryParams {
+			for _, iv := range v {
+				query.Add(k, iv)
+			}
 		}
+
+		// Encode the parameters.
+		url.RawQuery = queryParamSplit.ReplaceAllStringFunc(query.Encode(), func(s string) string {
+			pieces := strings.Split(s, "=")
+			pieces[0] = queryDescape.Replace(pieces[0])
+			return strings.Join(pieces, "=")
+		})
 	}
 
-	// Encode the parameters.
-	url.RawQuery = queryParamSplit.ReplaceAllStringFunc(query.Encode(), func(s string) string {
-		pieces := strings.Split(s, "=")
-		pieces[0] = queryDescape.Replace(pieces[0])
-		return strings.Join(pieces, "=")
-	})
-
 	// Generate a new request
-	if body != nil {
+	if upload != nil {
+		localVarRequest, err = http.NewRequest(method, url.String(), upload)
+		if err == nil {
+			localVarRequest.ContentLength = upload.Size()
+			localVarRequest.GetBody = upload.replay
+		}
+	} else if body != nil {
 		localVarRequest, err = http.NewRequest(method, url.String(), body)
 	} else {
 		localVarRequest, err = http.NewRequest(method, url.String(), nil)
@@ -452,29 +473,25 @@ func (c *APIClient) prepareRequest(
 		return nil, err
 	}
 
-	// add header parameters, if any
-	if len(headerParams) > 0 {
-		headers := http.Header{}
-		for h, v := range headerParams {
-			{{#useHttpHeaderSet}}
-			headers.Set(h, v)
-			{{/useHttpHeaderSet}}
-			{{^useHttpHeaderSet}}
-			headers[h] = []string{v}
-			{{/useHttpHeaderSet}}
+	// Defaults are fallbacks. Do not allow them to override the operation's
+	// content type (including its boundary) or inject auth into public calls.
+	for name, value := range c.cfg.DefaultHeader {
+		if !authenticated && strings.EqualFold(name, "Authorization") {
+			continue
 		}
-		localVarRequest.Header = headers
+		localVarRequest.Header.Set(name, value)
+	}
+	for name, value := range headerParams {
+		localVarRequest.Header.Set(name, value)
+	}
+	if localVarRequest.Header.Get("User-Agent") == "" && c.cfg.UserAgent != "" {
+		localVarRequest.Header.Set("User-Agent", c.cfg.UserAgent)
 	}
 
-	// Add the user agent to the request.
-	localVarRequest.Header.Add("User-Agent", c.cfg.UserAgent)
-
 	if ctx != nil {
-		// add context to the request
 		localVarRequest = localVarRequest.WithContext(ctx)
-
-		// Walk through any authentication.
-
+	}
+	if authenticated && ctx != nil {
 		{{#hasOAuthMethods}}
 		// OAuth2 authentication
 		if tok, ok := ctx.Value(ContextOAuth2).(oauth2.TokenSource); ok {
@@ -498,7 +515,7 @@ func (c *APIClient) prepareRequest(
 		{{#hasHttpBearerMethods}}
 		// AccessToken Authentication
 		if auth, ok := ctx.Value(ContextAccessToken).(string); ok {
-			localVarRequest.Header.Add("Authorization", "Bearer "+auth)
+			localVarRequest.Header.Set("Authorization", "Bearer "+auth)
 		}
 
 		{{/hasHttpBearerMethods}}
@@ -544,9 +561,6 @@ func (c *APIClient) prepareRequest(
 		{{/withAWSV4Signature}}
 	}
 
-	for header, value := range c.cfg.DefaultHeader {
-		localVarRequest.Header.Add(header, value)
-	}
 {{#withCustomMiddlewareFunction}}
 
 	if c.cfg.Middleware != nil {
@@ -577,59 +591,15 @@ func (c *APIClient) prepareRequest(
 }
 
 func (c *APIClient) decode(v interface{}, b []byte, contentType string) (err error) {
-	if dest, ok := v.(**os.File); ok {
-		file, err := os.CreateTemp("", "HttpClientFile")
-		if err != nil {
-			return err
-		}
-		if _, err = file.Write(b); err == nil {
-			_, err = file.Seek(0, io.SeekStart)
-		}
-		if err != nil {
-			_ = file.Close()
-			_ = os.Remove(file.Name())
-			return err
-		}
-		*dest = file
-		return nil
+	// Only operations with a declared result reach this decoder.
+	data := bytes.TrimSpace(b)
+	if len(data) == 0 || bytes.Equal(data, []byte("null")) {
+		return errors.New("expected a non-null JSON response")
 	}
-	if len(b) == 0 {
-		return nil
+	if !JsonCheck.MatchString(contentType) {
+		return errors.New("expected JSON response")
 	}
-	if s, ok := v.(*string); ok {
-		*s = string(b)
-		return nil
-	}
-	if r, ok := v.(*io.Reader); ok {
-		*r = bytes.NewReader(b)
-		return nil
-	}
-	// Must stay before the JSON branch: json.Unmarshal would base64-decode into *[]byte.
-	if p, ok := v.(*[]byte); ok {
-		*p = b
-		return nil
-	}
-	if XmlCheck.MatchString(contentType) {
-		if err = xml.Unmarshal(b, v); err != nil {
-			return err
-		}
-		return nil
-	}
-	if JsonCheck.MatchString(contentType) {
-		if actualObj, ok := v.(interface{ GetActualInstance() interface{} }); ok { // oneOf, anyOf schemas
-			if unmarshalObj, ok := actualObj.(interface{ UnmarshalJSON([]byte) error }); ok { // make sure it has UnmarshalJSON defined
-				if err = unmarshalObj.UnmarshalJSON(b); err != nil {
-					return err
-				}
-			} else {
-				return errors.New("Unknown type with GetActualInstance but no unmarshalObj.UnmarshalJSON defined")
-			}
-		} else if err = json.Unmarshal(b, v); err != nil { // simple model
-			return err
-		}
-		return nil
-	}
-	return errors.New("undefined response type")
+	return decodeModelJSON(data, v)
 }
 
 // Set request body from an interface{}
@@ -766,22 +736,25 @@ func (e GenericOpenAPIError) Model() interface{} {
 	return e.model
 }
 
-// format error message using title and detail when model implements rfc7807
-func formatErrorMessage(status string, v interface{}) string {
-	str := ""
-	metaValue := reflect.ValueOf(v).Elem()
-
-	if metaValue.Kind() == reflect.Struct {
-		field := metaValue.FieldByName("Title")
-		if field != (reflect.Value{}) {
-			str = fmt.Sprintf("%s", field.Interface())
-		}
-
-		field = metaValue.FieldByName("Detail")
-		if field != (reflect.Value{}) {
-			str = fmt.Sprintf("%s (%s)", str, field.Interface())
-		}
+// Preserve the HTTP status and raw bytes even when a proxy returns HTML
+// or an empty error body. Only include recognized Sign fields in Error().
+func responseError(resp *http.Response, body []byte) *GenericOpenAPIError {
+	result := &GenericOpenAPIError{body: body, error: resp.Status}
+	if !JsonCheck.MatchString(resp.Header.Get("Content-Type")) {
+		return result
 	}
-
-	return strings.TrimSpace(fmt.Sprintf("%s %s", status, str))
+	var model ErrorResponse
+	if decodeModelJSON(body, &model) != nil || model.Error.ErrorName == "" {
+		return result
+	}
+	result.model = model
+	message := model.Error.ErrorName
+	if path := model.Error.ErrorPath; path != nil && *path != "" {
+		message += " (" + *path + ")"
+	}
+	if model.Error.ErrorMsg != "" {
+		message += ": " + model.Error.ErrorMsg
+	}
+	result.error += ": " + strings.Join(strings.Fields(message), " ")
+	return result
 }

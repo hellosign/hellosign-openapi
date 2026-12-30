@@ -16,14 +16,7 @@ func prepareMultipart(model MappedNullable, field string, array bool, files ...*
 	}
 	delete(values, field)
 
-	// Reject simultaneously supplied alternatives before touching any handles.
-	alternatives := map[string]string{"files": "file_urls", "file": "file_url", "signer_file": "signer_list"}
-	if other, ok := alternatives[field]; ok {
-		if _, present := values[other]; present {
-			return nil, nil, fmt.Errorf("%s and %s are mutually exclusive", field, other)
-		}
-	}
-
+	alternative := map[string]string{"files": "file_urls", "file": "file_url", "signer_file": "signer_list"}[field]
 	params := url.Values{}
 	for name, value := range values {
 		// Marshal first so pointers, named strings and custom JSON codecs use
@@ -33,6 +26,17 @@ func prepareMultipart(model MappedNullable, field string, array bool, files ...*
 			return nil, nil, fmt.Errorf("%s: %w", name, err)
 		}
 		text := string(data)
+		// Multipart has no null scalar. Optional nulls (e.g. expires_at)
+		// are omitted rather than transmitting the literal string "null".
+		if text == "null" {
+			continue
+		}
+		if alternative != "" && name == alternative {
+			if text == "[]" || text == `""` {
+				continue
+			}
+			return nil, nil, fmt.Errorf("%s and %s are mutually exclusive", field, name)
+		}
 		if data[0] == '"' {
 			if err := json.Unmarshal(data, &text); err != nil {
 				return nil, nil, fmt.Errorf("%s: %w", name, err)

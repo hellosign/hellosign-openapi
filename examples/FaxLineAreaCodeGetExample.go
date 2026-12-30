@@ -19,7 +19,7 @@ func main() {
 	}
 	ctx = context.WithValue(ctx, sign.ContextBasicAuth, sign.BasicAuth{UserName: key})
 	client := sign.NewAPIClient(sign.NewConfiguration())
-	result, _, err := client.FaxLineAPI.FaxLineAreaCodeGet(ctx).Country("US").Execute()
+	result, _, err := client.FaxLineAPI.FaxLineAreaCodeGet(ctx).Country("US").State("CA").Execute()
 	if err != nil {
 		log.Fatal(err)
 	}

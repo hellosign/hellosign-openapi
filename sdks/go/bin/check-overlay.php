@@ -38,14 +38,68 @@ foreach ($source->components->schemas as $name => $schema) {
             }
         }
     }
+    if (in_array($name, ['AccountSettingsResponseSettings', 'TeamSettingsResponseSettings'], true)) {
+        $schema->additionalProperties = true;
+    }
+    if (strpos($name, 'Response') !== false) {
+        foreach ($schema->properties ?? [] as $key => $field) {
+            if (!in_array($key, $schema->required ?? [], true)
+                && (($key === 'metadata' && ($field->type ?? '') === 'object')
+                    || (($field->type ?? '') === 'array' && !empty($field->nullable)))
+            ) {
+                $field->{'x-sign-preserve-null'} = true;
+            }
+        }
+    }
+    if ($name === 'EventCallbackPayload') {
+        $events = [];
+        foreach ($schema->oneOf as $choice) {
+            $model = basename($choice->{'$ref'});
+            $event = $source->components->schemas->{$model}->properties->event;
+            $events[] = (object) ['tag' => $event->allOf[1]->properties->event_type->enum[0], 'model' => $model];
+        }
+        $schema->{'x-sign-callback'} = (object) ['events' => $events];
+    }
     if (!isset($schema->discriminator)) {
         continue;
     }
-    unset($overlay->components->schemas->{$name}->{'x-sign-union'});
-    foreach ($schema->discriminator->mapping as $ref) {
+
+    $variants = [];
+    foreach ($schema->discriminator->mapping as $tag => $ref) {
         $child = basename($ref);
-        $overlay->components->schemas->{$child} = $source->components->schemas->{$child};
+        $variants[] = (object) [
+            'tag' => $tag,
+            'model' => $child,
+            'senderDate' => $tag === 'date_signed' && in_array($name, [
+                'SignatureRequestResponseDataBase', 'TemplateResponseDocumentStaticFieldBase',
+            ], true),
+        ];
+        // Reconstruct the expected child from the source alone. Keep object
+        // properties as objects so empty maps cannot compare equal to lists.
+        $expected = $source->components->schemas->{$child};
+        $extra = $expected->allOf[1];
+        unset($expected->allOf);
+        $expected->type = 'object';
+        $expected->properties = clone $schema->properties;
+        foreach ($extra->properties as $key => $field) {
+            $expected->properties->{$key} = $field;
+        }
+        $required = [];
+        foreach ([$schema, $expected, $extra] as $part) {
+            foreach ($part->required ?? [] as $key) {
+                if (property_exists($expected->properties, $key)) {
+                    $required[$key] = true;
+                }
+            }
+        }
+        if ($required) {
+            $expected->required = array_keys($required);
+        }
+        if (json_encode($expected, JSON_THROW_ON_ERROR) !== json_encode($overlay->components->schemas->{$child} ?? null, JSON_THROW_ON_ERROR)) {
+            throw new RuntimeException("Unexpected flattened schema for {$child}");
+        }
     }
+    $schema->{'x-sign-union'} = (object) ['variants' => $variants, 'response' => strpos($name, 'Response') !== false];
 }
 if (!$count || json_encode($source, JSON_THROW_ON_ERROR) !== json_encode($overlay, JSON_THROW_ON_ERROR)) {
     throw new RuntimeException('Unexpected Go overlay changes');

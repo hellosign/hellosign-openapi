@@ -12,6 +12,9 @@ import (
 func main() {
 	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
 	defer cancel()
+	if os.Getenv("CODE") == "" || os.Getenv("CLIENT_ID") == "" || os.Getenv("CLIENT_SECRET") == "" {
+		log.Fatal("Set CODE and CLIENT_ID and CLIENT_SECRET")
+	}
 	client := sign.NewAPIClient(sign.NewConfiguration())
 	body := sign.OAuthTokenGenerateRequest{
 		State:        os.Getenv("STATE"),

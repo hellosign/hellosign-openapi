@@ -20,7 +20,7 @@ import (
 
 {{/isEnum}}
 {{^isEnum}}
-{{#oneOf}}{{#-first}}{{>model_oneof}}{{/-first}}{{/oneOf}}{{^oneOf}}{{#anyOf}}{{#-first}}{{>model_anyof}}{{/-first}}{{/anyOf}}{{^anyOf}}{{#vendorExtensions.x-sign-union}}{{>model_union}}{{/vendorExtensions.x-sign-union}}{{^vendorExtensions.x-sign-union}}{{>model_simple}}{{/vendorExtensions.x-sign-union}}{{/anyOf}}{{/oneOf}}
+{{#oneOf}}{{#-first}}{{#vendorExtensions.x-sign-callback}}{{>model_callback}}{{/vendorExtensions.x-sign-callback}}{{^vendorExtensions.x-sign-callback}}{{>model_oneof}}{{/vendorExtensions.x-sign-callback}}{{/-first}}{{/oneOf}}{{^oneOf}}{{#anyOf}}{{#-first}}{{>model_anyof}}{{/-first}}{{/anyOf}}{{^anyOf}}{{#vendorExtensions.x-sign-union}}{{>model_union}}{{/vendorExtensions.x-sign-union}}{{^vendorExtensions.x-sign-union}}{{>model_simple}}{{/vendorExtensions.x-sign-union}}{{/anyOf}}{{/oneOf}}
 {{/isEnum}}
 {{/model}}
 {{/models}}

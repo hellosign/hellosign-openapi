@@ -18,6 +18,30 @@ import (
 // Assertions run on the test goroutine after Execute returns.
 func wireClient(t *testing.T, status int, contentType, response string) (*APIClient, <-chan *http.Request) {
 	t.Helper()
+	return replyClient(t, status, contentType, func(string) string { return response })
+}
+
+func uploadClient(t *testing.T) (*APIClient, <-chan *http.Request) {
+	t.Helper()
+	return replyClient(t, 200, "application/json", func(path string) string {
+		switch path {
+		case "/signature_request/send":
+			return `{"signature_request":{}}`
+		case "/signature_request/bulk_send_with_template":
+			return `{"bulk_send_job":{}}`
+		case "/api_app/id":
+			return `{"api_app":{}}`
+		case "/document/detect_fields":
+			return `{"detection_result":{"document_hash":"sample","detection_mode":"annotations","page_count":1,"pages_analyzed":"all","detected_at":1,"form_fields_per_document":[],"form_field_groups":[],"warnings":[],"errors":[],"suggestions":[]}}`
+		default:
+			t.Errorf("unexpected upload path %q", path)
+			return ""
+		}
+	})
+}
+
+func replyClient(t *testing.T, status int, contentType string, response func(string) string) (*APIClient, <-chan *http.Request) {
+	t.Helper()
 	requests := make(chan *http.Request, 1)
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		body, err := io.ReadAll(r.Body)
@@ -36,11 +60,14 @@ func wireClient(t *testing.T, status int, contentType, response string) (*APICli
 		}
 		w.Header().Set("Content-Type", contentType)
 		w.WriteHeader(status)
-		_, _ = io.WriteString(w, response)
+		_, _ = io.WriteString(w, response(r.URL.Path))
 	}))
 	t.Cleanup(server.Close)
 	cfg := NewConfiguration()
 	cfg.Servers = ServerConfigurations{{URL: server.URL}}
+	for operation := range cfg.OperationServers {
+		cfg.OperationServers[operation] = cfg.Servers
+	}
 	return NewAPIClient(cfg), requests
 }
 
@@ -116,7 +143,7 @@ func TestUploadFieldTypes(t *testing.T) {
 }
 
 func TestMultipartSignatureRequest(t *testing.T) {
-	client, requests := wireClient(t, 200, "application/json", "")
+	client, requests := uploadClient(t)
 	first := uploadFixture(t, "签名 sample.pdf", "%PDF-\x00\xff")
 	empty := uploadFixture(t, "empty.pdf", "")
 	signer := SubSignatureRequestSigner{Name: "Sam", EmailAddress: "sam@example.test"}
@@ -171,7 +198,7 @@ func TestMultipartSignatureRequest(t *testing.T) {
 }
 
 func TestJSONWithoutUploads(t *testing.T) {
-	client, requests := wireClient(t, 200, "application/json", "")
+	client, requests := uploadClient(t)
 	ctx := context.Background()
 	for _, files := range [][]*os.File{nil, {}} {
 		body := SignatureRequestSendRequest{Files: files, FileUrls: []string{"https://example.test/a.pdf"}}
@@ -209,7 +236,7 @@ func verifyJSON(t *testing.T, req *http.Request, key, want, absent string) {
 }
 
 func TestMultipartSingleFiles(t *testing.T) {
-	client, requests := wireClient(t, 200, "application/json", "")
+	client, requests := uploadClient(t)
 	ctx := context.Background()
 	detect := DocumentFieldDetectionRequest{File: uploadFixture(t, "doc.pdf", "pdf"), DetectionMode: "annotations"}
 	if _, _, err := client.DocumentAPI.DocumentDetectFields(ctx).DocumentFieldDetectionRequest(detect).Execute(); err != nil {
@@ -246,7 +273,7 @@ func TestMultipartSingleFiles(t *testing.T) {
 }
 
 func TestInvalidUploadsFailBeforeDispatch(t *testing.T) {
-	client, requests := wireClient(t, 200, "application/json", "")
+	client, requests := uploadClient(t)
 	ctx := context.Background()
 	f := uploadFixture(t, "doc.pdf", "pdf")
 	closed := uploadFixture(t, "closed.pdf", "")
@@ -309,5 +336,50 @@ func TestDownloadOwnershipAndConflict(t *testing.T) {
 	}
 	if entries, err := os.ReadDir(dir); err != nil || len(entries) > 0 {
 		t.Errorf("temporary download leak %v: %v", entries, err)
+	}
+}
+
+func TestMultipartOptionalFields(t *testing.T) {
+	client, requests := uploadClient(t)
+	body := SignatureRequestSendRequest{
+		Files:    []*os.File{uploadFixture(t, "a.pdf", "sample")},
+		FileUrls: []string{},
+	}
+	body.SetExpiresAtNil()
+	body.SetTitle("null")
+	if _, _, err := client.SignatureRequestAPI.SignatureRequestSend(context.Background()).SignatureRequestSendRequest(body).Execute(); err != nil {
+		t.Fatal(err)
+	}
+	req := <-requests
+	readMultipart(t, req, http.MethodPost, "/signature_request/send")
+	for _, key := range []string{"expires_at", "file_urls"} {
+		if _, ok := req.MultipartForm.Value[key]; ok {
+			t.Errorf("unexpected %s", key)
+		}
+	}
+	if req.FormValue("title") != "null" {
+		t.Error("literal string null was lost")
+	}
+	serialized, err := json.Marshal(body)
+	if err != nil || !bytes.Contains(serialized, []byte(`"expires_at":null`)) {
+		t.Fatalf("explicit null lost in JSON: %s, %v", serialized, err)
+	}
+}
+
+func TestCancelledUpload(t *testing.T) {
+	client, requests := uploadClient(t)
+	f := uploadFixture(t, "untouched.pdf", "sample")
+	body := SignatureRequestSendRequest{Files: []*os.File{f}}
+	ctx, cancel := context.WithCancel(context.Background())
+	cancel()
+	_, resp, err := client.SignatureRequestAPI.SignatureRequestSend(ctx).SignatureRequestSendRequest(body).Execute()
+	if !errors.Is(err, context.Canceled) || resp != nil || len(requests) != 0 {
+		t.Fatalf("cancelled upload: %v %v", resp, err)
+	}
+	if _, err := (transferReader{ctx, f}).Read(make([]byte, 4)); !errors.Is(err, context.Canceled) {
+		t.Errorf("cancelled read: %v", err)
+	}
+	if offset, err := f.Seek(0, io.SeekCurrent); err != nil || offset != 0 {
+		t.Fatalf("offset %d: %v", offset, err)
 	}
 }

@@ -23,17 +23,24 @@ jobs:
               bash bin/build-examples
             '
       - id: release
-        if: github.event_name == 'push'
+        name: Validate the module version and detect release pushes
         env:
           BEFORE: ${{ github.event.before }}
         run: |
-          if ! git diff --quiet "$BEFORE" "$GITHUB_SHA" -- VERSION; then
-            version=$(cat VERSION)
-            [[ "$version" =~ ^1\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]
-            grep -Fx "  packageVersion: $version" openapi-config.yaml
-            grep -F "OpenAPI-Generator/$version/go" configuration.go
-            echo "version=$version" >> "$GITHUB_OUTPUT"
+          version=$(cat VERSION)
+          [[ "$version" =~ ^1\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]
+          grep -Fx "  packageVersion: $version" openapi-config.yaml
+          grep -F "OpenAPI-Generator/$version/go" configuration.go
+          if [[ "$GITHUB_EVENT_NAME" != push || "$BEFORE" =~ ^0+$ ]]; then
+            exit 0
           fi
+          status=0
+          git diff --quiet "$BEFORE" "$GITHUB_SHA" -- VERSION || status=$?
+          case "$status" in
+            0) exit 0 ;;
+            1) echo "version=$version" >> "$GITHUB_OUTPUT" ;;
+            *) exit "$status" ;;
+          esac
   tag:
     needs: validate
     if: github.repository == 'hellosign/dropbox-sign-go' && github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.validate.outputs.version != ''
@@ -53,5 +60,10 @@ jobs:
             } catch (error) {
               if (error.status !== 422) throw error
               const {data} = await github.rest.git.getRef({...repo, ref})
-              if (data.object.type !== 'commit' || data.object.sha !== context.sha) throw error
+              let target = data.object
+              while (target.type === 'tag') {
+                const tag = await github.rest.git.getTag({...repo, tag_sha: target.sha})
+                target = tag.data.object
+              }
+              if (target.type !== 'commit' || target.sha !== context.sha) throw error
             }

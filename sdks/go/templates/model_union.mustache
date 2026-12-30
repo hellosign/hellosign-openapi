@@ -13,6 +13,9 @@ func (v {{model}}) AsBase() {{classname}} {
 
 {{/variants}}
 // GetActualInstance returns the concrete field pointer for a type switch.
+{{#response}}
+// Future response variants are preserved as json.RawMessage.
+{{/response}}
 func (v {{classname}}) GetActualInstance() any { return v.value }
 
 func (v {{classname}}) MarshalJSON() ([]byte, error) {
@@ -32,10 +35,16 @@ func (v *{{classname}}) UnmarshalJSON(data []byte) error {
     var value any
     switch tag.Type {
 {{#variants}}
-    case "{{tag}}":
+    case "{{tag}}"{{#senderDate}}, "executiondate"{{/senderDate}}:
         value = new({{model}})
 {{/variants}}
     default:
+{{#response}}
+        if tag.Type != "" {
+            v.value = append(json.RawMessage(nil), data...)
+            return nil
+        }
+{{/response}}
         return fmt.Errorf("unknown {{classname}} type %q", tag.Type)
     }
     if err := json.Unmarshal(data, value); err != nil {

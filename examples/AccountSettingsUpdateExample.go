@@ -11,6 +11,9 @@ import (
 )
 
 func main() {
+	if os.Getenv("DROPBOX_SIGN_CONFIRM") != "AccountSettingsUpdate" {
+		log.Fatal("This example disables tamper protection and unsets the company. Set DROPBOX_SIGN_CONFIRM=AccountSettingsUpdate to proceed.")
+	}
 	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
 	defer cancel()
 	key := os.Getenv("DROPBOX_SIGN_API_KEY")

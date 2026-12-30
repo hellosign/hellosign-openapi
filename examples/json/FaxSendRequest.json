@@ -2,7 +2,7 @@
   "file_urls": [
     "https://www.dropbox.com/s/ad9qnhbrjjn64tu/mutual-NDA-example.pdf?dl=1"
   ],
-  "test_mode": "true",
+  "test_mode": true,
   "recipient": "16690000001",
   "sender": "16690000000",
   "cover_page_to": "Jill Fax",

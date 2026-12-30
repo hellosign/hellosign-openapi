@@ -18,10 +18,13 @@ func main() {
 		log.Fatal("Set DROPBOX_SIGN_API_KEY")
 	}
 	ctx = context.WithValue(ctx, sign.ContextBasicAuth, sign.BasicAuth{UserName: key})
+	if os.Getenv("CLIENT_ID") == "" || os.Getenv("TEMPLATE_ID") == "" {
+		log.Fatal("Set CLIENT_ID and TEMPLATE_ID")
+	}
 	client := sign.NewAPIClient(sign.NewConfiguration())
 	body := sign.UnclaimedDraftCreateEmbeddedWithTemplateRequest{
-		ClientId:              "b6b8e7deaf8f0b95c029dca049356d4a2cf9710a",
-		TemplateIds:           []string{"61a832ff0d8423f91d503e76bfbcc750f7417c78"},
+		ClientId:              os.Getenv("CLIENT_ID"),
+		TemplateIds:           []string{os.Getenv("TEMPLATE_ID")},
 		RequesterEmailAddress: "jack@dropboxsign.com",
 		Signers: []sign.SubUnclaimedDraftTemplateSigner{sign.SubUnclaimedDraftTemplateSigner{
 			Role:         "Client",
@@ -32,7 +35,7 @@ func main() {
 			Role:         "Accounting",
 			EmailAddress: "accounting@dropboxsign.com",
 		}},
-		TestMode: sign.PtrBool(false),
+		TestMode: sign.PtrBool(true),
 	}
 	result, _, err := client.UnclaimedDraftAPI.UnclaimedDraftCreateEmbeddedWithTemplate(ctx).UnclaimedDraftCreateEmbeddedWithTemplateRequest(body).Execute()
 	if err != nil {

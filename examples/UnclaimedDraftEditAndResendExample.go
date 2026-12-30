@@ -18,12 +18,15 @@ func main() {
 		log.Fatal("Set DROPBOX_SIGN_API_KEY")
 	}
 	ctx = context.WithValue(ctx, sign.ContextBasicAuth, sign.BasicAuth{UserName: key})
+	if os.Getenv("CLIENT_ID") == "" || os.Getenv("SIGNATURE_REQUEST_ID") == "" {
+		log.Fatal("Set CLIENT_ID and SIGNATURE_REQUEST_ID")
+	}
 	client := sign.NewAPIClient(sign.NewConfiguration())
 	body := sign.UnclaimedDraftEditAndResendRequest{
-		ClientId: "b6b8e7deaf8f0b95c029dca049356d4a2cf9710a",
-		TestMode: sign.PtrBool(false),
+		ClientId: os.Getenv("CLIENT_ID"),
+		TestMode: sign.PtrBool(true),
 	}
-	result, _, err := client.UnclaimedDraftAPI.UnclaimedDraftEditAndResend(ctx, "YOUR_SIGNATURE_REQUEST_ID").UnclaimedDraftEditAndResendRequest(body).Execute()
+	result, _, err := client.UnclaimedDraftAPI.UnclaimedDraftEditAndResend(ctx, os.Getenv("SIGNATURE_REQUEST_ID")).UnclaimedDraftEditAndResendRequest(body).Execute()
 	if err != nil {
 		log.Fatal(err)
 	}

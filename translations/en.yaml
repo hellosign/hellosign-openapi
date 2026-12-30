@@ -1455,8 +1455,8 @@
 "Common::RateLimiting::LIMIT": The maximum number of requests per hour that you can make.
 "Common::RateLimiting::REMAINING": The number of requests remaining in the current rate limit window.
 "Common::RateLimiting::RESET": The Unix time at which the rate limit will reset to its maximum.
-"Common::Idempotency::KEY": An optional key of 1 to 255 characters used to safely retry a request. Reusing a key with different request parameters returns a conflict.
-"Common::Idempotency::REPLAYED": Indicates that the response was replayed from a previous request with the same idempotency key.
+"Common::Idempotency::KEY": Optional header on an authenticated POST or PUT. Reuse the same key (1 to 255 characters) when retrying the same request. Different parameters cause a conflict. See [Idempotency](/api/manual-reference-pages/idempotency) for details.
+"Common::Idempotency::REPLAYED": Sent when the request included an Idempotency-Key. True when replaying a stored response, false otherwise. See [Idempotency](/api/manual-reference-pages/idempotency) for details.
 
 "EmbeddedEditUrlResponseExample::SUMMARY": Embedded Edit URL
 "EmbeddedSignUrlResponseExample::SUMMARY": Embedded Sign URL

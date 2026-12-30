@@ -3,6 +3,7 @@ package dropboxsign
 import (
 	"encoding/json"
 	"os"
+	"reflect"
 	"testing"
 )
 
@@ -71,11 +72,20 @@ func TestPublicFixtures(t *testing.T) {
 			if err := json.Unmarshal(data, &fixtures); err != nil {
 				t.Fatal(err)
 			}
-			if err := json.Unmarshal(fixtures["default"], model); err != nil {
-				t.Fatal(err)
+			if len(fixtures) == 0 {
+				t.Fatal("no test cases")
 			}
-			if _, err := json.Marshal(model); err != nil {
-				t.Fatal(err)
+			for label, data := range fixtures {
+				t.Run(label, func(t *testing.T) {
+					// A reused model can retain values absent in the next case.
+					target := reflect.New(reflect.TypeOf(model).Elem()).Interface()
+					if err := json.Unmarshal(data, target); err != nil {
+						t.Fatal(err)
+					}
+					if _, err := json.Marshal(target); err != nil {
+						t.Fatal(err)
+					}
+				})
 			}
 		})
 	}

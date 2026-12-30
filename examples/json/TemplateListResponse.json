@@ -103,7 +103,10 @@
           "field_groups": [
             {
               "name": "group1",
-              "rule": "require_1-ormore"
+              "rule": {
+                "requirement": "require_1-ormore",
+                "groupLabel": "Options"
+              }
             }
           ],
           "form_fields": [

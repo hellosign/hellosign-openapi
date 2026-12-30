@@ -50,6 +50,14 @@ foreach ($refs as $id => $ref) {
     }
 }
 $files = array_map('basename', $refs);
+// Webhooks are delivered to the application and have no outgoing operation.
+$callback = 'EventCallbackExample.go';
+$source = file_get_contents("examples/$callback");
+if (!$source || file_get_contents("sandbox/go/src/$callback") !== $source
+    || file_get_contents("sdks/go/examples/$callback") !== "//go:build ignore\n\n" . $source) {
+    throw new RuntimeException('Inconsistent callback example');
+}
+$files[] = $callback;
 sort($files);
 foreach (['examples', 'sandbox/go/src', 'sdks/go/examples'] as $dir) {
     if ($files !== array_map('basename', glob("$dir/*Example.go"))) {

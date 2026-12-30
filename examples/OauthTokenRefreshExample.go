@@ -12,6 +12,9 @@ import (
 func main() {
 	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
 	defer cancel()
+	if os.Getenv("REFRESH_TOKEN") == "" {
+		log.Fatal("Set REFRESH_TOKEN")
+	}
 	client := sign.NewAPIClient(sign.NewConfiguration())
 	body := sign.OAuthTokenRefreshRequest{
 		GrantType:    "refresh_token",
