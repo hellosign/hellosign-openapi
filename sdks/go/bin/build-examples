@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -euo pipefail
+tmpdir=$(mktemp -d)
+trap 'rm -rf "$tmpdir"' EXIT
+for example in examples/*Example.go; do
+  go build -mod=readonly -o "$tmpdir/example" "$example"
+done

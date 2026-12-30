@@ -181,7 +181,14 @@ function copy_examples()
   rm -rf "${SDK_DIR}/examples"
   mkdir -p "${SDK_DIR}/examples"
 
-  if [[ "${SDK}" == "dotnet" ]]; then
+  if [[ "${SDK}" == "go" ]]; then
+    "${DIR}/bin/copy-examples-filtered" "${DIR}/sandbox/go/src" "${SDK_DIR}/examples" go
+    for sample in "${SDK_DIR}/examples/"*Example.go; do
+      { printf '//go:build ignore\n\n'; cat "$sample"; } > "$sample.tmp"
+      mv "$sample.tmp" "$sample"
+    done
+    "${DIR}/bin/php" php sdks/go/bin/check-examples.php
+  elif [[ "${SDK}" == "dotnet" ]]; then
     "${DIR}/bin/copy-examples-filtered" "${DIR}/sandbox/dotnet/src/Dropbox.SignSandbox" "${SDK_DIR}/examples" cs
   elif [[ "${SDK}" == "java-v2" || "${SDK}" == "java-v1" ]]; then
     "${DIR}/bin/copy-examples-filtered" "${DIR}/sandbox/java/src/main/java/com/dropbox/sign_sandbox" "${SDK_DIR}/examples" java

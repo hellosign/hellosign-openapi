@@ -10,4 +10,5 @@ trap 'rm -f "${DIR}/openapi-go.yaml"' EXIT
   gofmt -w ./*.go
   go mod tidy
   go test -mod=readonly ./...
+  bash bin/build-examples
 '
