@@ -106,7 +106,7 @@ step is unnecessary when the generated file has not changed.
 
 Any changes to translations/copy, or code samples, will require rebuilding the SDKs. Run the [generate-sdks](generate-sdks) script to get started.
 
-You can rebuild an individual SDK by running `./generate-sdks -t {SDK}` where `SDK` is one of `dotnet`, `java-v1`, `java-v2`, `node`, `php`, `python`, `ruby`.
+You can rebuild an individual SDK by running `./generate-sdks -t {SDK}` where `SDK` is one of `go`, `dotnet`, `java-v1`, `java-v2`, `node`, `php`, `python`, `ruby`.
 
 To rebuild all SDKs run `./generate-sdks -t all`.
 
@@ -115,6 +115,15 @@ Changes will appear against the [/sdks](sdks) directory. Make sure to include th
 ### Releasing SDKs
 
 The [bake-sdk-release](bake-sdk-release) script copies built SDK files from [/sdks](sdks) into the [/repos](repos) directory, updates version numbers, commits, and pushes a release branch.
+
+Go is an explicit bake target until release environments have a seeded
+`repos/go` checkout of `hellosign/dropbox-sign-go` with an untagged `0.0.0`
+VERSION on main. Run `./build && ./generate-sdks -t go` from the public
+spec before `./bake-sdk-release -t go -v 1.0.0 -d`. Even a dry run replaces
+the destination, so use a disposable checkout. Run `bin/test-go-release`
+for an isolated local packaging check. After review, omit `-d` to prepare
+the release branch. Public main tags the validated commit on VERSION changes.
+Use `./reset-sdks go` and `./update-dev-versions go` for subsequent cycles.
 
 You can release a single SDK with an explicit version:
 
@@ -168,6 +177,7 @@ Changes must be made against the mustache files located with the templates direc
 * [/sdks/java-v2/templates](sdks/java-v2/templates)
 * [/sdks/node/templates](sdks/node/templates)
 * [/sdks/php/templates](sdks/php/templates)
+* [/sdks/go/templates](sdks/go/templates)
 * [/sdks/python/templates](sdks/python/templates)
 * [/sdks/ruby/templates](sdks/ruby/templates)
 
@@ -194,6 +204,7 @@ You can now use your favorite IDE to open the correct sandbox directory as a new
 * Java - [/sandbox/java](sandbox/java-v2)
 * Node - [/sandbox/node](sandbox/node)
 * PHP - [/sandbox/php](sandbox/php)
+* Go - [/sandbox/go](sandbox/go)
 * Python - [/sandbox/python](sandbox/python)
 * Ruby - [/sandbox/ruby](sandbox/ruby)
 

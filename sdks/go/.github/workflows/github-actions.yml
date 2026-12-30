@@ -1,0 +1,57 @@
+name: Test and tag Go module
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.release.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Validate module and standalone examples
+        run: |
+          docker run --rm -v "$PWD:/sdk:ro" -w /sdk -e GOWORK=off -e GOTOOLCHAIN=local \
+            golang:1.23.12-bookworm bash -ec '
+              go test -mod=readonly ./...
+              bash bin/build-examples
+            '
+      - id: release
+        if: github.event_name == 'push'
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if ! git diff --quiet "$BEFORE" "$GITHUB_SHA" -- VERSION; then
+            version=$(cat VERSION)
+            [[ "$version" =~ ^1\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]
+            grep -Fx "  packageVersion: $version" openapi-config.yaml
+            grep -F "OpenAPI-Generator/$version/go" configuration.go
+            echo "version=$version" >> "$GITHUB_OUTPUT"
+          fi
+  tag:
+    needs: validate
+    if: github.repository == 'hellosign/dropbox-sign-go' && github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.validate.outputs.version != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/github-script@v7
+        env:
+          VERSION: ${{ needs.validate.outputs.version }}
+        with:
+          script: |
+            const ref = 'tags/v' + process.env.VERSION
+            const repo = context.repo
+            try {
+              await github.rest.git.createRef({...repo, ref: 'refs/' + ref, sha: context.sha})
+            } catch (error) {
+              if (error.status !== 422) throw error
+              const {data} = await github.rest.git.getRef({...repo, ref})
+              if (data.object.type !== 'commit' || data.object.sha !== context.sha) throw error
+            }

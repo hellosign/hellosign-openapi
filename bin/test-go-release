@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+# Exercise the real dry-run bake with a local origin and a disposable checkout.
+set -euo pipefail
+root=$(cd "$(dirname "$0")/.." && pwd)
+cd "$root"
+tmp=$(mktemp -d "$root/.go-release.XXXXXXXX")
+trap 'rm -rf "$tmp"' EXIT
+mkdir -p "$tmp/sdks" "$tmp/repos" "$tmp/consumer"
+cp -R sdks/go "$tmp/sdks/"
+cp -R bin src bake-sdk-release openapi-{raw,sdk}.yaml "$tmp/"
+ln -s "$root/vendor" "$tmp/vendor"
+cd "$tmp"
+git init -q -b main seed
+echo 0.0.0 > seed/VERSION
+git -C seed add VERSION
+git -C seed -c user.name=Fixture -c user.email=test@example.invalid commit -qm seed
+git clone -q seed repos/go
+printf 'y\n' | ./bake-sdk-release -t go -v 1.0.0 -d
+test "$(cat repos/go/VERSION)" = 1.0.0
+grep -Fx '  packageVersion: 1.0.0' repos/go/openapi-config.yaml
+grep -F 'OpenAPI-Generator/1.0.0/go' repos/go/configuration.go
+cmp sdks/go/go.mod repos/go/go.mod
+grep -Fx 'module github.com/hellosign/dropbox-sign-go' repos/go/go.mod
+if grep -q '^replace' repos/go/go.mod; then exit 1; fi
+cmp openapi-sdk.yaml repos/go/openapi-sdk.yaml
+if grep -Eq 'x-sign-(go-upload|union):' repos/go/openapi-sdk.yaml; then exit 1; fi
+test -s repos/go/LICENSE
+test -s repos/go/.github/workflows/github-actions.yml
+for file in openapi-go.yaml openapi-sdk-testing.yaml api/openapi.yaml .docker; do
+  test ! -e "repos/go/$file"
+done
+diff -qr sdks/go/examples repos/go/examples
+cp repos/go/examples/AccountGetExample.go consumer/main.go
+# Use an independent module so the consumer cannot rely on internals or a workspace.
+"$root/bin/docker-run" -v "$tmp/repos/go:/sdk:ro" -v "$tmp/consumer:/consumer" \
+  -e HOME=/tmp -e GOWORK=off -e GOTOOLCHAIN=local -w /sdk golang:1.23.12-bookworm bash -ec '
+  go test -mod=readonly ./...
+  cd /consumer
+  go mod init example.com/sign-go-smoke
+  go mod edit -replace github.com/hellosign/dropbox-sign-go=/sdk
+  go mod edit -require github.com/hellosign/dropbox-sign-go@v1.0.0
+  go build -mod=readonly .
+'

@@ -10,6 +10,7 @@ TARGET_VERSION=
 BUMP_TYPE=
 DRY_RUN=0
 
+REPO_GO="https://github.com/hellosign/dropbox-sign-go.git"
 REPO_DOTNET="https://github.com/hellosign/dropbox-sign-dotnet.git"
 REPO_JAVA_V1="--branch v1 https://github.com/hellosign/dropbox-sign-java.git"
 REPO_JAVA_V2="https://github.com/hellosign/dropbox-sign-java.git"
@@ -148,7 +149,7 @@ Copies build files for a given SDK into the repos/[SDK] directory.
             be DELETED, except for the .git directory!
 
 -t          target SDK(s): a single SDK, comma-separated list, or "all"
-            valid: dotnet, java-v1, java-v2, node, php, python, ruby, all
+            valid: go (explicit only), dotnet, java-v1, java-v2, node, php, python, ruby, all
 -v          version of the SDK, ex: 1.4.0
             if omitted, auto-bumps version from repos/[SDK]/VERSION
 -b          bump version: major, minor, or patch
@@ -172,6 +173,7 @@ function validate_sdk_choice()
   SDK="$1"
 
   if [[
+    "${SDK}" != "go" &&
     "${SDK}" != "dotnet" &&
     "${SDK}" != "java-v1" &&
     "${SDK}" != "java-v2" &&
@@ -195,6 +197,13 @@ function copy_files()
 
   if [[ ! -d "${SDK_DIR}" ]] || [[ ! -d "${SDK_DIR}/.git" ]]; then
     repo_not_cloned $SDK
+  fi
+
+  if [[ "$SDK" == go ]]; then
+    if ! cmp -s "$DIR/openapi-sdk.yaml" "$DIR/sdks/go/openapi-sdk.yaml" || [[ -e "$DIR/sdks/go/openapi-go.yaml" ]]; then
+      echo "Regenerate Go from the public SDK specification before baking" >&2
+      exit 1
+    fi
   fi
 
   printf "Copying built files for the ${SDK} SDK to ${SDK_DIR}\n"
@@ -224,7 +233,9 @@ function copy_files()
 
   local EXAMPLES_SRC="${DIR}/sdks/${SDK}/examples"
 
-  if [[ "${SDK}" == "dotnet" ]]; then
+  if [[ "${SDK}" == "go" ]]; then
+    "${DIR}/bin/copy-examples-filtered" "${EXAMPLES_SRC}" "${SDK_DIR}/examples" go
+  elif [[ "${SDK}" == "dotnet" ]]; then
     "${DIR}/bin/copy-examples-filtered" "${EXAMPLES_SRC}" "${SDK_DIR}/examples" cs
   elif [[ "${SDK}" == "java-v2" ]] || [[ "${SDK}" == "java-v1" ]]; then
     "${DIR}/bin/copy-examples-filtered" "${EXAMPLES_SRC}" "${SDK_DIR}/examples" java
@@ -256,7 +267,9 @@ function repo_not_cloned()
   SDK="$1"
   SDK_DIR="${DIR}/repos/${SDK}"
 
-  if [[ "${SDK}" == "dotnet" ]]; then
+  if [[ "${SDK}" == "go" ]]; then
+    REPO="${REPO_GO}"
+  elif [[ "${SDK}" == "dotnet" ]]; then
     REPO="${REPO_DOTNET}"
   elif [[ "${SDK}" == "java-v1" ]]; then
     REPO="${REPO_JAVA_V1}"
