@@ -68,12 +68,19 @@ func (a *TemplateAPIService) TemplateAddUserExecute(r ApiTemplateAddUserRequest)
 		localVarReturnValue *TemplateGetResponse
 	)
 
+	if r.ctx != nil && r.ctx.Err() != nil {
+		return localVarReturnValue, nil, r.ctx.Err()
+	}
+
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TemplateAPIService.TemplateAddUser")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
 	localVarPath := localBasePath + "/template/add_user/{template_id}"
+	if !validPathID(r.templateId) {
+		return localVarReturnValue, nil, reportError("invalid template_id path parameter")
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"template_id"+"}", url.PathEscape(parameterValueToString(r.templateId, "templateId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -102,7 +109,7 @@ func (a *TemplateAPIService) TemplateAddUserExecute(r ApiTemplateAddUserRequest)
 	}
 	// body params
 	localVarPostBody = r.templateAddUserRequest
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles, true)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
@@ -120,21 +127,7 @@ func (a *TemplateAPIService) TemplateAddUserExecute(r ApiTemplateAddUserRequest)
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		if localVarHTTPResponse.StatusCode >= 400 && localVarHTTPResponse.StatusCode < 500 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
+		return localVarReturnValue, localVarHTTPResponse, responseError(localVarHTTPResponse, localVarBody)
 	}
 
 	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
@@ -196,6 +189,10 @@ func (a *TemplateAPIService) TemplateCreateExecute(r ApiTemplateCreateRequest) (
 		localVarReturnValue *TemplateCreateResponse
 	)
 
+	if r.ctx != nil && r.ctx.Err() != nil {
+		return localVarReturnValue, nil, r.ctx.Err()
+	}
+
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TemplateAPIService.TemplateCreate")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
@@ -237,7 +234,7 @@ func (a *TemplateAPIService) TemplateCreateExecute(r ApiTemplateCreateRequest) (
 		localVarPostBody = nil
 		localVarHeaderParams["Content-Type"] = "multipart/form-data"
 	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles, true)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
@@ -255,21 +252,7 @@ func (a *TemplateAPIService) TemplateCreateExecute(r ApiTemplateCreateRequest) (
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		if localVarHTTPResponse.StatusCode >= 400 && localVarHTTPResponse.StatusCode < 500 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
+		return localVarReturnValue, localVarHTTPResponse, responseError(localVarHTTPResponse, localVarBody)
 	}
 
 	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
@@ -327,6 +310,10 @@ func (a *TemplateAPIService) TemplateCreateEmbeddedDraftExecute(r ApiTemplateCre
 		localVarReturnValue *TemplateCreateEmbeddedDraftResponse
 	)
 
+	if r.ctx != nil && r.ctx.Err() != nil {
+		return localVarReturnValue, nil, r.ctx.Err()
+	}
+
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TemplateAPIService.TemplateCreateEmbeddedDraft")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
@@ -368,7 +355,7 @@ func (a *TemplateAPIService) TemplateCreateEmbeddedDraftExecute(r ApiTemplateCre
 		localVarPostBody = nil
 		localVarHeaderParams["Content-Type"] = "multipart/form-data"
 	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles, true)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
@@ -386,21 +373,7 @@ func (a *TemplateAPIService) TemplateCreateEmbeddedDraftExecute(r ApiTemplateCre
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		if localVarHTTPResponse.StatusCode >= 400 && localVarHTTPResponse.StatusCode < 500 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
+		return localVarReturnValue, localVarHTTPResponse, responseError(localVarHTTPResponse, localVarBody)
 	}
 
 	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
@@ -450,12 +423,19 @@ func (a *TemplateAPIService) TemplateDeleteExecute(r ApiTemplateDeleteRequest) (
 		formFiles          []formFile
 	)
 
+	if r.ctx != nil && r.ctx.Err() != nil {
+		return nil, r.ctx.Err()
+	}
+
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TemplateAPIService.TemplateDelete")
 	if err != nil {
 		return nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
 	localVarPath := localBasePath + "/template/delete/{template_id}"
+	if !validPathID(r.templateId) {
+		return nil, reportError("invalid template_id path parameter")
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"template_id"+"}", url.PathEscape(parameterValueToString(r.templateId, "templateId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -479,7 +459,7 @@ func (a *TemplateAPIService) TemplateDeleteExecute(r ApiTemplateDeleteRequest) (
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles, true)
 	if err != nil {
 		return nil, err
 	}
@@ -497,21 +477,7 @@ func (a *TemplateAPIService) TemplateDeleteExecute(r ApiTemplateDeleteRequest) (
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		if localVarHTTPResponse.StatusCode >= 400 && localVarHTTPResponse.StatusCode < 500 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarHTTPResponse, newErr
-			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
-		}
-		return localVarHTTPResponse, newErr
+		return localVarHTTPResponse, responseError(localVarHTTPResponse, localVarBody)
 	}
 
 	return localVarHTTPResponse, nil
@@ -532,6 +498,7 @@ func (r ApiTemplateFilesRequest) FileType(fileType string) ApiTemplateFilesReque
 
 // Execute returns a temporary file positioned at its start.
 // The caller must close the file and remove it by name after use.
+// The response body has an independent cursor valid while the file is open.
 func (r ApiTemplateFilesRequest) Execute() (*os.File, *http.Response, error) {
 	return r.ApiService.TemplateFilesExecute(r)
 }
@@ -566,12 +533,19 @@ func (a *TemplateAPIService) TemplateFilesExecute(r ApiTemplateFilesRequest) (*o
 		localVarReturnValue *os.File
 	)
 
+	if r.ctx != nil && r.ctx.Err() != nil {
+		return localVarReturnValue, nil, r.ctx.Err()
+	}
+
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TemplateAPIService.TemplateFiles")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
 	localVarPath := localBasePath + "/template/files/{template_id}"
+	if !validPathID(r.templateId) {
+		return localVarReturnValue, nil, reportError("invalid template_id path parameter")
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"template_id"+"}", url.PathEscape(parameterValueToString(r.templateId, "templateId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -598,7 +572,7 @@ func (a *TemplateAPIService) TemplateFilesExecute(r ApiTemplateFilesRequest) (*o
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles, true)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
@@ -608,6 +582,10 @@ func (a *TemplateAPIService) TemplateFilesExecute(r ApiTemplateFilesRequest) (*o
 		return localVarReturnValue, localVarHTTPResponse, err
 	}
 
+	if localVarHTTPResponse.StatusCode >= 200 && localVarHTTPResponse.StatusCode < 300 {
+		localVarReturnValue, err = saveDownload(r.ctx, localVarHTTPResponse)
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
 	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
 	localVarHTTPResponse.Body.Close()
 	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
@@ -616,30 +594,7 @@ func (a *TemplateAPIService) TemplateFilesExecute(r ApiTemplateFilesRequest) (*o
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		if localVarHTTPResponse.StatusCode >= 400 && localVarHTTPResponse.StatusCode < 500 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
+		return localVarReturnValue, localVarHTTPResponse, responseError(localVarHTTPResponse, localVarBody)
 	}
 
 	return localVarReturnValue, localVarHTTPResponse, nil
@@ -685,12 +640,19 @@ func (a *TemplateAPIService) TemplateFilesAsDataUriExecute(r ApiTemplateFilesAsD
 		localVarReturnValue *FileResponseDataUri
 	)
 
+	if r.ctx != nil && r.ctx.Err() != nil {
+		return localVarReturnValue, nil, r.ctx.Err()
+	}
+
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TemplateAPIService.TemplateFilesAsDataUri")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
 	localVarPath := localBasePath + "/template/files_as_data_uri/{template_id}"
+	if !validPathID(r.templateId) {
+		return localVarReturnValue, nil, reportError("invalid template_id path parameter")
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"template_id"+"}", url.PathEscape(parameterValueToString(r.templateId, "templateId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -714,7 +676,7 @@ func (a *TemplateAPIService) TemplateFilesAsDataUriExecute(r ApiTemplateFilesAsD
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles, true)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
@@ -732,21 +694,7 @@ func (a *TemplateAPIService) TemplateFilesAsDataUriExecute(r ApiTemplateFilesAsD
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		if localVarHTTPResponse.StatusCode >= 400 && localVarHTTPResponse.StatusCode < 500 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
+		return localVarReturnValue, localVarHTTPResponse, responseError(localVarHTTPResponse, localVarBody)
 	}
 
 	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
@@ -808,12 +756,19 @@ func (a *TemplateAPIService) TemplateFilesAsFileUrlExecute(r ApiTemplateFilesAsF
 		localVarReturnValue *FileResponse
 	)
 
+	if r.ctx != nil && r.ctx.Err() != nil {
+		return localVarReturnValue, nil, r.ctx.Err()
+	}
+
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TemplateAPIService.TemplateFilesAsFileUrl")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
 	localVarPath := localBasePath + "/template/files_as_file_url/{template_id}"
+	if !validPathID(r.templateId) {
+		return localVarReturnValue, nil, reportError("invalid template_id path parameter")
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"template_id"+"}", url.PathEscape(parameterValueToString(r.templateId, "templateId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -844,7 +799,7 @@ func (a *TemplateAPIService) TemplateFilesAsFileUrlExecute(r ApiTemplateFilesAsF
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles, true)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
@@ -862,21 +817,7 @@ func (a *TemplateAPIService) TemplateFilesAsFileUrlExecute(r ApiTemplateFilesAsF
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		if localVarHTTPResponse.StatusCode >= 400 && localVarHTTPResponse.StatusCode < 500 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
+		return localVarReturnValue, localVarHTTPResponse, responseError(localVarHTTPResponse, localVarBody)
 	}
 
 	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
@@ -929,12 +870,19 @@ func (a *TemplateAPIService) TemplateGetExecute(r ApiTemplateGetRequest) (*Templ
 		localVarReturnValue *TemplateGetResponse
 	)
 
+	if r.ctx != nil && r.ctx.Err() != nil {
+		return localVarReturnValue, nil, r.ctx.Err()
+	}
+
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TemplateAPIService.TemplateGet")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
 	localVarPath := localBasePath + "/template/{template_id}"
+	if !validPathID(r.templateId) {
+		return localVarReturnValue, nil, reportError("invalid template_id path parameter")
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"template_id"+"}", url.PathEscape(parameterValueToString(r.templateId, "templateId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -958,7 +906,7 @@ func (a *TemplateAPIService) TemplateGetExecute(r ApiTemplateGetRequest) (*Templ
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles, true)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
@@ -976,21 +924,7 @@ func (a *TemplateAPIService) TemplateGetExecute(r ApiTemplateGetRequest) (*Templ
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		if localVarHTTPResponse.StatusCode >= 400 && localVarHTTPResponse.StatusCode < 500 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
+		return localVarReturnValue, localVarHTTPResponse, responseError(localVarHTTPResponse, localVarBody)
 	}
 
 	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
@@ -1070,6 +1004,10 @@ func (a *TemplateAPIService) TemplateListExecute(r ApiTemplateListRequest) (*Tem
 		localVarReturnValue *TemplateListResponse
 	)
 
+	if r.ctx != nil && r.ctx.Err() != nil {
+		return localVarReturnValue, nil, r.ctx.Err()
+	}
+
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TemplateAPIService.TemplateList")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
@@ -1118,7 +1056,7 @@ func (a *TemplateAPIService) TemplateListExecute(r ApiTemplateListRequest) (*Tem
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles, true)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
@@ -1136,21 +1074,7 @@ func (a *TemplateAPIService) TemplateListExecute(r ApiTemplateListRequest) (*Tem
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		if localVarHTTPResponse.StatusCode >= 400 && localVarHTTPResponse.StatusCode < 500 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
+		return localVarReturnValue, localVarHTTPResponse, responseError(localVarHTTPResponse, localVarBody)
 	}
 
 	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
@@ -1209,12 +1133,19 @@ func (a *TemplateAPIService) TemplateRemoveUserExecute(r ApiTemplateRemoveUserRe
 		localVarReturnValue *TemplateGetResponse
 	)
 
+	if r.ctx != nil && r.ctx.Err() != nil {
+		return localVarReturnValue, nil, r.ctx.Err()
+	}
+
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TemplateAPIService.TemplateRemoveUser")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
 	localVarPath := localBasePath + "/template/remove_user/{template_id}"
+	if !validPathID(r.templateId) {
+		return localVarReturnValue, nil, reportError("invalid template_id path parameter")
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"template_id"+"}", url.PathEscape(parameterValueToString(r.templateId, "templateId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -1243,7 +1174,7 @@ func (a *TemplateAPIService) TemplateRemoveUserExecute(r ApiTemplateRemoveUserRe
 	}
 	// body params
 	localVarPostBody = r.templateRemoveUserRequest
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles, true)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
@@ -1261,21 +1192,7 @@ func (a *TemplateAPIService) TemplateRemoveUserExecute(r ApiTemplateRemoveUserRe
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		if localVarHTTPResponse.StatusCode >= 400 && localVarHTTPResponse.StatusCode < 500 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
+		return localVarReturnValue, localVarHTTPResponse, responseError(localVarHTTPResponse, localVarBody)
 	}
 
 	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
@@ -1347,12 +1264,19 @@ func (a *TemplateAPIService) TemplateUpdateFilesExecute(r ApiTemplateUpdateFiles
 		localVarReturnValue *TemplateUpdateFilesResponse
 	)
 
+	if r.ctx != nil && r.ctx.Err() != nil {
+		return localVarReturnValue, nil, r.ctx.Err()
+	}
+
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TemplateAPIService.TemplateUpdateFiles")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
 	localVarPath := localBasePath + "/template/update_files/{template_id}"
+	if !validPathID(r.templateId) {
+		return localVarReturnValue, nil, reportError("invalid template_id path parameter")
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"template_id"+"}", url.PathEscape(parameterValueToString(r.templateId, "templateId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -1389,7 +1313,7 @@ func (a *TemplateAPIService) TemplateUpdateFilesExecute(r ApiTemplateUpdateFiles
 		localVarPostBody = nil
 		localVarHeaderParams["Content-Type"] = "multipart/form-data"
 	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles, true)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
@@ -1407,21 +1331,7 @@ func (a *TemplateAPIService) TemplateUpdateFilesExecute(r ApiTemplateUpdateFiles
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		if localVarHTTPResponse.StatusCode >= 400 && localVarHTTPResponse.StatusCode < 500 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
+		return localVarReturnValue, localVarHTTPResponse, responseError(localVarHTTPResponse, localVarBody)
 	}
 
 	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))

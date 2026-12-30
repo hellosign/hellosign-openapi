@@ -52,8 +52,8 @@ type SignatureRequestEditWithTemplateRequest struct {
 	// Whether this is a test, the signature request will not be legally binding if set to `true`. Defaults to `false`.
 	TestMode *bool `json:"test_mode,omitempty"`
 	// The title you want to assign to the SignatureRequest.
-	Title                *string `json:"title,omitempty"`
-	AdditionalProperties map[string]interface{}
+	Title                *string                `json:"title,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _SignatureRequestEditWithTemplateRequest SignatureRequestEditWithTemplateRequest
@@ -641,6 +641,41 @@ func (o SignatureRequestEditWithTemplateRequest) ToMap() (map[string]interface{}
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "template_ids":
+			continue
+		case "allow_decline":
+			continue
+		case "ccs":
+			continue
+		case "client_id":
+			continue
+		case "custom_fields":
+			continue
+		case "files":
+			continue
+		case "file_urls":
+			continue
+		case "is_eid":
+			continue
+		case "message":
+			continue
+		case "metadata":
+			continue
+		case "signers":
+			continue
+		case "signing_options":
+			continue
+		case "signing_redirect_url":
+			continue
+		case "subject":
+			continue
+		case "test_mode":
+			continue
+		case "title":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -658,7 +693,7 @@ func (o *SignatureRequestEditWithTemplateRequest) UnmarshalJSON(data []byte) (er
 
 	allProperties := make(map[string]interface{})
 
-	err = json.Unmarshal(data, &allProperties)
+	err = decodeModelJSON(data, &allProperties)
 
 	if err != nil {
 		return err
@@ -672,7 +707,7 @@ func (o *SignatureRequestEditWithTemplateRequest) UnmarshalJSON(data []byte) (er
 
 	varSignatureRequestEditWithTemplateRequest := _SignatureRequestEditWithTemplateRequest{}
 
-	err = json.Unmarshal(data, &varSignatureRequestEditWithTemplateRequest)
+	err = decodeModelJSON(data, &varSignatureRequestEditWithTemplateRequest)
 
 	if err != nil {
 		return err
@@ -682,7 +717,7 @@ func (o *SignatureRequestEditWithTemplateRequest) UnmarshalJSON(data []byte) (er
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "template_ids")
 		delete(additionalProperties, "allow_decline")
 		delete(additionalProperties, "ccs")

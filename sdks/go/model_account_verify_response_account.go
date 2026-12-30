@@ -21,8 +21,8 @@ var _ MappedNullable = &AccountVerifyResponseAccount{}
 // AccountVerifyResponseAccount struct for AccountVerifyResponseAccount
 type AccountVerifyResponseAccount struct {
 	// The email address associated with the Account.
-	EmailAddress         *string `json:"email_address,omitempty"`
-	AdditionalProperties map[string]interface{}
+	EmailAddress         *string                `json:"email_address,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _AccountVerifyResponseAccount AccountVerifyResponseAccount
@@ -91,6 +91,11 @@ func (o AccountVerifyResponseAccount) ToMap() (map[string]interface{}, error) {
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "email_address":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -100,7 +105,7 @@ func (o AccountVerifyResponseAccount) ToMap() (map[string]interface{}, error) {
 func (o *AccountVerifyResponseAccount) UnmarshalJSON(data []byte) (err error) {
 	varAccountVerifyResponseAccount := _AccountVerifyResponseAccount{}
 
-	err = json.Unmarshal(data, &varAccountVerifyResponseAccount)
+	err = decodeModelJSON(data, &varAccountVerifyResponseAccount)
 
 	if err != nil {
 		return err
@@ -110,7 +115,7 @@ func (o *AccountVerifyResponseAccount) UnmarshalJSON(data []byte) (err error) {
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "email_address")
 		o.AdditionalProperties = additionalProperties
 	}

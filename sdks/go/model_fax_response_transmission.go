@@ -26,8 +26,8 @@ type FaxResponseTransmission struct {
 	// Fax Transmission Status Code
 	StatusCode string `json:"status_code"`
 	// Fax Transmission Sent Timestamp
-	SentAt               *int32 `json:"sent_at,omitempty"`
-	AdditionalProperties map[string]interface{}
+	SentAt               *int32                 `json:"sent_at,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _FaxResponseTransmission FaxResponseTransmission
@@ -148,6 +148,15 @@ func (o FaxResponseTransmission) ToMap() (map[string]interface{}, error) {
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "recipient":
+			continue
+		case "status_code":
+			continue
+		case "sent_at":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -165,7 +174,7 @@ func (o *FaxResponseTransmission) UnmarshalJSON(data []byte) (err error) {
 
 	allProperties := make(map[string]interface{})
 
-	err = json.Unmarshal(data, &allProperties)
+	err = decodeModelJSON(data, &allProperties)
 
 	if err != nil {
 		return err
@@ -179,7 +188,7 @@ func (o *FaxResponseTransmission) UnmarshalJSON(data []byte) (err error) {
 
 	varFaxResponseTransmission := _FaxResponseTransmission{}
 
-	err = json.Unmarshal(data, &varFaxResponseTransmission)
+	err = decodeModelJSON(data, &varFaxResponseTransmission)
 
 	if err != nil {
 		return err
@@ -189,7 +198,7 @@ func (o *FaxResponseTransmission) UnmarshalJSON(data []byte) (err error) {
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "recipient")
 		delete(additionalProperties, "status_code")
 		delete(additionalProperties, "sent_at")

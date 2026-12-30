@@ -24,8 +24,8 @@ type FileResponse struct {
 	// URL to the file.
 	FileUrl string `json:"file_url"`
 	// When the link expires.
-	ExpiresAt            int32 `json:"expires_at"`
-	AdditionalProperties map[string]interface{}
+	ExpiresAt            int32                  `json:"expires_at"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _FileResponse FileResponse
@@ -111,6 +111,13 @@ func (o FileResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize["expires_at"] = o.ExpiresAt
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "file_url":
+			continue
+		case "expires_at":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -128,7 +135,7 @@ func (o *FileResponse) UnmarshalJSON(data []byte) (err error) {
 
 	allProperties := make(map[string]interface{})
 
-	err = json.Unmarshal(data, &allProperties)
+	err = decodeModelJSON(data, &allProperties)
 
 	if err != nil {
 		return err
@@ -142,7 +149,7 @@ func (o *FileResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varFileResponse := _FileResponse{}
 
-	err = json.Unmarshal(data, &varFileResponse)
+	err = decodeModelJSON(data, &varFileResponse)
 
 	if err != nil {
 		return err
@@ -152,7 +159,7 @@ func (o *FileResponse) UnmarshalJSON(data []byte) (err error) {
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "file_url")
 		delete(additionalProperties, "expires_at")
 		o.AdditionalProperties = additionalProperties

@@ -71,6 +71,7 @@ func (v TemplateResponseDocumentStaticFieldInitials) AsBase() TemplateResponseDo
 }
 
 // GetActualInstance returns the concrete field pointer for a type switch.
+// Future response variants are preserved as json.RawMessage.
 func (v TemplateResponseDocumentStaticFieldBase) GetActualInstance() any { return v.value }
 
 func (v TemplateResponseDocumentStaticFieldBase) MarshalJSON() ([]byte, error) {
@@ -101,11 +102,15 @@ func (v *TemplateResponseDocumentStaticFieldBase) UnmarshalJSON(data []byte) err
 		value = new(TemplateResponseDocumentStaticFieldRadio)
 	case "signature":
 		value = new(TemplateResponseDocumentStaticFieldSignature)
-	case "date_signed":
+	case "date_signed", "executiondate":
 		value = new(TemplateResponseDocumentStaticFieldDateSigned)
 	case "initials":
 		value = new(TemplateResponseDocumentStaticFieldInitials)
 	default:
+		if tag.Type != "" {
+			v.value = append(json.RawMessage(nil), data...)
+			return nil
+		}
 		return fmt.Errorf("unknown TemplateResponseDocumentStaticFieldBase type %q", tag.Type)
 	}
 	if err := json.Unmarshal(data, value); err != nil {

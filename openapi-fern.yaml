@@ -724,6 +724,9 @@ paths:
             )
 
             func main() {
+            	if os.Getenv("DROPBOX_SIGN_CONFIRM") != "AccountCreate" {
+            		log.Fatal("This example modifies the connected account or its resources. Set DROPBOX_SIGN_CONFIRM=AccountCreate to proceed.")
+            	}
             	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
             	defer cancel()
             	key := os.Getenv("DROPBOX_SIGN_API_KEY")
@@ -1290,6 +1293,9 @@ paths:
             )
 
             func main() {
+            	if os.Getenv("DROPBOX_SIGN_CONFIRM") != "AccountUpdate" {
+            		log.Fatal("This example modifies the connected account or its resources. Set DROPBOX_SIGN_CONFIRM=AccountUpdate to proceed.")
+            	}
             	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
             	defer cancel()
             	key := os.Getenv("DROPBOX_SIGN_API_KEY")
@@ -1968,6 +1974,9 @@ paths:
             )
 
             func main() {
+            	if os.Getenv("DROPBOX_SIGN_CONFIRM") != "AccountSettingsUpdate" {
+            		log.Fatal("This example disables tamper protection and unsets the company. Set DROPBOX_SIGN_CONFIRM=AccountSettingsUpdate to proceed.")
+            	}
             	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
             	defer cancel()
             	key := os.Getenv("DROPBOX_SIGN_API_KEY")
@@ -2679,6 +2688,9 @@ paths:
             )
 
             func main() {
+            	if os.Getenv("DROPBOX_SIGN_CONFIRM") != "ApiAppCreate" {
+            		log.Fatal("This example modifies the connected account or its resources. Set DROPBOX_SIGN_CONFIRM=ApiAppCreate to proceed.")
+            	}
             	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
             	defer cancel()
             	key := os.Getenv("DROPBOX_SIGN_API_KEY")
@@ -3389,6 +3401,9 @@ paths:
             )
 
             func main() {
+            	if os.Getenv("DROPBOX_SIGN_CONFIRM") != "ApiAppUpdate" {
+            		log.Fatal("This example modifies the connected account or its resources. Set DROPBOX_SIGN_CONFIRM=ApiAppUpdate to proceed.")
+            	}
             	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
             	defer cancel()
             	key := os.Getenv("DROPBOX_SIGN_API_KEY")
@@ -3659,6 +3674,9 @@ paths:
             )
 
             func main() {
+            	if os.Getenv("DROPBOX_SIGN_CONFIRM") != "ApiAppDelete" {
+            		log.Fatal("This example modifies the connected account or its resources. Set DROPBOX_SIGN_CONFIRM=ApiAppDelete to proceed.")
+            	}
             	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
             	defer cancel()
             	key := os.Getenv("DROPBOX_SIGN_API_KEY")
@@ -4825,7 +4843,7 @@ paths:
             		log.Fatal(err)
             	}
             	defer file.Close()
-            	body := sign.DocumentFieldDetectionRequest{}
+            	body := sign.DocumentFieldDetectionRequest{DetectionMode: "annotations"}
             	body.File = file
             	result, _, err := client.DocumentAPI.DocumentDetectFields(ctx).DocumentFieldDetectionRequest(body).Execute()
             	if err != nil {
@@ -5935,6 +5953,9 @@ paths:
             )
 
             func main() {
+            	if os.Getenv("DROPBOX_SIGN_CONFIRM") != "FaxDelete" {
+            		log.Fatal("This example modifies the connected account or its resources. Set DROPBOX_SIGN_CONFIRM=FaxDelete to proceed.")
+            	}
             	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
             	defer cancel()
             	key := os.Getenv("DROPBOX_SIGN_API_KEY")
@@ -6485,6 +6506,9 @@ paths:
             )
 
             func main() {
+            	if os.Getenv("DROPBOX_SIGN_CONFIRM") != "FaxLineAddUser" {
+            		log.Fatal("This example modifies the connected account or its resources. Set DROPBOX_SIGN_CONFIRM=FaxLineAddUser to proceed.")
+            	}
             	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
             	defer cancel()
             	key := os.Getenv("DROPBOX_SIGN_API_KEY")
@@ -6848,7 +6872,7 @@ paths:
             	}
             	ctx = context.WithValue(ctx, sign.ContextBasicAuth, sign.BasicAuth{UserName: key})
             	client := sign.NewAPIClient(sign.NewConfiguration())
-            	result, _, err := client.FaxLineAPI.FaxLineAreaCodeGet(ctx).Country("US").Execute()
+            	result, _, err := client.FaxLineAPI.FaxLineAreaCodeGet(ctx).Country("US").State("CA").Execute()
             	if err != nil {
             		log.Fatal(err)
             	}
@@ -7130,6 +7154,9 @@ paths:
             )
 
             func main() {
+            	if os.Getenv("DROPBOX_SIGN_CONFIRM") != "FaxLineCreate" {
+            		log.Fatal("This example purchases a fax line. Set DROPBOX_SIGN_CONFIRM=FaxLineCreate to proceed.")
+            	}
             	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
             	defer cancel()
             	key := os.Getenv("DROPBOX_SIGN_API_KEY")
@@ -7659,6 +7686,9 @@ paths:
             )
 
             func main() {
+            	if os.Getenv("DROPBOX_SIGN_CONFIRM") != "FaxLineDelete" {
+            		log.Fatal("This example modifies the connected account or its resources. Set DROPBOX_SIGN_CONFIRM=FaxLineDelete to proceed.")
+            	}
             	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
             	defer cancel()
             	key := os.Getenv("DROPBOX_SIGN_API_KEY")
@@ -8242,6 +8272,9 @@ paths:
             )
 
             func main() {
+            	if os.Getenv("DROPBOX_SIGN_CONFIRM") != "FaxLineRemoveUser" {
+            		log.Fatal("This example modifies the connected account or its resources. Set DROPBOX_SIGN_CONFIRM=FaxLineRemoveUser to proceed.")
+            	}
             	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
             	defer cancel()
             	key := os.Getenv("DROPBOX_SIGN_API_KEY")
@@ -9184,6 +9217,9 @@ paths:
             func main() {
             	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
             	defer cancel()
+            	if os.Getenv("CODE") == "" || os.Getenv("CLIENT_ID") == "" || os.Getenv("CLIENT_SECRET") == "" {
+            		log.Fatal("Set CODE and CLIENT_ID and CLIENT_SECRET")
+            	}
             	client := sign.NewAPIClient(sign.NewConfiguration())
             	body := sign.OAuthTokenGenerateRequest{
             		State:        os.Getenv("STATE"),
@@ -9470,6 +9506,9 @@ paths:
             func main() {
             	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
             	defer cancel()
+            	if os.Getenv("REFRESH_TOKEN") == "" {
+            		log.Fatal("Set REFRESH_TOKEN")
+            	}
             	client := sign.NewAPIClient(sign.NewConfiguration())
             	body := sign.OAuthTokenRefreshRequest{
             		GrantType:    "refresh_token",
@@ -9781,6 +9820,9 @@ paths:
             )
 
             func main() {
+            	if os.Getenv("DROPBOX_SIGN_CONFIRM") != "ReportCreate" {
+            		log.Fatal("This example modifies the connected account or its resources. Set DROPBOX_SIGN_CONFIRM=ReportCreate to proceed.")
+            	}
             	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
             	defer cancel()
             	key := os.Getenv("DROPBOX_SIGN_API_KEY")
@@ -15318,7 +15360,7 @@ paths:
                 $ref: '#/components/schemas/FileResponseDataUri'
               examples:
                 example:
-                  $ref: '#/components/examples/SignatureRequestFilesResponse'
+                  $ref: '#/components/examples/FileResponseDataUri'
         4XX:
           description: failed_operation
           content:
@@ -19119,6 +19161,9 @@ paths:
             )
 
             func main() {
+            	if os.Getenv("DROPBOX_SIGN_CONFIRM") != "TeamAddMember" {
+            		log.Fatal("This example modifies the connected account or its resources. Set DROPBOX_SIGN_CONFIRM=TeamAddMember to proceed.")
+            	}
             	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
             	defer cancel()
             	key := os.Getenv("DROPBOX_SIGN_API_KEY")
@@ -19411,6 +19456,9 @@ paths:
             )
 
             func main() {
+            	if os.Getenv("DROPBOX_SIGN_CONFIRM") != "TeamCreate" {
+            		log.Fatal("This example modifies the connected account or its resources. Set DROPBOX_SIGN_CONFIRM=TeamCreate to proceed.")
+            	}
             	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
             	defer cancel()
             	key := os.Getenv("DROPBOX_SIGN_API_KEY")
@@ -19641,6 +19689,9 @@ paths:
             )
 
             func main() {
+            	if os.Getenv("DROPBOX_SIGN_CONFIRM") != "TeamDelete" {
+            		log.Fatal("This example deletes the current team. Set DROPBOX_SIGN_CONFIRM=TeamDelete to proceed.")
+            	}
             	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
             	defer cancel()
             	key := os.Getenv("DROPBOX_SIGN_API_KEY")
@@ -20174,6 +20225,9 @@ paths:
             )
 
             func main() {
+            	if os.Getenv("DROPBOX_SIGN_CONFIRM") != "TeamUpdate" {
+            		log.Fatal("This example modifies the connected account or its resources. Set DROPBOX_SIGN_CONFIRM=TeamUpdate to proceed.")
+            	}
             	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
             	defer cancel()
             	key := os.Getenv("DROPBOX_SIGN_API_KEY")
@@ -21298,6 +21352,9 @@ paths:
             )
 
             func main() {
+            	if os.Getenv("DROPBOX_SIGN_CONFIRM") != "TeamRemoveMember" {
+            		log.Fatal("This example modifies the connected account or its resources. Set DROPBOX_SIGN_CONFIRM=TeamRemoveMember to proceed.")
+            	}
             	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
             	defer cancel()
             	key := os.Getenv("DROPBOX_SIGN_API_KEY")
@@ -22029,6 +22086,9 @@ paths:
             )
 
             func main() {
+            	if os.Getenv("DROPBOX_SIGN_CONFIRM") != "TeamSettingsUpdate" {
+            		log.Fatal("This example modifies the connected account or its resources. Set DROPBOX_SIGN_CONFIRM=TeamSettingsUpdate to proceed.")
+            	}
             	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
             	defer cancel()
             	key := os.Getenv("DROPBOX_SIGN_API_KEY")
@@ -22642,6 +22702,9 @@ paths:
             )
 
             func main() {
+            	if os.Getenv("DROPBOX_SIGN_CONFIRM") != "TemplateAddUser" {
+            		log.Fatal("This example modifies the connected account or its resources. Set DROPBOX_SIGN_CONFIRM=TemplateAddUser to proceed.")
+            	}
             	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
             	defer cancel()
             	key := os.Getenv("DROPBOX_SIGN_API_KEY")
@@ -24371,6 +24434,9 @@ paths:
             )
 
             func main() {
+            	if os.Getenv("DROPBOX_SIGN_CONFIRM") != "TemplateDelete" {
+            		log.Fatal("This example modifies the connected account or its resources. Set DROPBOX_SIGN_CONFIRM=TemplateDelete to proceed.")
+            	}
             	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
             	defer cancel()
             	key := os.Getenv("DROPBOX_SIGN_API_KEY")
@@ -24719,7 +24785,7 @@ paths:
                 $ref: '#/components/schemas/FileResponseDataUri'
               examples:
                 example:
-                  $ref: '#/components/examples/TemplateFilesResponse'
+                  $ref: '#/components/examples/FileResponseDataUri'
         4XX:
           description: failed_operation
           content:
@@ -26098,6 +26164,9 @@ paths:
             )
 
             func main() {
+            	if os.Getenv("DROPBOX_SIGN_CONFIRM") != "TemplateRemoveUser" {
+            		log.Fatal("This example modifies the connected account or its resources. Set DROPBOX_SIGN_CONFIRM=TemplateRemoveUser to proceed.")
+            	}
             	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
             	defer cancel()
             	key := os.Getenv("DROPBOX_SIGN_API_KEY")
@@ -26438,6 +26507,9 @@ paths:
             )
 
             func main() {
+            	if os.Getenv("DROPBOX_SIGN_CONFIRM") != "TemplateUpdateFiles" {
+            		log.Fatal("This example modifies the connected account or its resources. Set DROPBOX_SIGN_CONFIRM=TemplateUpdateFiles to proceed.")
+            	}
             	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
             	defer cancel()
             	key := os.Getenv("DROPBOX_SIGN_API_KEY")
@@ -27206,9 +27278,12 @@ paths:
             		log.Fatal("Set DROPBOX_SIGN_API_KEY")
             	}
             	ctx = context.WithValue(ctx, sign.ContextBasicAuth, sign.BasicAuth{UserName: key})
+            	if os.Getenv("CLIENT_ID") == "" {
+            		log.Fatal("Set CLIENT_ID")
+            	}
             	client := sign.NewAPIClient(sign.NewConfiguration())
             	body := sign.UnclaimedDraftCreateEmbeddedRequest{
-            		ClientId:              "b6b8e7deaf8f0b95c029dca049356d4a2cf9710a",
+            		ClientId:              os.Getenv("CLIENT_ID"),
             		FileUrls:              []string{"https://www.dropbox.com/s/ad9qnhbrjjn64tu/mutual-NDA-example.pdf?dl=1"},
             		RequesterEmailAddress: "jack@dropboxsign.com",
             		TestMode:              sign.PtrBool(true),
@@ -27666,10 +27741,13 @@ paths:
             		log.Fatal("Set DROPBOX_SIGN_API_KEY")
             	}
             	ctx = context.WithValue(ctx, sign.ContextBasicAuth, sign.BasicAuth{UserName: key})
+            	if os.Getenv("CLIENT_ID") == "" || os.Getenv("TEMPLATE_ID") == "" {
+            		log.Fatal("Set CLIENT_ID and TEMPLATE_ID")
+            	}
             	client := sign.NewAPIClient(sign.NewConfiguration())
             	body := sign.UnclaimedDraftCreateEmbeddedWithTemplateRequest{
-            		ClientId:              "b6b8e7deaf8f0b95c029dca049356d4a2cf9710a",
-            		TemplateIds:           []string{"61a832ff0d8423f91d503e76bfbcc750f7417c78"},
+            		ClientId:              os.Getenv("CLIENT_ID"),
+            		TemplateIds:           []string{os.Getenv("TEMPLATE_ID")},
             		RequesterEmailAddress: "jack@dropboxsign.com",
             		Signers: []sign.SubUnclaimedDraftTemplateSigner{sign.SubUnclaimedDraftTemplateSigner{
             			Role:         "Client",
@@ -27680,7 +27758,7 @@ paths:
             			Role:         "Accounting",
             			EmailAddress: "accounting@dropboxsign.com",
             		}},
-            		TestMode: sign.PtrBool(false),
+            		TestMode: sign.PtrBool(true),
             	}
             	result, _, err := client.UnclaimedDraftAPI.UnclaimedDraftCreateEmbeddedWithTemplate(ctx).UnclaimedDraftCreateEmbeddedWithTemplateRequest(body).Execute()
             	if err != nil {
@@ -28008,12 +28086,15 @@ paths:
             		log.Fatal("Set DROPBOX_SIGN_API_KEY")
             	}
             	ctx = context.WithValue(ctx, sign.ContextBasicAuth, sign.BasicAuth{UserName: key})
+            	if os.Getenv("CLIENT_ID") == "" || os.Getenv("SIGNATURE_REQUEST_ID") == "" {
+            		log.Fatal("Set CLIENT_ID and SIGNATURE_REQUEST_ID")
+            	}
             	client := sign.NewAPIClient(sign.NewConfiguration())
             	body := sign.UnclaimedDraftEditAndResendRequest{
-            		ClientId: "b6b8e7deaf8f0b95c029dca049356d4a2cf9710a",
-            		TestMode: sign.PtrBool(false),
+            		ClientId: os.Getenv("CLIENT_ID"),
+            		TestMode: sign.PtrBool(true),
             	}
-            	result, _, err := client.UnclaimedDraftAPI.UnclaimedDraftEditAndResend(ctx, "YOUR_SIGNATURE_REQUEST_ID").UnclaimedDraftEditAndResendRequest(body).Execute()
+            	result, _, err := client.UnclaimedDraftAPI.UnclaimedDraftEditAndResend(ctx, os.Getenv("SIGNATURE_REQUEST_ID")).UnclaimedDraftEditAndResendRequest(body).Execute()
             	if err != nil {
             		log.Fatal(err)
             	}
@@ -36096,7 +36177,7 @@ components:
     IdempotencyKey:
       name: Idempotency-Key
       in: header
-      description: An optional key of 1 to 255 characters used to safely retry a request. Reusing a key with different request parameters returns a conflict.
+      description: Optional header on an authenticated POST or PUT. Reuse the same key (1 to 255 characters) when retrying the same request. Different parameters cause a conflict. See [Idempotency](/api/manual-reference-pages/idempotency) for details.
       required: false
       schema:
         type: string
@@ -36192,7 +36273,7 @@ components:
       value:
         file_urls:
           - https://www.dropbox.com/s/ad9qnhbrjjn64tu/mutual-NDA-example.pdf?dl=1
-        test_mode: 'true'
+        test_mode: true
         recipient: '16690000001'
         sender: '16690000000'
         cover_page_to: Jill Fax
@@ -37658,7 +37739,8 @@ components:
           original_title: example original title
           subject: example subject
           message: example message
-          metadata: []
+          test_mode: true
+          metadata: {}
           created_at: 1726774555
           sender: me@dropboxsign.com
           transmissions:
@@ -37746,7 +37828,8 @@ components:
             original_title: example original title
             subject: example subject
             message: example message
-            metadata: []
+            test_mode: true
+            metadata: {}
             created_at: 1726774555
             sender: me@dropboxsign.com
             transmissions:
@@ -37755,6 +37838,10 @@ components:
                 sent_at: 1723231831
                 status_code: success
             files_url: https://api.hellosign.com/v3/fax/files/2b388914e3ae3b738bd4e2ee2850c677e6dc53d2
+    FileResponseDataUri:
+      summary: Default Example
+      value:
+        data_uri: 'data:application/pdf;base64,JVBERi0xLjQKJSVFT0YK'
     ReportCreateResponse:
       summary: Report
       value:
@@ -38306,7 +38393,7 @@ components:
           num_pages: 1
           num_results: 2
           page_size: 20
-        members:
+        team_members:
           - account_id: bb7e16df3cf8944a059ae908ba914539c1ce3d13
             email_address: team-admin@example.com
             role: Admin
@@ -38404,7 +38491,9 @@ components:
               name: mutual_nda.pdf
               field_groups:
                 - name: group1
-                  rule: require_1-ormore
+                  rule:
+                    requirement: require_1-ormore
+                    groupLabel: Options
               form_fields:
                 - api_id: b65e03_10
                   name: DepartmentA
@@ -38568,7 +38657,9 @@ components:
               name: mutual_nda.pdf
               field_groups:
                 - name: group1
-                  rule: require_1-ormore
+                  rule:
+                    requirement: require_1-ormore
+                    groupLabel: Options
               form_fields:
                 - api_id: b65e03_10
                   name: DepartmentA
@@ -38850,7 +38941,9 @@ components:
               name: mutual_nda.pdf
               field_groups:
                 - name: group1
-                  rule: require_1-ormore
+                  rule:
+                    requirement: require_1-ormore
+                    groupLabel: Options
               form_fields:
                 - api_id: b65e03_10
                   name: DepartmentA
@@ -39006,7 +39099,9 @@ components:
               name: mutual_nda.pdf
               field_groups:
                 - name: group1
-                  rule: require_1-ormore
+                  rule:
+                    requirement: require_1-ormore
+                    groupLabel: Options
               form_fields:
                 - api_id: b65e03_10
                   name: DepartmentA
@@ -39206,7 +39301,9 @@ components:
                 name: mutual_nda.pdf
                 field_groups:
                   - name: group1
-                    rule: require_1-ormore
+                    rule:
+                      requirement: require_1-ormore
+                      groupLabel: Options
                 form_fields:
                   - api_id: b65e03_10
                     name: DepartmentA
@@ -41064,7 +41161,7 @@ components:
         format: int64
         example: 1430170900
     Idempotent-Replayed:
-      description: Indicates that the response was replayed from a previous request with the same idempotency key.
+      description: Sent when the request included an Idempotency-Key. True when replaying a stored response, false otherwise. See [Idempotency](/api/manual-reference-pages/idempotency) for details.
       required: false
       schema:
         type: boolean

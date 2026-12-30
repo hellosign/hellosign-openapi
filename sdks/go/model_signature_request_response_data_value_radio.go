@@ -31,8 +31,8 @@ type SignatureRequestResponseDataValueRadio struct {
 	// An input field for radios
 	Type *string `json:"type,omitempty"`
 	// The value of the form field.
-	Value                *bool `json:"value,omitempty"`
-	AdditionalProperties map[string]interface{}
+	Value                *bool                  `json:"value,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _SignatureRequestResponseDataValueRadio SignatureRequestResponseDataValueRadio
@@ -280,6 +280,21 @@ func (o SignatureRequestResponseDataValueRadio) ToMap() (map[string]interface{},
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "api_id":
+			continue
+		case "signature_id":
+			continue
+		case "name":
+			continue
+		case "required":
+			continue
+		case "type":
+			continue
+		case "value":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -289,7 +304,7 @@ func (o SignatureRequestResponseDataValueRadio) ToMap() (map[string]interface{},
 func (o *SignatureRequestResponseDataValueRadio) UnmarshalJSON(data []byte) (err error) {
 	varSignatureRequestResponseDataValueRadio := _SignatureRequestResponseDataValueRadio{}
 
-	err = json.Unmarshal(data, &varSignatureRequestResponseDataValueRadio)
+	err = decodeModelJSON(data, &varSignatureRequestResponseDataValueRadio)
 
 	if err != nil {
 		return err
@@ -299,7 +314,7 @@ func (o *SignatureRequestResponseDataValueRadio) UnmarshalJSON(data []byte) (err
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "api_id")
 		delete(additionalProperties, "signature_id")
 		delete(additionalProperties, "name")

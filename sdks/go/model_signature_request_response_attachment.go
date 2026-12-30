@@ -32,8 +32,8 @@ type SignatureRequestResponseAttachment struct {
 	// Instructions for Signer.
 	Instructions NullableString `json:"instructions,omitempty"`
 	// Timestamp when attachment was uploaded by Signer.
-	UploadedAt           NullableInt32 `json:"uploaded_at,omitempty"`
-	AdditionalProperties map[string]interface{}
+	UploadedAt           NullableInt32          `json:"uploaded_at,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _SignatureRequestResponseAttachment SignatureRequestResponseAttachment
@@ -263,6 +263,21 @@ func (o SignatureRequestResponseAttachment) ToMap() (map[string]interface{}, err
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "id":
+			continue
+		case "signer":
+			continue
+		case "name":
+			continue
+		case "required":
+			continue
+		case "instructions":
+			continue
+		case "uploaded_at":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -282,7 +297,7 @@ func (o *SignatureRequestResponseAttachment) UnmarshalJSON(data []byte) (err err
 
 	allProperties := make(map[string]interface{})
 
-	err = json.Unmarshal(data, &allProperties)
+	err = decodeModelJSON(data, &allProperties)
 
 	if err != nil {
 		return err
@@ -296,7 +311,7 @@ func (o *SignatureRequestResponseAttachment) UnmarshalJSON(data []byte) (err err
 
 	varSignatureRequestResponseAttachment := _SignatureRequestResponseAttachment{}
 
-	err = json.Unmarshal(data, &varSignatureRequestResponseAttachment)
+	err = decodeModelJSON(data, &varSignatureRequestResponseAttachment)
 
 	if err != nil {
 		return err
@@ -306,7 +321,7 @@ func (o *SignatureRequestResponseAttachment) UnmarshalJSON(data []byte) (err err
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "id")
 		delete(additionalProperties, "signer")
 		delete(additionalProperties, "name")

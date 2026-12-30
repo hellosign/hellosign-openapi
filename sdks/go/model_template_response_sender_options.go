@@ -24,7 +24,7 @@ type TemplateResponseSenderOptions struct {
 	SignerExperienceControl *string `json:"signer_experience_control,omitempty"`
 	// Default settings for the signing experience. Each omitted setting inherits the saved template or draft setting where available. For a draft that combines templates, form view must be supported by all templates. If they support form view but have different defaults and you omit `form_view`, the signer starts with form view off and may turn it on. The response includes a warning.
 	SignerExperience     *SignatureRequestSignerExperience `json:"signer_experience,omitempty"`
-	AdditionalProperties map[string]interface{}
+	AdditionalProperties map[string]interface{}            `json:"-"`
 }
 
 type _TemplateResponseSenderOptions TemplateResponseSenderOptions
@@ -128,6 +128,13 @@ func (o TemplateResponseSenderOptions) ToMap() (map[string]interface{}, error) {
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "signer_experience_control":
+			continue
+		case "signer_experience":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -137,7 +144,7 @@ func (o TemplateResponseSenderOptions) ToMap() (map[string]interface{}, error) {
 func (o *TemplateResponseSenderOptions) UnmarshalJSON(data []byte) (err error) {
 	varTemplateResponseSenderOptions := _TemplateResponseSenderOptions{}
 
-	err = json.Unmarshal(data, &varTemplateResponseSenderOptions)
+	err = decodeModelJSON(data, &varTemplateResponseSenderOptions)
 
 	if err != nil {
 		return err
@@ -147,7 +154,7 @@ func (o *TemplateResponseSenderOptions) UnmarshalJSON(data []byte) (err error) {
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "signer_experience_control")
 		delete(additionalProperties, "signer_experience")
 		o.AdditionalProperties = additionalProperties

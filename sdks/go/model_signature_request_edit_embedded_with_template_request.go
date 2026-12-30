@@ -50,8 +50,8 @@ type SignatureRequestEditEmbeddedWithTemplateRequest struct {
 	// The title you want to assign to the SignatureRequest.
 	Title *string `json:"title,omitempty"`
 	// Controls whether [auto fill fields](https://faq.hellosign.com/hc/en-us/articles/360051467511-Auto-Fill-Fields) can automatically populate a signer's information during signing.  **NOTE:** Keep your signer's information safe by ensuring that the _signer on your signature request is the intended party_ before using this feature.
-	PopulateAutoFillFields *bool `json:"populate_auto_fill_fields,omitempty"`
-	AdditionalProperties   map[string]interface{}
+	PopulateAutoFillFields *bool                  `json:"populate_auto_fill_fields,omitempty"`
+	AdditionalProperties   map[string]interface{} `json:"-"`
 }
 
 type _SignatureRequestEditEmbeddedWithTemplateRequest SignatureRequestEditEmbeddedWithTemplateRequest
@@ -595,6 +595,39 @@ func (o SignatureRequestEditEmbeddedWithTemplateRequest) ToMap() (map[string]int
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "template_ids":
+			continue
+		case "allow_decline":
+			continue
+		case "ccs":
+			continue
+		case "client_id":
+			continue
+		case "custom_fields":
+			continue
+		case "files":
+			continue
+		case "file_urls":
+			continue
+		case "message":
+			continue
+		case "metadata":
+			continue
+		case "signers":
+			continue
+		case "signing_options":
+			continue
+		case "subject":
+			continue
+		case "test_mode":
+			continue
+		case "title":
+			continue
+		case "populate_auto_fill_fields":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -613,7 +646,7 @@ func (o *SignatureRequestEditEmbeddedWithTemplateRequest) UnmarshalJSON(data []b
 
 	allProperties := make(map[string]interface{})
 
-	err = json.Unmarshal(data, &allProperties)
+	err = decodeModelJSON(data, &allProperties)
 
 	if err != nil {
 		return err
@@ -627,7 +660,7 @@ func (o *SignatureRequestEditEmbeddedWithTemplateRequest) UnmarshalJSON(data []b
 
 	varSignatureRequestEditEmbeddedWithTemplateRequest := _SignatureRequestEditEmbeddedWithTemplateRequest{}
 
-	err = json.Unmarshal(data, &varSignatureRequestEditEmbeddedWithTemplateRequest)
+	err = decodeModelJSON(data, &varSignatureRequestEditEmbeddedWithTemplateRequest)
 
 	if err != nil {
 		return err
@@ -637,7 +670,7 @@ func (o *SignatureRequestEditEmbeddedWithTemplateRequest) UnmarshalJSON(data []b
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "template_ids")
 		delete(additionalProperties, "allow_decline")
 		delete(additionalProperties, "ccs")

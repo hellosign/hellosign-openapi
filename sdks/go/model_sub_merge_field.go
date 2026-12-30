@@ -24,8 +24,8 @@ type SubMergeField struct {
 	// The name of the merge field. Must be unique.
 	Name string `json:"name"`
 	// The type of merge field.
-	Type                 string `json:"type"`
-	AdditionalProperties map[string]interface{}
+	Type                 string                 `json:"type"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _SubMergeField SubMergeField
@@ -111,6 +111,13 @@ func (o SubMergeField) ToMap() (map[string]interface{}, error) {
 	toSerialize["type"] = o.Type
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "name":
+			continue
+		case "type":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -128,7 +135,7 @@ func (o *SubMergeField) UnmarshalJSON(data []byte) (err error) {
 
 	allProperties := make(map[string]interface{})
 
-	err = json.Unmarshal(data, &allProperties)
+	err = decodeModelJSON(data, &allProperties)
 
 	if err != nil {
 		return err
@@ -142,7 +149,7 @@ func (o *SubMergeField) UnmarshalJSON(data []byte) (err error) {
 
 	varSubMergeField := _SubMergeField{}
 
-	err = json.Unmarshal(data, &varSubMergeField)
+	err = decodeModelJSON(data, &varSubMergeField)
 
 	if err != nil {
 		return err
@@ -152,7 +159,7 @@ func (o *SubMergeField) UnmarshalJSON(data []byte) (err error) {
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "name")
 		delete(additionalProperties, "type")
 		o.AdditionalProperties = additionalProperties

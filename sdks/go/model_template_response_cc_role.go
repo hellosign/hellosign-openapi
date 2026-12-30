@@ -21,8 +21,8 @@ var _ MappedNullable = &TemplateResponseCCRole{}
 // TemplateResponseCCRole struct for TemplateResponseCCRole
 type TemplateResponseCCRole struct {
 	// The name of the Role.
-	Name                 *string `json:"name,omitempty"`
-	AdditionalProperties map[string]interface{}
+	Name                 *string                `json:"name,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _TemplateResponseCCRole TemplateResponseCCRole
@@ -91,6 +91,11 @@ func (o TemplateResponseCCRole) ToMap() (map[string]interface{}, error) {
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "name":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -100,7 +105,7 @@ func (o TemplateResponseCCRole) ToMap() (map[string]interface{}, error) {
 func (o *TemplateResponseCCRole) UnmarshalJSON(data []byte) (err error) {
 	varTemplateResponseCCRole := _TemplateResponseCCRole{}
 
-	err = json.Unmarshal(data, &varTemplateResponseCCRole)
+	err = decodeModelJSON(data, &varTemplateResponseCCRole)
 
 	if err != nil {
 		return err
@@ -110,7 +115,7 @@ func (o *TemplateResponseCCRole) UnmarshalJSON(data []byte) (err error) {
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "name")
 		o.AdditionalProperties = additionalProperties
 	}

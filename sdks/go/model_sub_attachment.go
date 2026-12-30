@@ -28,8 +28,8 @@ type SubAttachment struct {
 	// Determines if the attachment must be uploaded.
 	Required *bool `json:"required,omitempty"`
 	// The signer's index in the `signers` parameter (0-based indexing).  **NOTE:** Only one signer can be assigned per attachment.
-	SignerIndex          int32 `json:"signer_index"`
-	AdditionalProperties map[string]interface{}
+	SignerIndex          int32                  `json:"signer_index"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _SubAttachment SubAttachment
@@ -189,6 +189,17 @@ func (o SubAttachment) ToMap() (map[string]interface{}, error) {
 	toSerialize["signer_index"] = o.SignerIndex
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "instructions":
+			continue
+		case "name":
+			continue
+		case "required":
+			continue
+		case "signer_index":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -206,7 +217,7 @@ func (o *SubAttachment) UnmarshalJSON(data []byte) (err error) {
 
 	allProperties := make(map[string]interface{})
 
-	err = json.Unmarshal(data, &allProperties)
+	err = decodeModelJSON(data, &allProperties)
 
 	if err != nil {
 		return err
@@ -220,7 +231,7 @@ func (o *SubAttachment) UnmarshalJSON(data []byte) (err error) {
 
 	varSubAttachment := _SubAttachment{}
 
-	err = json.Unmarshal(data, &varSubAttachment)
+	err = decodeModelJSON(data, &varSubAttachment)
 
 	if err != nil {
 		return err
@@ -230,7 +241,7 @@ func (o *SubAttachment) UnmarshalJSON(data []byte) (err error) {
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "instructions")
 		delete(additionalProperties, "name")
 		delete(additionalProperties, "required")

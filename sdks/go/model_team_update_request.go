@@ -21,8 +21,8 @@ var _ MappedNullable = &TeamUpdateRequest{}
 // TeamUpdateRequest struct for TeamUpdateRequest
 type TeamUpdateRequest struct {
 	// The name of your Team.
-	Name                 *string `json:"name,omitempty"`
-	AdditionalProperties map[string]interface{}
+	Name                 *string                `json:"name,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _TeamUpdateRequest TeamUpdateRequest
@@ -91,6 +91,11 @@ func (o TeamUpdateRequest) ToMap() (map[string]interface{}, error) {
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "name":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -100,7 +105,7 @@ func (o TeamUpdateRequest) ToMap() (map[string]interface{}, error) {
 func (o *TeamUpdateRequest) UnmarshalJSON(data []byte) (err error) {
 	varTeamUpdateRequest := _TeamUpdateRequest{}
 
-	err = json.Unmarshal(data, &varTeamUpdateRequest)
+	err = decodeModelJSON(data, &varTeamUpdateRequest)
 
 	if err != nil {
 		return err
@@ -110,7 +115,7 @@ func (o *TeamUpdateRequest) UnmarshalJSON(data []byte) (err error) {
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "name")
 		o.AdditionalProperties = additionalProperties
 	}

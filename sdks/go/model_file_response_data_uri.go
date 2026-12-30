@@ -22,8 +22,8 @@ var _ MappedNullable = &FileResponseDataUri{}
 // FileResponseDataUri struct for FileResponseDataUri
 type FileResponseDataUri struct {
 	// File as base64 encoded string.
-	DataUri              string `json:"data_uri"`
-	AdditionalProperties map[string]interface{}
+	DataUri              string                 `json:"data_uri"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _FileResponseDataUri FileResponseDataUri
@@ -83,6 +83,11 @@ func (o FileResponseDataUri) ToMap() (map[string]interface{}, error) {
 	toSerialize["data_uri"] = o.DataUri
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "data_uri":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -99,7 +104,7 @@ func (o *FileResponseDataUri) UnmarshalJSON(data []byte) (err error) {
 
 	allProperties := make(map[string]interface{})
 
-	err = json.Unmarshal(data, &allProperties)
+	err = decodeModelJSON(data, &allProperties)
 
 	if err != nil {
 		return err
@@ -113,7 +118,7 @@ func (o *FileResponseDataUri) UnmarshalJSON(data []byte) (err error) {
 
 	varFileResponseDataUri := _FileResponseDataUri{}
 
-	err = json.Unmarshal(data, &varFileResponseDataUri)
+	err = decodeModelJSON(data, &varFileResponseDataUri)
 
 	if err != nil {
 		return err
@@ -123,7 +128,7 @@ func (o *FileResponseDataUri) UnmarshalJSON(data []byte) (err error) {
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "data_uri")
 		o.AdditionalProperties = additionalProperties
 	}

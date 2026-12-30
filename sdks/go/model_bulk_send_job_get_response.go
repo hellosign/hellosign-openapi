@@ -26,8 +26,8 @@ type BulkSendJobGetResponse struct {
 	// Contains information about the Signature Requests sent in bulk.
 	SignatureRequests []BulkSendJobGetResponseSignatureRequests `json:"signature_requests"`
 	// A list of warnings.
-	Warnings             []WarningResponse `json:"warnings,omitempty"`
-	AdditionalProperties map[string]interface{}
+	Warnings             []WarningResponse      `json:"warnings,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _BulkSendJobGetResponse BulkSendJobGetResponse
@@ -174,6 +174,17 @@ func (o BulkSendJobGetResponse) ToMap() (map[string]interface{}, error) {
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "bulk_send_job":
+			continue
+		case "list_info":
+			continue
+		case "signature_requests":
+			continue
+		case "warnings":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -192,7 +203,7 @@ func (o *BulkSendJobGetResponse) UnmarshalJSON(data []byte) (err error) {
 
 	allProperties := make(map[string]interface{})
 
-	err = json.Unmarshal(data, &allProperties)
+	err = decodeModelJSON(data, &allProperties)
 
 	if err != nil {
 		return err
@@ -206,7 +217,7 @@ func (o *BulkSendJobGetResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varBulkSendJobGetResponse := _BulkSendJobGetResponse{}
 
-	err = json.Unmarshal(data, &varBulkSendJobGetResponse)
+	err = decodeModelJSON(data, &varBulkSendJobGetResponse)
 
 	if err != nil {
 		return err
@@ -216,7 +227,7 @@ func (o *BulkSendJobGetResponse) UnmarshalJSON(data []byte) (err error) {
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "bulk_send_job")
 		delete(additionalProperties, "list_info")
 		delete(additionalProperties, "signature_requests")

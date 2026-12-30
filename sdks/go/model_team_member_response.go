@@ -25,8 +25,8 @@ type TeamMemberResponse struct {
 	// Email address of the team member.
 	EmailAddress *string `json:"email_address,omitempty"`
 	// The specific role a member has on the team.
-	Role                 *string `json:"role,omitempty"`
-	AdditionalProperties map[string]interface{}
+	Role                 *string                `json:"role,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _TeamMemberResponse TeamMemberResponse
@@ -165,6 +165,15 @@ func (o TeamMemberResponse) ToMap() (map[string]interface{}, error) {
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "account_id":
+			continue
+		case "email_address":
+			continue
+		case "role":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -174,7 +183,7 @@ func (o TeamMemberResponse) ToMap() (map[string]interface{}, error) {
 func (o *TeamMemberResponse) UnmarshalJSON(data []byte) (err error) {
 	varTeamMemberResponse := _TeamMemberResponse{}
 
-	err = json.Unmarshal(data, &varTeamMemberResponse)
+	err = decodeModelJSON(data, &varTeamMemberResponse)
 
 	if err != nil {
 		return err
@@ -184,7 +193,7 @@ func (o *TeamMemberResponse) UnmarshalJSON(data []byte) (err error) {
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "account_id")
 		delete(additionalProperties, "email_address")
 		delete(additionalProperties, "role")

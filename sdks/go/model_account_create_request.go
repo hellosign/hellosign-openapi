@@ -28,8 +28,8 @@ type AccountCreateRequest struct {
 	// The email address which will be associated with the new Account.
 	EmailAddress string `json:"email_address"`
 	// The locale used in this Account. Check out the list of [supported locales](/api/reference/constants/#supported-locales) to learn more about the possible values.
-	Locale               *string `json:"locale,omitempty"`
-	AdditionalProperties map[string]interface{}
+	Locale               *string                `json:"locale,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _AccountCreateRequest AccountCreateRequest
@@ -194,6 +194,17 @@ func (o AccountCreateRequest) ToMap() (map[string]interface{}, error) {
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "client_id":
+			continue
+		case "client_secret":
+			continue
+		case "email_address":
+			continue
+		case "locale":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -210,7 +221,7 @@ func (o *AccountCreateRequest) UnmarshalJSON(data []byte) (err error) {
 
 	allProperties := make(map[string]interface{})
 
-	err = json.Unmarshal(data, &allProperties)
+	err = decodeModelJSON(data, &allProperties)
 
 	if err != nil {
 		return err
@@ -224,7 +235,7 @@ func (o *AccountCreateRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varAccountCreateRequest := _AccountCreateRequest{}
 
-	err = json.Unmarshal(data, &varAccountCreateRequest)
+	err = decodeModelJSON(data, &varAccountCreateRequest)
 
 	if err != nil {
 		return err
@@ -234,7 +245,7 @@ func (o *AccountCreateRequest) UnmarshalJSON(data []byte) (err error) {
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "client_id")
 		delete(additionalProperties, "client_secret")
 		delete(additionalProperties, "email_address")

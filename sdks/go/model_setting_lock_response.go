@@ -21,9 +21,9 @@ var _ MappedNullable = &SettingLockResponse{}
 
 // SettingLockResponse struct for SettingLockResponse
 type SettingLockResponse struct {
-	Mode                 TeamSettingLock `json:"mode"`
-	Source               string          `json:"source"`
-	AdditionalProperties map[string]interface{}
+	Mode                 TeamSettingLock        `json:"mode"`
+	Source               string                 `json:"source"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _SettingLockResponse SettingLockResponse
@@ -109,6 +109,13 @@ func (o SettingLockResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize["source"] = o.Source
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "mode":
+			continue
+		case "source":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -126,7 +133,7 @@ func (o *SettingLockResponse) UnmarshalJSON(data []byte) (err error) {
 
 	allProperties := make(map[string]interface{})
 
-	err = json.Unmarshal(data, &allProperties)
+	err = decodeModelJSON(data, &allProperties)
 
 	if err != nil {
 		return err
@@ -140,7 +147,7 @@ func (o *SettingLockResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varSettingLockResponse := _SettingLockResponse{}
 
-	err = json.Unmarshal(data, &varSettingLockResponse)
+	err = decodeModelJSON(data, &varSettingLockResponse)
 
 	if err != nil {
 		return err
@@ -150,7 +157,7 @@ func (o *SettingLockResponse) UnmarshalJSON(data []byte) (err error) {
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "mode")
 		delete(additionalProperties, "source")
 		o.AdditionalProperties = additionalProperties

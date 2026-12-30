@@ -25,8 +25,8 @@ type AccountUpdateRequest struct {
 	// The URL that Dropbox Sign should POST events to.
 	CallbackUrl *string `json:"callback_url,omitempty"`
 	// The locale used in this Account. Check out the list of [supported locales](/api/reference/constants/#supported-locales) to learn more about the possible values.
-	Locale               *string `json:"locale,omitempty"`
-	AdditionalProperties map[string]interface{}
+	Locale               *string                `json:"locale,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _AccountUpdateRequest AccountUpdateRequest
@@ -176,6 +176,15 @@ func (o AccountUpdateRequest) ToMap() (map[string]interface{}, error) {
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "account_id":
+			continue
+		case "callback_url":
+			continue
+		case "locale":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -185,7 +194,7 @@ func (o AccountUpdateRequest) ToMap() (map[string]interface{}, error) {
 func (o *AccountUpdateRequest) UnmarshalJSON(data []byte) (err error) {
 	varAccountUpdateRequest := _AccountUpdateRequest{}
 
-	err = json.Unmarshal(data, &varAccountUpdateRequest)
+	err = decodeModelJSON(data, &varAccountUpdateRequest)
 
 	if err != nil {
 		return err
@@ -195,7 +204,7 @@ func (o *AccountUpdateRequest) UnmarshalJSON(data []byte) (err error) {
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "account_id")
 		delete(additionalProperties, "callback_url")
 		delete(additionalProperties, "locale")

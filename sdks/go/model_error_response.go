@@ -21,8 +21,8 @@ var _ MappedNullable = &ErrorResponse{}
 
 // ErrorResponse struct for ErrorResponse
 type ErrorResponse struct {
-	Error                ErrorResponseError `json:"error"`
-	AdditionalProperties map[string]interface{}
+	Error                ErrorResponseError     `json:"error"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _ErrorResponse ErrorResponse
@@ -82,6 +82,11 @@ func (o ErrorResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize["error"] = o.Error
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "error":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -98,7 +103,7 @@ func (o *ErrorResponse) UnmarshalJSON(data []byte) (err error) {
 
 	allProperties := make(map[string]interface{})
 
-	err = json.Unmarshal(data, &allProperties)
+	err = decodeModelJSON(data, &allProperties)
 
 	if err != nil {
 		return err
@@ -112,7 +117,7 @@ func (o *ErrorResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varErrorResponse := _ErrorResponse{}
 
-	err = json.Unmarshal(data, &varErrorResponse)
+	err = decodeModelJSON(data, &varErrorResponse)
 
 	if err != nil {
 		return err
@@ -122,7 +127,7 @@ func (o *ErrorResponse) UnmarshalJSON(data []byte) (err error) {
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "error")
 		o.AdditionalProperties = additionalProperties
 	}

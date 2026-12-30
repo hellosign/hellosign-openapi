@@ -22,8 +22,8 @@ var _ MappedNullable = &FaxLineDeleteRequest{}
 // FaxLineDeleteRequest struct for FaxLineDeleteRequest
 type FaxLineDeleteRequest struct {
 	// The Fax Line number
-	Number               string `json:"number"`
-	AdditionalProperties map[string]interface{}
+	Number               string                 `json:"number"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _FaxLineDeleteRequest FaxLineDeleteRequest
@@ -83,6 +83,11 @@ func (o FaxLineDeleteRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize["number"] = o.Number
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "number":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -99,7 +104,7 @@ func (o *FaxLineDeleteRequest) UnmarshalJSON(data []byte) (err error) {
 
 	allProperties := make(map[string]interface{})
 
-	err = json.Unmarshal(data, &allProperties)
+	err = decodeModelJSON(data, &allProperties)
 
 	if err != nil {
 		return err
@@ -113,7 +118,7 @@ func (o *FaxLineDeleteRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varFaxLineDeleteRequest := _FaxLineDeleteRequest{}
 
-	err = json.Unmarshal(data, &varFaxLineDeleteRequest)
+	err = decodeModelJSON(data, &varFaxLineDeleteRequest)
 
 	if err != nil {
 		return err
@@ -123,7 +128,7 @@ func (o *FaxLineDeleteRequest) UnmarshalJSON(data []byte) (err error) {
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "number")
 		o.AdditionalProperties = additionalProperties
 	}

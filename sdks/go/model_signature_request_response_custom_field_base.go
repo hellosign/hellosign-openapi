@@ -35,6 +35,7 @@ func (v SignatureRequestResponseCustomFieldCheckbox) AsBase() SignatureRequestRe
 }
 
 // GetActualInstance returns the concrete field pointer for a type switch.
+// Future response variants are preserved as json.RawMessage.
 func (v SignatureRequestResponseCustomFieldBase) GetActualInstance() any { return v.value }
 
 func (v SignatureRequestResponseCustomFieldBase) MarshalJSON() ([]byte, error) {
@@ -58,6 +59,10 @@ func (v *SignatureRequestResponseCustomFieldBase) UnmarshalJSON(data []byte) err
 	case "checkbox":
 		value = new(SignatureRequestResponseCustomFieldCheckbox)
 	default:
+		if tag.Type != "" {
+			v.value = append(json.RawMessage(nil), data...)
+			return nil
+		}
 		return fmt.Errorf("unknown SignatureRequestResponseCustomFieldBase type %q", tag.Type)
 	}
 	if err := json.Unmarshal(data, value); err != nil {

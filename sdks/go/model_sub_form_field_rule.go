@@ -29,7 +29,7 @@ type SubFormFieldRule struct {
 	Triggers []SubFormFieldRuleTrigger `json:"triggers"`
 	// An array of action definitions, the \"then that\" part of \"if this, **then that**\". Any number of actions may be attached to a single rule.
 	Actions              []SubFormFieldRuleAction `json:"actions"`
-	AdditionalProperties map[string]interface{}
+	AdditionalProperties map[string]interface{}   `json:"-"`
 }
 
 type _SubFormFieldRule SubFormFieldRule
@@ -169,6 +169,17 @@ func (o SubFormFieldRule) ToMap() (map[string]interface{}, error) {
 	toSerialize["actions"] = o.Actions
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "id":
+			continue
+		case "trigger_operator":
+			continue
+		case "triggers":
+			continue
+		case "actions":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -188,7 +199,7 @@ func (o *SubFormFieldRule) UnmarshalJSON(data []byte) (err error) {
 
 	allProperties := make(map[string]interface{})
 
-	err = json.Unmarshal(data, &allProperties)
+	err = decodeModelJSON(data, &allProperties)
 
 	if err != nil {
 		return err
@@ -202,7 +213,7 @@ func (o *SubFormFieldRule) UnmarshalJSON(data []byte) (err error) {
 
 	varSubFormFieldRule := _SubFormFieldRule{}
 
-	err = json.Unmarshal(data, &varSubFormFieldRule)
+	err = decodeModelJSON(data, &varSubFormFieldRule)
 
 	if err != nil {
 		return err
@@ -212,7 +223,7 @@ func (o *SubFormFieldRule) UnmarshalJSON(data []byte) (err error) {
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "id")
 		delete(additionalProperties, "trigger_operator")
 		delete(additionalProperties, "triggers")

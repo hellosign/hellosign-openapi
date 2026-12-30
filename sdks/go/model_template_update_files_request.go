@@ -32,8 +32,8 @@ type TemplateUpdateFilesRequest struct {
 	// The new default template email subject.
 	Subject *string `json:"subject,omitempty"`
 	// Whether this is a test, the signature request created from this draft will not be legally binding if set to `true`. Defaults to `false`.
-	TestMode             *bool `json:"test_mode,omitempty"`
-	AdditionalProperties map[string]interface{}
+	TestMode             *bool                  `json:"test_mode,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _TemplateUpdateFilesRequest TemplateUpdateFilesRequest
@@ -281,6 +281,21 @@ func (o TemplateUpdateFilesRequest) ToMap() (map[string]interface{}, error) {
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "client_id":
+			continue
+		case "files":
+			continue
+		case "file_urls":
+			continue
+		case "message":
+			continue
+		case "subject":
+			continue
+		case "test_mode":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -290,7 +305,7 @@ func (o TemplateUpdateFilesRequest) ToMap() (map[string]interface{}, error) {
 func (o *TemplateUpdateFilesRequest) UnmarshalJSON(data []byte) (err error) {
 	varTemplateUpdateFilesRequest := _TemplateUpdateFilesRequest{}
 
-	err = json.Unmarshal(data, &varTemplateUpdateFilesRequest)
+	err = decodeModelJSON(data, &varTemplateUpdateFilesRequest)
 
 	if err != nil {
 		return err
@@ -300,7 +315,7 @@ func (o *TemplateUpdateFilesRequest) UnmarshalJSON(data []byte) (err error) {
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "client_id")
 		delete(additionalProperties, "files")
 		delete(additionalProperties, "file_urls")

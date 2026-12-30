@@ -75,12 +75,19 @@ func (a *BulkSendJobAPIService) BulkSendJobGetExecute(r ApiBulkSendJobGetRequest
 		localVarReturnValue *BulkSendJobGetResponse
 	)
 
+	if r.ctx != nil && r.ctx.Err() != nil {
+		return localVarReturnValue, nil, r.ctx.Err()
+	}
+
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "BulkSendJobAPIService.BulkSendJobGet")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
 	localVarPath := localBasePath + "/bulk_send_job/{bulk_send_job_id}"
+	if !validPathID(r.bulkSendJobId) {
+		return localVarReturnValue, nil, reportError("invalid bulk_send_job_id path parameter")
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"bulk_send_job_id"+"}", url.PathEscape(parameterValueToString(r.bulkSendJobId, "bulkSendJobId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -118,7 +125,7 @@ func (a *BulkSendJobAPIService) BulkSendJobGetExecute(r ApiBulkSendJobGetRequest
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles, true)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
@@ -136,21 +143,7 @@ func (a *BulkSendJobAPIService) BulkSendJobGetExecute(r ApiBulkSendJobGetRequest
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		if localVarHTTPResponse.StatusCode >= 400 && localVarHTTPResponse.StatusCode < 500 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
+		return localVarReturnValue, localVarHTTPResponse, responseError(localVarHTTPResponse, localVarBody)
 	}
 
 	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
@@ -214,6 +207,10 @@ func (a *BulkSendJobAPIService) BulkSendJobListExecute(r ApiBulkSendJobListReque
 		localVarReturnValue *BulkSendJobListResponse
 	)
 
+	if r.ctx != nil && r.ctx.Err() != nil {
+		return localVarReturnValue, nil, r.ctx.Err()
+	}
+
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "BulkSendJobAPIService.BulkSendJobList")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
@@ -256,7 +253,7 @@ func (a *BulkSendJobAPIService) BulkSendJobListExecute(r ApiBulkSendJobListReque
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles, true)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
@@ -274,21 +271,7 @@ func (a *BulkSendJobAPIService) BulkSendJobListExecute(r ApiBulkSendJobListReque
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		if localVarHTTPResponse.StatusCode >= 400 && localVarHTTPResponse.StatusCode < 500 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
+		return localVarReturnValue, localVarHTTPResponse, responseError(localVarHTTPResponse, localVarBody)
 	}
 
 	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))

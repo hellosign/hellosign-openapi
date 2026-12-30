@@ -23,8 +23,8 @@ type EmbeddedSignUrlResponseEmbedded struct {
 	// A signature url that can be opened in an iFrame.
 	SignUrl *string `json:"sign_url,omitempty"`
 	// The specific time that the the `sign_url` link expires, in epoch.
-	ExpiresAt            *int32 `json:"expires_at,omitempty"`
-	AdditionalProperties map[string]interface{}
+	ExpiresAt            *int32                 `json:"expires_at,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _EmbeddedSignUrlResponseEmbedded EmbeddedSignUrlResponseEmbedded
@@ -128,6 +128,13 @@ func (o EmbeddedSignUrlResponseEmbedded) ToMap() (map[string]interface{}, error)
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "sign_url":
+			continue
+		case "expires_at":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -137,7 +144,7 @@ func (o EmbeddedSignUrlResponseEmbedded) ToMap() (map[string]interface{}, error)
 func (o *EmbeddedSignUrlResponseEmbedded) UnmarshalJSON(data []byte) (err error) {
 	varEmbeddedSignUrlResponseEmbedded := _EmbeddedSignUrlResponseEmbedded{}
 
-	err = json.Unmarshal(data, &varEmbeddedSignUrlResponseEmbedded)
+	err = decodeModelJSON(data, &varEmbeddedSignUrlResponseEmbedded)
 
 	if err != nil {
 		return err
@@ -147,7 +154,7 @@ func (o *EmbeddedSignUrlResponseEmbedded) UnmarshalJSON(data []byte) (err error)
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "sign_url")
 		delete(additionalProperties, "expires_at")
 		o.AdditionalProperties = additionalProperties

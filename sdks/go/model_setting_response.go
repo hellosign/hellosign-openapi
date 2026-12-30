@@ -22,13 +22,13 @@ var _ MappedNullable = &SettingResponse{}
 // SettingResponse struct for SettingResponse
 type SettingResponse struct {
 	// Current value of the setting. Null when the setting has no value.
-	Value                interface{}         `json:"value"`
-	IsInherited          bool                `json:"is_inherited"`
-	Source               string              `json:"source"`
-	Type                 string              `json:"type"`
-	Writable             bool                `json:"writable"`
-	Lock                 SettingLockResponse `json:"lock"`
-	AdditionalProperties map[string]interface{}
+	Value                interface{}            `json:"value"`
+	IsInherited          bool                   `json:"is_inherited"`
+	Source               string                 `json:"source"`
+	Type                 string                 `json:"type"`
+	Writable             bool                   `json:"writable"`
+	Lock                 SettingLockResponse    `json:"lock"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _SettingResponse SettingResponse
@@ -71,8 +71,11 @@ func (o *SettingResponse) GetValue() interface{} {
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *SettingResponse) GetValueOk() (*interface{}, bool) {
-	if o == nil || IsNil(o.Value) {
+	if o == nil {
 		return nil, false
+	}
+	if IsNil(o.Value) {
+		return nil, true
 	}
 	return &o.Value, true
 }
@@ -212,9 +215,7 @@ func (o SettingResponse) MarshalJSON() ([]byte, error) {
 
 func (o SettingResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if o.Value != nil {
-		toSerialize["value"] = o.Value
-	}
+	toSerialize["value"] = o.Value
 	toSerialize["is_inherited"] = o.IsInherited
 	toSerialize["source"] = o.Source
 	toSerialize["type"] = o.Type
@@ -222,6 +223,21 @@ func (o SettingResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize["lock"] = o.Lock
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "value":
+			continue
+		case "is_inherited":
+			continue
+		case "source":
+			continue
+		case "type":
+			continue
+		case "writable":
+			continue
+		case "lock":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -243,7 +259,7 @@ func (o *SettingResponse) UnmarshalJSON(data []byte) (err error) {
 
 	allProperties := make(map[string]interface{})
 
-	err = json.Unmarshal(data, &allProperties)
+	err = decodeModelJSON(data, &allProperties)
 
 	if err != nil {
 		return err
@@ -257,7 +273,7 @@ func (o *SettingResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varSettingResponse := _SettingResponse{}
 
-	err = json.Unmarshal(data, &varSettingResponse)
+	err = decodeModelJSON(data, &varSettingResponse)
 
 	if err != nil {
 		return err
@@ -267,7 +283,7 @@ func (o *SettingResponse) UnmarshalJSON(data []byte) (err error) {
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "value")
 		delete(additionalProperties, "is_inherited")
 		delete(additionalProperties, "source")

@@ -21,8 +21,8 @@ var _ MappedNullable = &SubOptions{}
 // SubOptions Additional options supported by API App.
 type SubOptions struct {
 	// Determines if signers can use \"Insert Everywhere\" when signing a document.
-	CanInsertEverywhere  *bool `json:"can_insert_everywhere,omitempty"`
-	AdditionalProperties map[string]interface{}
+	CanInsertEverywhere  *bool                  `json:"can_insert_everywhere,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _SubOptions SubOptions
@@ -95,6 +95,11 @@ func (o SubOptions) ToMap() (map[string]interface{}, error) {
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "can_insert_everywhere":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -104,7 +109,7 @@ func (o SubOptions) ToMap() (map[string]interface{}, error) {
 func (o *SubOptions) UnmarshalJSON(data []byte) (err error) {
 	varSubOptions := _SubOptions{}
 
-	err = json.Unmarshal(data, &varSubOptions)
+	err = decodeModelJSON(data, &varSubOptions)
 
 	if err != nil {
 		return err
@@ -114,7 +119,7 @@ func (o *SubOptions) UnmarshalJSON(data []byte) (err error) {
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "can_insert_everywhere")
 		o.AdditionalProperties = additionalProperties
 	}

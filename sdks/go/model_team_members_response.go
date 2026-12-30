@@ -22,10 +22,10 @@ var _ MappedNullable = &TeamMembersResponse{}
 // TeamMembersResponse struct for TeamMembersResponse
 type TeamMembersResponse struct {
 	// Contains a list of team members and their roles for a specific team.
-	TeamMembers          []TeamMemberResponse `json:"team_members"`
-	ListInfo             ListInfoResponse     `json:"list_info"`
-	Warnings             []WarningResponse    `json:"warnings,omitempty"`
-	AdditionalProperties map[string]interface{}
+	TeamMembers          []TeamMemberResponse   `json:"team_members"`
+	ListInfo             ListInfoResponse       `json:"list_info"`
+	Warnings             []WarningResponse      `json:"warnings,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _TeamMembersResponse TeamMembersResponse
@@ -146,6 +146,15 @@ func (o TeamMembersResponse) ToMap() (map[string]interface{}, error) {
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "team_members":
+			continue
+		case "list_info":
+			continue
+		case "warnings":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -163,7 +172,7 @@ func (o *TeamMembersResponse) UnmarshalJSON(data []byte) (err error) {
 
 	allProperties := make(map[string]interface{})
 
-	err = json.Unmarshal(data, &allProperties)
+	err = decodeModelJSON(data, &allProperties)
 
 	if err != nil {
 		return err
@@ -177,7 +186,7 @@ func (o *TeamMembersResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varTeamMembersResponse := _TeamMembersResponse{}
 
-	err = json.Unmarshal(data, &varTeamMembersResponse)
+	err = decodeModelJSON(data, &varTeamMembersResponse)
 
 	if err != nil {
 		return err
@@ -187,7 +196,7 @@ func (o *TeamMembersResponse) UnmarshalJSON(data []byte) (err error) {
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "team_members")
 		delete(additionalProperties, "list_info")
 		delete(additionalProperties, "warnings")

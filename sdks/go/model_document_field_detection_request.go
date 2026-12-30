@@ -29,8 +29,8 @@ type DocumentFieldDetectionRequest struct {
 	// The field detection method to use. Set to `annotations` to detect PDF form annotations or `text_tags` to detect Dropbox Sign text tags.
 	DetectionMode string `json:"detection_mode"`
 	// The zero-based page indexes to analyze. Accepts `all`, individual pages, inclusive ranges, or comma-separated combinations, such as `0-2,5,7-9`. Defaults to `all`.
-	PageRange            *string `json:"page_range,omitempty" validate:"regexp=^(?:all|\\d+(?:-\\d+)?(?:\\,\\d+(?:-\\d+)?)*)$"`
-	AdditionalProperties map[string]interface{}
+	PageRange            *string                `json:"page_range,omitempty" validate:"regexp=^(?:all|\\d+(?:-\\d+)?(?:\\,\\d+(?:-\\d+)?)*)$"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _DocumentFieldDetectionRequest DocumentFieldDetectionRequest
@@ -195,6 +195,17 @@ func (o DocumentFieldDetectionRequest) ToMap() (map[string]interface{}, error) {
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "file":
+			continue
+		case "file_url":
+			continue
+		case "detection_mode":
+			continue
+		case "page_range":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -211,7 +222,7 @@ func (o *DocumentFieldDetectionRequest) UnmarshalJSON(data []byte) (err error) {
 
 	allProperties := make(map[string]interface{})
 
-	err = json.Unmarshal(data, &allProperties)
+	err = decodeModelJSON(data, &allProperties)
 
 	if err != nil {
 		return err
@@ -225,7 +236,7 @@ func (o *DocumentFieldDetectionRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varDocumentFieldDetectionRequest := _DocumentFieldDetectionRequest{}
 
-	err = json.Unmarshal(data, &varDocumentFieldDetectionRequest)
+	err = decodeModelJSON(data, &varDocumentFieldDetectionRequest)
 
 	if err != nil {
 		return err
@@ -235,7 +246,7 @@ func (o *DocumentFieldDetectionRequest) UnmarshalJSON(data []byte) (err error) {
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "file")
 		delete(additionalProperties, "file_url")
 		delete(additionalProperties, "detection_mode")

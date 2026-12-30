@@ -28,7 +28,7 @@ type EventCallbackRequestEvent struct {
 	// Generated hash used to verify source of event data.
 	EventHash            string                             `json:"event_hash"`
 	EventMetadata        *EventCallbackRequestEventMetadata `json:"event_metadata,omitempty"`
-	AdditionalProperties map[string]interface{}
+	AdditionalProperties map[string]interface{}             `json:"-"`
 }
 
 type _EventCallbackRequestEvent EventCallbackRequestEvent
@@ -175,6 +175,17 @@ func (o EventCallbackRequestEvent) ToMap() (map[string]interface{}, error) {
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "event_time":
+			continue
+		case "event_type":
+			continue
+		case "event_hash":
+			continue
+		case "event_metadata":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -193,7 +204,7 @@ func (o *EventCallbackRequestEvent) UnmarshalJSON(data []byte) (err error) {
 
 	allProperties := make(map[string]interface{})
 
-	err = json.Unmarshal(data, &allProperties)
+	err = decodeModelJSON(data, &allProperties)
 
 	if err != nil {
 		return err
@@ -207,7 +218,7 @@ func (o *EventCallbackRequestEvent) UnmarshalJSON(data []byte) (err error) {
 
 	varEventCallbackRequestEvent := _EventCallbackRequestEvent{}
 
-	err = json.Unmarshal(data, &varEventCallbackRequestEvent)
+	err = decodeModelJSON(data, &varEventCallbackRequestEvent)
 
 	if err != nil {
 		return err
@@ -217,7 +228,7 @@ func (o *EventCallbackRequestEvent) UnmarshalJSON(data []byte) (err error) {
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "event_time")
 		delete(additionalProperties, "event_type")
 		delete(additionalProperties, "event_hash")

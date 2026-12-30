@@ -27,8 +27,8 @@ type EventCallbackRequestEventMetadata struct {
 	// App ID the event was reported for.
 	ReportedForAppId NullableString `json:"reported_for_app_id,omitempty"`
 	// Message about a declined or failed (due to error) signature flow.
-	EventMessage         NullableString `json:"event_message,omitempty"`
-	AdditionalProperties map[string]interface{}
+	EventMessage         NullableString         `json:"event_message,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _EventCallbackRequestEventMetadata EventCallbackRequestEventMetadata
@@ -246,6 +246,17 @@ func (o EventCallbackRequestEventMetadata) ToMap() (map[string]interface{}, erro
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "related_signature_id":
+			continue
+		case "reported_for_account_id":
+			continue
+		case "reported_for_app_id":
+			continue
+		case "event_message":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -255,7 +266,7 @@ func (o EventCallbackRequestEventMetadata) ToMap() (map[string]interface{}, erro
 func (o *EventCallbackRequestEventMetadata) UnmarshalJSON(data []byte) (err error) {
 	varEventCallbackRequestEventMetadata := _EventCallbackRequestEventMetadata{}
 
-	err = json.Unmarshal(data, &varEventCallbackRequestEventMetadata)
+	err = decodeModelJSON(data, &varEventCallbackRequestEventMetadata)
 
 	if err != nil {
 		return err
@@ -265,7 +276,7 @@ func (o *EventCallbackRequestEventMetadata) UnmarshalJSON(data []byte) (err erro
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "related_signature_id")
 		delete(additionalProperties, "reported_for_account_id")
 		delete(additionalProperties, "reported_for_app_id")

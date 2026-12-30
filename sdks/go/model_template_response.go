@@ -56,7 +56,10 @@ type TemplateResponse struct {
 	Attachments []SignatureRequestResponseAttachment `json:"attachments,omitempty"`
 	// Controls which signer experience settings the sender can change and sets defaults for the signing experience. Omitted values inherit saved settings where available.
 	SenderOptions        *TemplateResponseSenderOptions `json:"sender_options,omitempty"`
-	AdditionalProperties map[string]interface{}
+	AdditionalProperties map[string]interface{}         `json:"-"`
+	nullMetadata         bool
+	nullCustomFields     bool
+	nullNamedFormFields  bool
 }
 
 type _TemplateResponse TemplateResponse
@@ -357,6 +360,9 @@ func (o *TemplateResponse) GetMetadata() map[string]interface{} {
 // GetMetadataOk returns a tuple with the Metadata field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *TemplateResponse) GetMetadataOk() (map[string]interface{}, bool) {
+	if o != nil && o.nullMetadata && IsNil(o.Metadata) {
+		return nil, true
+	}
 	if o == nil || IsNil(o.Metadata) {
 		return map[string]interface{}{}, false
 	}
@@ -365,6 +371,9 @@ func (o *TemplateResponse) GetMetadataOk() (map[string]interface{}, bool) {
 
 // HasMetadata returns a boolean if a field has been set.
 func (o *TemplateResponse) HasMetadata() bool {
+	if o != nil && o.nullMetadata {
+		return true
+	}
 	if o != nil && !IsNil(o.Metadata) {
 		return true
 	}
@@ -374,6 +383,7 @@ func (o *TemplateResponse) HasMetadata() bool {
 
 // SetMetadata gets a reference to the given map[string]interface{} and assigns it to the Metadata field.
 func (o *TemplateResponse) SetMetadata(v map[string]interface{}) {
+	o.nullMetadata = v == nil
 	o.Metadata = v
 }
 
@@ -488,6 +498,9 @@ func (o *TemplateResponse) GetCustomFields() []TemplateResponseDocumentCustomFie
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
 // Deprecated
 func (o *TemplateResponse) GetCustomFieldsOk() ([]TemplateResponseDocumentCustomFieldBase, bool) {
+	if o != nil && o.nullCustomFields && IsNil(o.CustomFields) {
+		return nil, true
+	}
 	if o == nil || IsNil(o.CustomFields) {
 		return nil, false
 	}
@@ -496,6 +509,9 @@ func (o *TemplateResponse) GetCustomFieldsOk() ([]TemplateResponseDocumentCustom
 
 // HasCustomFields returns a boolean if a field has been set.
 func (o *TemplateResponse) HasCustomFields() bool {
+	if o != nil && o.nullCustomFields {
+		return true
+	}
 	if o != nil && !IsNil(o.CustomFields) {
 		return true
 	}
@@ -506,6 +522,7 @@ func (o *TemplateResponse) HasCustomFields() bool {
 // SetCustomFields gets a reference to the given []TemplateResponseDocumentCustomFieldBase and assigns it to the CustomFields field.
 // Deprecated
 func (o *TemplateResponse) SetCustomFields(v []TemplateResponseDocumentCustomFieldBase) {
+	o.nullCustomFields = v == nil
 	o.CustomFields = v
 }
 
@@ -524,6 +541,9 @@ func (o *TemplateResponse) GetNamedFormFields() []TemplateResponseDocumentFormFi
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
 // Deprecated
 func (o *TemplateResponse) GetNamedFormFieldsOk() ([]TemplateResponseDocumentFormFieldBase, bool) {
+	if o != nil && o.nullNamedFormFields && IsNil(o.NamedFormFields) {
+		return nil, true
+	}
 	if o == nil || IsNil(o.NamedFormFields) {
 		return nil, false
 	}
@@ -532,6 +552,9 @@ func (o *TemplateResponse) GetNamedFormFieldsOk() ([]TemplateResponseDocumentFor
 
 // HasNamedFormFields returns a boolean if a field has been set.
 func (o *TemplateResponse) HasNamedFormFields() bool {
+	if o != nil && o.nullNamedFormFields {
+		return true
+	}
 	if o != nil && !IsNil(o.NamedFormFields) {
 		return true
 	}
@@ -542,6 +565,7 @@ func (o *TemplateResponse) HasNamedFormFields() bool {
 // SetNamedFormFields gets a reference to the given []TemplateResponseDocumentFormFieldBase and assigns it to the NamedFormFields field.
 // Deprecated
 func (o *TemplateResponse) SetNamedFormFields(v []TemplateResponseDocumentFormFieldBase) {
+	o.nullNamedFormFields = v == nil
 	o.NamedFormFields = v
 }
 
@@ -675,6 +699,9 @@ func (o TemplateResponse) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.IsLocked) {
 		toSerialize["is_locked"] = o.IsLocked
 	}
+	if o.nullMetadata {
+		toSerialize["metadata"] = nil
+	}
 	if !IsNil(o.Metadata) {
 		toSerialize["metadata"] = o.Metadata
 	}
@@ -687,8 +714,14 @@ func (o TemplateResponse) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Documents) {
 		toSerialize["documents"] = o.Documents
 	}
+	if o.nullCustomFields {
+		toSerialize["custom_fields"] = nil
+	}
 	if o.CustomFields != nil {
 		toSerialize["custom_fields"] = o.CustomFields
+	}
+	if o.nullNamedFormFields {
+		toSerialize["named_form_fields"] = nil
 	}
 	if o.NamedFormFields != nil {
 		toSerialize["named_form_fields"] = o.NamedFormFields
@@ -704,6 +737,43 @@ func (o TemplateResponse) ToMap() (map[string]interface{}, error) {
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "template_id":
+			continue
+		case "title":
+			continue
+		case "message":
+			continue
+		case "updated_at":
+			continue
+		case "is_embedded":
+			continue
+		case "is_creator":
+			continue
+		case "can_edit":
+			continue
+		case "is_locked":
+			continue
+		case "metadata":
+			continue
+		case "signer_roles":
+			continue
+		case "cc_roles":
+			continue
+		case "documents":
+			continue
+		case "custom_fields":
+			continue
+		case "named_form_fields":
+			continue
+		case "accounts":
+			continue
+		case "attachments":
+			continue
+		case "sender_options":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -713,7 +783,7 @@ func (o TemplateResponse) ToMap() (map[string]interface{}, error) {
 func (o *TemplateResponse) UnmarshalJSON(data []byte) (err error) {
 	varTemplateResponse := _TemplateResponse{}
 
-	err = json.Unmarshal(data, &varTemplateResponse)
+	err = decodeModelJSON(data, &varTemplateResponse)
 
 	if err != nil {
 		return err
@@ -723,7 +793,7 @@ func (o *TemplateResponse) UnmarshalJSON(data []byte) (err error) {
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "template_id")
 		delete(additionalProperties, "title")
 		delete(additionalProperties, "message")
@@ -732,11 +802,20 @@ func (o *TemplateResponse) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "is_creator")
 		delete(additionalProperties, "can_edit")
 		delete(additionalProperties, "is_locked")
+		if value, present := additionalProperties["metadata"]; present && value == nil {
+			o.nullMetadata = true
+		}
 		delete(additionalProperties, "metadata")
 		delete(additionalProperties, "signer_roles")
 		delete(additionalProperties, "cc_roles")
 		delete(additionalProperties, "documents")
+		if value, present := additionalProperties["custom_fields"]; present && value == nil {
+			o.nullCustomFields = true
+		}
 		delete(additionalProperties, "custom_fields")
+		if value, present := additionalProperties["named_form_fields"]; present && value == nil {
+			o.nullNamedFormFields = true
+		}
 		delete(additionalProperties, "named_form_fields")
 		delete(additionalProperties, "accounts")
 		delete(additionalProperties, "attachments")

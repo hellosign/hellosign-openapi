@@ -23,8 +23,8 @@ type ApiAppResponseOwnerAccount struct {
 	// The owner account's ID
 	AccountId *string `json:"account_id,omitempty"`
 	// The owner account's email address
-	EmailAddress         *string `json:"email_address,omitempty"`
-	AdditionalProperties map[string]interface{}
+	EmailAddress         *string                `json:"email_address,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _ApiAppResponseOwnerAccount ApiAppResponseOwnerAccount
@@ -128,6 +128,13 @@ func (o ApiAppResponseOwnerAccount) ToMap() (map[string]interface{}, error) {
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "account_id":
+			continue
+		case "email_address":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -137,7 +144,7 @@ func (o ApiAppResponseOwnerAccount) ToMap() (map[string]interface{}, error) {
 func (o *ApiAppResponseOwnerAccount) UnmarshalJSON(data []byte) (err error) {
 	varApiAppResponseOwnerAccount := _ApiAppResponseOwnerAccount{}
 
-	err = json.Unmarshal(data, &varApiAppResponseOwnerAccount)
+	err = decodeModelJSON(data, &varApiAppResponseOwnerAccount)
 
 	if err != nil {
 		return err
@@ -147,7 +154,7 @@ func (o *ApiAppResponseOwnerAccount) UnmarshalJSON(data []byte) (err error) {
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "account_id")
 		delete(additionalProperties, "email_address")
 		o.AdditionalProperties = additionalProperties

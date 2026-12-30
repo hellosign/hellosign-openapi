@@ -12,7 +12,6 @@ Contact: apisupport@hellosign.com
 package dropboxsign
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -73,7 +72,8 @@ type AccountSettingsResponseSettings struct {
 	// Whether to notify the account when it signs and sends a document.
 	ShouldSendOutboundConfEmails SettingResponse `json:"should_send_outbound_conf_emails"`
 	// Whether to notify the account when someone signs a document sent by its team through a template link.
-	TemplateLinkSignatureEmailsEnabled SettingResponse `json:"template_link_signature_emails_enabled"`
+	TemplateLinkSignatureEmailsEnabled SettingResponse        `json:"template_link_signature_emails_enabled"`
+	AdditionalProperties               map[string]interface{} `json:"-"`
 }
 
 type _AccountSettingsResponseSettings AccountSettingsResponseSettings
@@ -781,6 +781,66 @@ func (o AccountSettingsResponseSettings) ToMap() (map[string]interface{}, error)
 	toSerialize["should_send_ordered_sr_email"] = o.ShouldSendOrderedSrEmail
 	toSerialize["should_send_outbound_conf_emails"] = o.ShouldSendOutboundConfEmails
 	toSerialize["template_link_signature_emails_enabled"] = o.TemplateLinkSignatureEmailsEnabled
+
+	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "company":
+			continue
+		case "custom_signing_redirect_enabled":
+			continue
+		case "custom_signing_redirect_url":
+			continue
+		case "custom_tagline":
+			continue
+		case "date_format":
+			continue
+		case "is_signature_reminders_enabled":
+			continue
+		case "request_email_from":
+			continue
+		case "request_email_signature":
+			continue
+		case "required_signature_types":
+			continue
+		case "should_enable_tamper_proof":
+			continue
+		case "should_include_distinct_pdfs":
+			continue
+		case "should_offer_signer_access_code":
+			continue
+		case "should_offer_signer_sms_authentication":
+			continue
+		case "should_remove_document_id":
+			continue
+		case "is_notify_on_sign_enabled":
+			continue
+		case "is_notify_on_view_enabled":
+			continue
+		case "should_autocomplete":
+			continue
+		case "should_include_requested_pdfs":
+			continue
+		case "should_include_requested_pdfs_for_others":
+			continue
+		case "should_include_sent_doc_pdfs":
+			continue
+		case "should_include_sent_doc_pdfs_for_others":
+			continue
+		case "should_send_daily_summary":
+			continue
+		case "should_send_embedded_signature_conf_emails":
+			continue
+		case "should_send_ordered_sr_email":
+			continue
+		case "should_send_outbound_conf_emails":
+			continue
+		case "template_link_signature_emails_enabled":
+			continue
+		}
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -819,7 +879,7 @@ func (o *AccountSettingsResponseSettings) UnmarshalJSON(data []byte) (err error)
 
 	allProperties := make(map[string]interface{})
 
-	err = json.Unmarshal(data, &allProperties)
+	err = decodeModelJSON(data, &allProperties)
 
 	if err != nil {
 		return err
@@ -833,15 +893,45 @@ func (o *AccountSettingsResponseSettings) UnmarshalJSON(data []byte) (err error)
 
 	varAccountSettingsResponseSettings := _AccountSettingsResponseSettings{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varAccountSettingsResponseSettings)
+	err = decodeModelJSON(data, &varAccountSettingsResponseSettings)
 
 	if err != nil {
 		return err
 	}
 
 	*o = AccountSettingsResponseSettings(varAccountSettingsResponseSettings)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "company")
+		delete(additionalProperties, "custom_signing_redirect_enabled")
+		delete(additionalProperties, "custom_signing_redirect_url")
+		delete(additionalProperties, "custom_tagline")
+		delete(additionalProperties, "date_format")
+		delete(additionalProperties, "is_signature_reminders_enabled")
+		delete(additionalProperties, "request_email_from")
+		delete(additionalProperties, "request_email_signature")
+		delete(additionalProperties, "required_signature_types")
+		delete(additionalProperties, "should_enable_tamper_proof")
+		delete(additionalProperties, "should_include_distinct_pdfs")
+		delete(additionalProperties, "should_offer_signer_access_code")
+		delete(additionalProperties, "should_offer_signer_sms_authentication")
+		delete(additionalProperties, "should_remove_document_id")
+		delete(additionalProperties, "is_notify_on_sign_enabled")
+		delete(additionalProperties, "is_notify_on_view_enabled")
+		delete(additionalProperties, "should_autocomplete")
+		delete(additionalProperties, "should_include_requested_pdfs")
+		delete(additionalProperties, "should_include_requested_pdfs_for_others")
+		delete(additionalProperties, "should_include_sent_doc_pdfs")
+		delete(additionalProperties, "should_include_sent_doc_pdfs_for_others")
+		delete(additionalProperties, "should_send_daily_summary")
+		delete(additionalProperties, "should_send_embedded_signature_conf_emails")
+		delete(additionalProperties, "should_send_ordered_sr_email")
+		delete(additionalProperties, "should_send_outbound_conf_emails")
+		delete(additionalProperties, "template_link_signature_emails_enabled")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

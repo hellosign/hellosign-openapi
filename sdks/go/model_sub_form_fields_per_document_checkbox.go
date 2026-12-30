@@ -46,8 +46,8 @@ type SubFormFieldsPerDocumentCheckbox struct {
 	// String referencing group defined in `form_field_groups` parameter.
 	Group *string `json:"group,omitempty"`
 	// `true` for checking the checkbox field by default, otherwise `false`.
-	IsChecked            bool `json:"is_checked"`
-	AdditionalProperties map[string]interface{}
+	IsChecked            bool                   `json:"is_checked"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _SubFormFieldsPerDocumentCheckbox SubFormFieldsPerDocumentCheckbox
@@ -459,6 +459,35 @@ func (o SubFormFieldsPerDocumentCheckbox) ToMap() (map[string]interface{}, error
 	toSerialize["is_checked"] = o.IsChecked
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "document_index":
+			continue
+		case "api_id":
+			continue
+		case "height":
+			continue
+		case "name":
+			continue
+		case "page":
+			continue
+		case "required":
+			continue
+		case "signer":
+			continue
+		case "type":
+			continue
+		case "width":
+			continue
+		case "x":
+			continue
+		case "y":
+			continue
+		case "group":
+			continue
+		case "is_checked":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -484,7 +513,7 @@ func (o *SubFormFieldsPerDocumentCheckbox) UnmarshalJSON(data []byte) (err error
 
 	allProperties := make(map[string]interface{})
 
-	err = json.Unmarshal(data, &allProperties)
+	err = decodeModelJSON(data, &allProperties)
 
 	if err != nil {
 		return err
@@ -498,7 +527,7 @@ func (o *SubFormFieldsPerDocumentCheckbox) UnmarshalJSON(data []byte) (err error
 
 	varSubFormFieldsPerDocumentCheckbox := _SubFormFieldsPerDocumentCheckbox{}
 
-	err = json.Unmarshal(data, &varSubFormFieldsPerDocumentCheckbox)
+	err = decodeModelJSON(data, &varSubFormFieldsPerDocumentCheckbox)
 
 	if err != nil {
 		return err
@@ -508,7 +537,7 @@ func (o *SubFormFieldsPerDocumentCheckbox) UnmarshalJSON(data []byte) (err error
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "document_index")
 		delete(additionalProperties, "api_id")
 		delete(additionalProperties, "height")

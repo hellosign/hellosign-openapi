@@ -66,6 +66,10 @@ func (a *ApiAppAPIService) ApiAppCreateExecute(r ApiApiAppCreateRequest) (*ApiAp
 		localVarReturnValue *ApiAppGetResponse
 	)
 
+	if r.ctx != nil && r.ctx.Err() != nil {
+		return localVarReturnValue, nil, r.ctx.Err()
+	}
+
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApiAppAPIService.ApiAppCreate")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
@@ -107,7 +111,7 @@ func (a *ApiAppAPIService) ApiAppCreateExecute(r ApiApiAppCreateRequest) (*ApiAp
 		localVarPostBody = nil
 		localVarHeaderParams["Content-Type"] = "multipart/form-data"
 	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles, true)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
@@ -125,21 +129,7 @@ func (a *ApiAppAPIService) ApiAppCreateExecute(r ApiApiAppCreateRequest) (*ApiAp
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		if localVarHTTPResponse.StatusCode >= 400 && localVarHTTPResponse.StatusCode < 500 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
+		return localVarReturnValue, localVarHTTPResponse, responseError(localVarHTTPResponse, localVarBody)
 	}
 
 	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
@@ -189,12 +179,19 @@ func (a *ApiAppAPIService) ApiAppDeleteExecute(r ApiApiAppDeleteRequest) (*http.
 		formFiles          []formFile
 	)
 
+	if r.ctx != nil && r.ctx.Err() != nil {
+		return nil, r.ctx.Err()
+	}
+
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApiAppAPIService.ApiAppDelete")
 	if err != nil {
 		return nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
 	localVarPath := localBasePath + "/api_app/{client_id}"
+	if !validPathID(r.clientId) {
+		return nil, reportError("invalid client_id path parameter")
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"client_id"+"}", url.PathEscape(parameterValueToString(r.clientId, "clientId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -218,7 +215,7 @@ func (a *ApiAppAPIService) ApiAppDeleteExecute(r ApiApiAppDeleteRequest) (*http.
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles, true)
 	if err != nil {
 		return nil, err
 	}
@@ -236,21 +233,7 @@ func (a *ApiAppAPIService) ApiAppDeleteExecute(r ApiApiAppDeleteRequest) (*http.
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		if localVarHTTPResponse.StatusCode >= 400 && localVarHTTPResponse.StatusCode < 500 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarHTTPResponse, newErr
-			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
-		}
-		return localVarHTTPResponse, newErr
+		return localVarHTTPResponse, responseError(localVarHTTPResponse, localVarBody)
 	}
 
 	return localVarHTTPResponse, nil
@@ -294,12 +277,19 @@ func (a *ApiAppAPIService) ApiAppGetExecute(r ApiApiAppGetRequest) (*ApiAppGetRe
 		localVarReturnValue *ApiAppGetResponse
 	)
 
+	if r.ctx != nil && r.ctx.Err() != nil {
+		return localVarReturnValue, nil, r.ctx.Err()
+	}
+
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApiAppAPIService.ApiAppGet")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
 	localVarPath := localBasePath + "/api_app/{client_id}"
+	if !validPathID(r.clientId) {
+		return localVarReturnValue, nil, reportError("invalid client_id path parameter")
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"client_id"+"}", url.PathEscape(parameterValueToString(r.clientId, "clientId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -323,7 +313,7 @@ func (a *ApiAppAPIService) ApiAppGetExecute(r ApiApiAppGetRequest) (*ApiAppGetRe
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles, true)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
@@ -341,21 +331,7 @@ func (a *ApiAppAPIService) ApiAppGetExecute(r ApiApiAppGetRequest) (*ApiAppGetRe
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		if localVarHTTPResponse.StatusCode >= 400 && localVarHTTPResponse.StatusCode < 500 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
+		return localVarReturnValue, localVarHTTPResponse, responseError(localVarHTTPResponse, localVarBody)
 	}
 
 	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
@@ -419,6 +395,10 @@ func (a *ApiAppAPIService) ApiAppListExecute(r ApiApiAppListRequest) (*ApiAppLis
 		localVarReturnValue *ApiAppListResponse
 	)
 
+	if r.ctx != nil && r.ctx.Err() != nil {
+		return localVarReturnValue, nil, r.ctx.Err()
+	}
+
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApiAppAPIService.ApiAppList")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
@@ -461,7 +441,7 @@ func (a *ApiAppAPIService) ApiAppListExecute(r ApiApiAppListRequest) (*ApiAppLis
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles, true)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
@@ -479,21 +459,7 @@ func (a *ApiAppAPIService) ApiAppListExecute(r ApiApiAppListRequest) (*ApiAppLis
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		if localVarHTTPResponse.StatusCode >= 400 && localVarHTTPResponse.StatusCode < 500 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
+		return localVarReturnValue, localVarHTTPResponse, responseError(localVarHTTPResponse, localVarBody)
 	}
 
 	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
@@ -554,12 +520,19 @@ func (a *ApiAppAPIService) ApiAppUpdateExecute(r ApiApiAppUpdateRequest) (*ApiAp
 		localVarReturnValue *ApiAppGetResponse
 	)
 
+	if r.ctx != nil && r.ctx.Err() != nil {
+		return localVarReturnValue, nil, r.ctx.Err()
+	}
+
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApiAppAPIService.ApiAppUpdate")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
 	localVarPath := localBasePath + "/api_app/{client_id}"
+	if !validPathID(r.clientId) {
+		return localVarReturnValue, nil, reportError("invalid client_id path parameter")
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"client_id"+"}", url.PathEscape(parameterValueToString(r.clientId, "clientId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -596,7 +569,7 @@ func (a *ApiAppAPIService) ApiAppUpdateExecute(r ApiApiAppUpdateRequest) (*ApiAp
 		localVarPostBody = nil
 		localVarHeaderParams["Content-Type"] = "multipart/form-data"
 	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles, true)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
@@ -614,21 +587,7 @@ func (a *ApiAppAPIService) ApiAppUpdateExecute(r ApiApiAppUpdateRequest) (*ApiAp
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		if localVarHTTPResponse.StatusCode >= 400 && localVarHTTPResponse.StatusCode < 500 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
+		return localVarReturnValue, localVarHTTPResponse, responseError(localVarHTTPResponse, localVarBody)
 	}
 
 	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))

@@ -23,8 +23,8 @@ var _ MappedNullable = &UnclaimedDraftCreateResponse{}
 type UnclaimedDraftCreateResponse struct {
 	UnclaimedDraft UnclaimedDraftResponse `json:"unclaimed_draft"`
 	// A list of warnings.
-	Warnings             []WarningResponse `json:"warnings,omitempty"`
-	AdditionalProperties map[string]interface{}
+	Warnings             []WarningResponse      `json:"warnings,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _UnclaimedDraftCreateResponse UnclaimedDraftCreateResponse
@@ -119,6 +119,13 @@ func (o UnclaimedDraftCreateResponse) ToMap() (map[string]interface{}, error) {
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "unclaimed_draft":
+			continue
+		case "warnings":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -135,7 +142,7 @@ func (o *UnclaimedDraftCreateResponse) UnmarshalJSON(data []byte) (err error) {
 
 	allProperties := make(map[string]interface{})
 
-	err = json.Unmarshal(data, &allProperties)
+	err = decodeModelJSON(data, &allProperties)
 
 	if err != nil {
 		return err
@@ -149,7 +156,7 @@ func (o *UnclaimedDraftCreateResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varUnclaimedDraftCreateResponse := _UnclaimedDraftCreateResponse{}
 
-	err = json.Unmarshal(data, &varUnclaimedDraftCreateResponse)
+	err = decodeModelJSON(data, &varUnclaimedDraftCreateResponse)
 
 	if err != nil {
 		return err
@@ -159,7 +166,7 @@ func (o *UnclaimedDraftCreateResponse) UnmarshalJSON(data []byte) (err error) {
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "unclaimed_draft")
 		delete(additionalProperties, "warnings")
 		o.AdditionalProperties = additionalProperties

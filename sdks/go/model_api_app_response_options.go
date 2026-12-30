@@ -21,8 +21,8 @@ var _ MappedNullable = &ApiAppResponseOptions{}
 // ApiAppResponseOptions An object with options that override account settings.
 type ApiAppResponseOptions struct {
 	// Boolean denoting if signers can \"Insert Everywhere\" in one click while signing a document
-	CanInsertEverywhere  *bool `json:"can_insert_everywhere,omitempty"`
-	AdditionalProperties map[string]interface{}
+	CanInsertEverywhere  *bool                  `json:"can_insert_everywhere,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _ApiAppResponseOptions ApiAppResponseOptions
@@ -91,6 +91,11 @@ func (o ApiAppResponseOptions) ToMap() (map[string]interface{}, error) {
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "can_insert_everywhere":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -100,7 +105,7 @@ func (o ApiAppResponseOptions) ToMap() (map[string]interface{}, error) {
 func (o *ApiAppResponseOptions) UnmarshalJSON(data []byte) (err error) {
 	varApiAppResponseOptions := _ApiAppResponseOptions{}
 
-	err = json.Unmarshal(data, &varApiAppResponseOptions)
+	err = decodeModelJSON(data, &varApiAppResponseOptions)
 
 	if err != nil {
 		return err
@@ -110,7 +115,7 @@ func (o *ApiAppResponseOptions) UnmarshalJSON(data []byte) (err error) {
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "can_insert_everywhere")
 		o.AdditionalProperties = additionalProperties
 	}

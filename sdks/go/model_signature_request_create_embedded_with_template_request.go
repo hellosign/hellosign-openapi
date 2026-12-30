@@ -52,8 +52,8 @@ type SignatureRequestCreateEmbeddedWithTemplateRequest struct {
 	// Controls whether [auto fill fields](https://faq.hellosign.com/hc/en-us/articles/360051467511-Auto-Fill-Fields) can automatically populate a signer's information during signing.  **NOTE:** Keep your signer's information safe by ensuring that the _signer on your signature request is the intended party_ before using this feature.
 	PopulateAutoFillFields *bool `json:"populate_auto_fill_fields,omitempty"`
 	// When the signature request will expire. Unsigned signatures will be moved to the expired status, and no longer signable. See [Signature Request Expiration Date](https://developers.hellosign.com/docs/signature-request/expiration/) for details.
-	ExpiresAt            NullableInt32 `json:"expires_at,omitempty"`
-	AdditionalProperties map[string]interface{}
+	ExpiresAt            NullableInt32          `json:"expires_at,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _SignatureRequestCreateEmbeddedWithTemplateRequest SignatureRequestCreateEmbeddedWithTemplateRequest
@@ -643,6 +643,41 @@ func (o SignatureRequestCreateEmbeddedWithTemplateRequest) ToMap() (map[string]i
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "template_ids":
+			continue
+		case "allow_decline":
+			continue
+		case "ccs":
+			continue
+		case "client_id":
+			continue
+		case "custom_fields":
+			continue
+		case "files":
+			continue
+		case "file_urls":
+			continue
+		case "message":
+			continue
+		case "metadata":
+			continue
+		case "signers":
+			continue
+		case "signing_options":
+			continue
+		case "subject":
+			continue
+		case "test_mode":
+			continue
+		case "title":
+			continue
+		case "populate_auto_fill_fields":
+			continue
+		case "expires_at":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -661,7 +696,7 @@ func (o *SignatureRequestCreateEmbeddedWithTemplateRequest) UnmarshalJSON(data [
 
 	allProperties := make(map[string]interface{})
 
-	err = json.Unmarshal(data, &allProperties)
+	err = decodeModelJSON(data, &allProperties)
 
 	if err != nil {
 		return err
@@ -675,7 +710,7 @@ func (o *SignatureRequestCreateEmbeddedWithTemplateRequest) UnmarshalJSON(data [
 
 	varSignatureRequestCreateEmbeddedWithTemplateRequest := _SignatureRequestCreateEmbeddedWithTemplateRequest{}
 
-	err = json.Unmarshal(data, &varSignatureRequestCreateEmbeddedWithTemplateRequest)
+	err = decodeModelJSON(data, &varSignatureRequestCreateEmbeddedWithTemplateRequest)
 
 	if err != nil {
 		return err
@@ -685,7 +720,7 @@ func (o *SignatureRequestCreateEmbeddedWithTemplateRequest) UnmarshalJSON(data [
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "template_ids")
 		delete(additionalProperties, "allow_decline")
 		delete(additionalProperties, "ccs")

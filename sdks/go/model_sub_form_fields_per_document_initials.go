@@ -42,8 +42,8 @@ type SubFormFieldsPerDocumentInitials struct {
 	// Location coordinates of the field in pixels.
 	X int32 `json:"x"`
 	// Location coordinates of the field in pixels.
-	Y                    int32 `json:"y"`
-	AdditionalProperties map[string]interface{}
+	Y                    int32                  `json:"y"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _SubFormFieldsPerDocumentInitials SubFormFieldsPerDocumentInitials
@@ -394,6 +394,31 @@ func (o SubFormFieldsPerDocumentInitials) ToMap() (map[string]interface{}, error
 	toSerialize["y"] = o.Y
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "document_index":
+			continue
+		case "api_id":
+			continue
+		case "height":
+			continue
+		case "name":
+			continue
+		case "page":
+			continue
+		case "required":
+			continue
+		case "signer":
+			continue
+		case "type":
+			continue
+		case "width":
+			continue
+		case "x":
+			continue
+		case "y":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -418,7 +443,7 @@ func (o *SubFormFieldsPerDocumentInitials) UnmarshalJSON(data []byte) (err error
 
 	allProperties := make(map[string]interface{})
 
-	err = json.Unmarshal(data, &allProperties)
+	err = decodeModelJSON(data, &allProperties)
 
 	if err != nil {
 		return err
@@ -432,7 +457,7 @@ func (o *SubFormFieldsPerDocumentInitials) UnmarshalJSON(data []byte) (err error
 
 	varSubFormFieldsPerDocumentInitials := _SubFormFieldsPerDocumentInitials{}
 
-	err = json.Unmarshal(data, &varSubFormFieldsPerDocumentInitials)
+	err = decodeModelJSON(data, &varSubFormFieldsPerDocumentInitials)
 
 	if err != nil {
 		return err
@@ -442,7 +467,7 @@ func (o *SubFormFieldsPerDocumentInitials) UnmarshalJSON(data []byte) (err error
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "document_index")
 		delete(additionalProperties, "api_id")
 		delete(additionalProperties, "height")

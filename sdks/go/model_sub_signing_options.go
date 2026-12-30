@@ -32,8 +32,8 @@ type SubSigningOptions struct {
 	// Allows uploading the signature
 	Upload *bool `json:"upload,omitempty"`
 	// Turning on advanced signature details for the signature request
-	ForceAdvancedSignatureDetails *bool `json:"force_advanced_signature_details,omitempty"`
-	AdditionalProperties          map[string]interface{}
+	ForceAdvancedSignatureDetails *bool                  `json:"force_advanced_signature_details,omitempty"`
+	AdditionalProperties          map[string]interface{} `json:"-"`
 }
 
 type _SubSigningOptions SubSigningOptions
@@ -288,6 +288,21 @@ func (o SubSigningOptions) ToMap() (map[string]interface{}, error) {
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "default_type":
+			continue
+		case "draw":
+			continue
+		case "phone":
+			continue
+		case "type":
+			continue
+		case "upload":
+			continue
+		case "force_advanced_signature_details":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -304,7 +319,7 @@ func (o *SubSigningOptions) UnmarshalJSON(data []byte) (err error) {
 
 	allProperties := make(map[string]interface{})
 
-	err = json.Unmarshal(data, &allProperties)
+	err = decodeModelJSON(data, &allProperties)
 
 	if err != nil {
 		return err
@@ -318,7 +333,7 @@ func (o *SubSigningOptions) UnmarshalJSON(data []byte) (err error) {
 
 	varSubSigningOptions := _SubSigningOptions{}
 
-	err = json.Unmarshal(data, &varSubSigningOptions)
+	err = decodeModelJSON(data, &varSubSigningOptions)
 
 	if err != nil {
 		return err
@@ -328,7 +343,7 @@ func (o *SubSigningOptions) UnmarshalJSON(data []byte) (err error) {
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "default_type")
 		delete(additionalProperties, "draw")
 		delete(additionalProperties, "phone")

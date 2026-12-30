@@ -12,7 +12,6 @@ Contact: apisupport@hellosign.com
 package dropboxsign
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -85,7 +84,8 @@ type TeamSettingsResponseSettings struct {
 	// The team's time zone identifier.
 	Timezone SettingResponse `json:"timezone"`
 	// Events for which CC recipients receive notifications.
-	NotifyCcRecipientsSetting SettingResponse `json:"notify_cc_recipients_setting"`
+	NotifyCcRecipientsSetting SettingResponse        `json:"notify_cc_recipients_setting"`
+	AdditionalProperties      map[string]interface{} `json:"-"`
 }
 
 type _TeamSettingsResponseSettings TeamSettingsResponseSettings
@@ -949,6 +949,78 @@ func (o TeamSettingsResponseSettings) ToMap() (map[string]interface{}, error) {
 	toSerialize["everyone_has_signed_email"] = o.EveryoneHasSignedEmail
 	toSerialize["timezone"] = o.Timezone
 	toSerialize["notify_cc_recipients_setting"] = o.NotifyCcRecipientsSetting
+
+	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "company":
+			continue
+		case "custom_signing_redirect_enabled":
+			continue
+		case "custom_signing_redirect_url":
+			continue
+		case "custom_tagline":
+			continue
+		case "date_format":
+			continue
+		case "is_signature_reminders_enabled":
+			continue
+		case "request_email_from":
+			continue
+		case "request_email_signature":
+			continue
+		case "required_signature_types":
+			continue
+		case "should_enable_tamper_proof":
+			continue
+		case "should_include_distinct_pdfs":
+			continue
+		case "should_offer_signer_access_code":
+			continue
+		case "should_offer_signer_sms_authentication":
+			continue
+		case "should_remove_document_id":
+			continue
+		case "data_residency":
+			continue
+		case "allow_team_delete_document_for_everyone":
+			continue
+		case "allow_team_download_csv":
+			continue
+		case "lock_team_template_creation":
+			continue
+		case "lock_team_template_gallery":
+			continue
+		case "self_sign_message":
+			continue
+		case "self_sign_title":
+			continue
+		case "signature_request_message":
+			continue
+		case "signature_request_title":
+			continue
+		case "multifactor_auth_app":
+			continue
+		case "multifactor_auth_sms":
+			continue
+		case "qualified_esignature_enabled":
+			continue
+		case "sms_signature_delivery":
+			continue
+		case "nom151_enabled":
+			continue
+		case "should_enable_in_person_signing":
+			continue
+		case "everyone_has_signed_email":
+			continue
+		case "timezone":
+			continue
+		case "notify_cc_recipients_setting":
+			continue
+		}
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -993,7 +1065,7 @@ func (o *TeamSettingsResponseSettings) UnmarshalJSON(data []byte) (err error) {
 
 	allProperties := make(map[string]interface{})
 
-	err = json.Unmarshal(data, &allProperties)
+	err = decodeModelJSON(data, &allProperties)
 
 	if err != nil {
 		return err
@@ -1007,15 +1079,51 @@ func (o *TeamSettingsResponseSettings) UnmarshalJSON(data []byte) (err error) {
 
 	varTeamSettingsResponseSettings := _TeamSettingsResponseSettings{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varTeamSettingsResponseSettings)
+	err = decodeModelJSON(data, &varTeamSettingsResponseSettings)
 
 	if err != nil {
 		return err
 	}
 
 	*o = TeamSettingsResponseSettings(varTeamSettingsResponseSettings)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "company")
+		delete(additionalProperties, "custom_signing_redirect_enabled")
+		delete(additionalProperties, "custom_signing_redirect_url")
+		delete(additionalProperties, "custom_tagline")
+		delete(additionalProperties, "date_format")
+		delete(additionalProperties, "is_signature_reminders_enabled")
+		delete(additionalProperties, "request_email_from")
+		delete(additionalProperties, "request_email_signature")
+		delete(additionalProperties, "required_signature_types")
+		delete(additionalProperties, "should_enable_tamper_proof")
+		delete(additionalProperties, "should_include_distinct_pdfs")
+		delete(additionalProperties, "should_offer_signer_access_code")
+		delete(additionalProperties, "should_offer_signer_sms_authentication")
+		delete(additionalProperties, "should_remove_document_id")
+		delete(additionalProperties, "data_residency")
+		delete(additionalProperties, "allow_team_delete_document_for_everyone")
+		delete(additionalProperties, "allow_team_download_csv")
+		delete(additionalProperties, "lock_team_template_creation")
+		delete(additionalProperties, "lock_team_template_gallery")
+		delete(additionalProperties, "self_sign_message")
+		delete(additionalProperties, "self_sign_title")
+		delete(additionalProperties, "signature_request_message")
+		delete(additionalProperties, "signature_request_title")
+		delete(additionalProperties, "multifactor_auth_app")
+		delete(additionalProperties, "multifactor_auth_sms")
+		delete(additionalProperties, "qualified_esignature_enabled")
+		delete(additionalProperties, "sms_signature_delivery")
+		delete(additionalProperties, "nom151_enabled")
+		delete(additionalProperties, "should_enable_in_person_signing")
+		delete(additionalProperties, "everyone_has_signed_email")
+		delete(additionalProperties, "timezone")
+		delete(additionalProperties, "notify_cc_recipients_setting")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -21,8 +21,8 @@ var _ MappedNullable = &TemplateCreateResponseTemplate{}
 // TemplateCreateResponseTemplate Template object with parameters: `template_id`.
 type TemplateCreateResponseTemplate struct {
 	// The id of the Template.
-	TemplateId           *string `json:"template_id,omitempty"`
-	AdditionalProperties map[string]interface{}
+	TemplateId           *string                `json:"template_id,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _TemplateCreateResponseTemplate TemplateCreateResponseTemplate
@@ -91,6 +91,11 @@ func (o TemplateCreateResponseTemplate) ToMap() (map[string]interface{}, error) 
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "template_id":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -100,7 +105,7 @@ func (o TemplateCreateResponseTemplate) ToMap() (map[string]interface{}, error) 
 func (o *TemplateCreateResponseTemplate) UnmarshalJSON(data []byte) (err error) {
 	varTemplateCreateResponseTemplate := _TemplateCreateResponseTemplate{}
 
-	err = json.Unmarshal(data, &varTemplateCreateResponseTemplate)
+	err = decodeModelJSON(data, &varTemplateCreateResponseTemplate)
 
 	if err != nil {
 		return err
@@ -110,7 +115,7 @@ func (o *TemplateCreateResponseTemplate) UnmarshalJSON(data []byte) (err error) 
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "template_id")
 		o.AdditionalProperties = additionalProperties
 	}

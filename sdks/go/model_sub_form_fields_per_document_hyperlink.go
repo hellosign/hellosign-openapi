@@ -50,8 +50,8 @@ type SubFormFieldsPerDocumentHyperlink struct {
 	// Font family for the field.
 	FontFamily *string `json:"font_family,omitempty"`
 	// The initial px font size for the field contents. Can be any integer value between `7` and `49`.  **NOTE:** Font size may be reduced during processing in order to fit the contents within the dimensions of the field.
-	FontSize             *int32 `json:"font_size,omitempty"`
-	AdditionalProperties map[string]interface{}
+	FontSize             *int32                 `json:"font_size,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _SubFormFieldsPerDocumentHyperlink SubFormFieldsPerDocumentHyperlink
@@ -528,6 +528,39 @@ func (o SubFormFieldsPerDocumentHyperlink) ToMap() (map[string]interface{}, erro
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "document_index":
+			continue
+		case "api_id":
+			continue
+		case "height":
+			continue
+		case "name":
+			continue
+		case "page":
+			continue
+		case "required":
+			continue
+		case "signer":
+			continue
+		case "type":
+			continue
+		case "width":
+			continue
+		case "x":
+			continue
+		case "y":
+			continue
+		case "content":
+			continue
+		case "content_url":
+			continue
+		case "font_family":
+			continue
+		case "font_size":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -554,7 +587,7 @@ func (o *SubFormFieldsPerDocumentHyperlink) UnmarshalJSON(data []byte) (err erro
 
 	allProperties := make(map[string]interface{})
 
-	err = json.Unmarshal(data, &allProperties)
+	err = decodeModelJSON(data, &allProperties)
 
 	if err != nil {
 		return err
@@ -568,7 +601,7 @@ func (o *SubFormFieldsPerDocumentHyperlink) UnmarshalJSON(data []byte) (err erro
 
 	varSubFormFieldsPerDocumentHyperlink := _SubFormFieldsPerDocumentHyperlink{}
 
-	err = json.Unmarshal(data, &varSubFormFieldsPerDocumentHyperlink)
+	err = decodeModelJSON(data, &varSubFormFieldsPerDocumentHyperlink)
 
 	if err != nil {
 		return err
@@ -578,7 +611,7 @@ func (o *SubFormFieldsPerDocumentHyperlink) UnmarshalJSON(data []byte) (err erro
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "document_index")
 		delete(additionalProperties, "api_id")
 		delete(additionalProperties, "height")

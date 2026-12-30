@@ -26,8 +26,8 @@ type ErrorResponseError struct {
 	// Path at which an error occurred.
 	ErrorPath *string `json:"error_path,omitempty"`
 	// Name of the error. See the `x-error-codes` catalog in openapi file for a complete list of possible error codes with detailed information including HTTP status codes, causes, remediation steps, and retry guidance.
-	ErrorName            string `json:"error_name"`
-	AdditionalProperties map[string]interface{}
+	ErrorName            string                 `json:"error_name"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _ErrorResponseError ErrorResponseError
@@ -148,6 +148,15 @@ func (o ErrorResponseError) ToMap() (map[string]interface{}, error) {
 	toSerialize["error_name"] = o.ErrorName
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "error_msg":
+			continue
+		case "error_path":
+			continue
+		case "error_name":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -165,7 +174,7 @@ func (o *ErrorResponseError) UnmarshalJSON(data []byte) (err error) {
 
 	allProperties := make(map[string]interface{})
 
-	err = json.Unmarshal(data, &allProperties)
+	err = decodeModelJSON(data, &allProperties)
 
 	if err != nil {
 		return err
@@ -179,7 +188,7 @@ func (o *ErrorResponseError) UnmarshalJSON(data []byte) (err error) {
 
 	varErrorResponseError := _ErrorResponseError{}
 
-	err = json.Unmarshal(data, &varErrorResponseError)
+	err = decodeModelJSON(data, &varErrorResponseError)
 
 	if err != nil {
 		return err
@@ -189,7 +198,7 @@ func (o *ErrorResponseError) UnmarshalJSON(data []byte) (err error) {
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "error_msg")
 		delete(additionalProperties, "error_path")
 		delete(additionalProperties, "error_name")

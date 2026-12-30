@@ -28,8 +28,8 @@ type SubFormFieldRuleTrigger struct {
 	// **value** or **values** is required, but not both.  The value to match against **operator**.  - When **operator** is one of the following, **value** must be `String`:   - `is`   - `not`   - `match`  Otherwise, - **checkbox**: When **type** of trigger is **checkbox**, **value** must be `0` or `1` - **radio**: When **type** of trigger is **radio**, **value** must be `1`
 	Value *string `json:"value,omitempty"`
 	// **values** or **value** is required, but not both.  The values to match against **operator** when it is one of the following:  - `any` - `none`
-	Values               []string `json:"values,omitempty"`
-	AdditionalProperties map[string]interface{}
+	Values               []string               `json:"values,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _SubFormFieldRuleTrigger SubFormFieldRuleTrigger
@@ -185,6 +185,17 @@ func (o SubFormFieldRuleTrigger) ToMap() (map[string]interface{}, error) {
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "id":
+			continue
+		case "operator":
+			continue
+		case "value":
+			continue
+		case "values":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -202,7 +213,7 @@ func (o *SubFormFieldRuleTrigger) UnmarshalJSON(data []byte) (err error) {
 
 	allProperties := make(map[string]interface{})
 
-	err = json.Unmarshal(data, &allProperties)
+	err = decodeModelJSON(data, &allProperties)
 
 	if err != nil {
 		return err
@@ -216,7 +227,7 @@ func (o *SubFormFieldRuleTrigger) UnmarshalJSON(data []byte) (err error) {
 
 	varSubFormFieldRuleTrigger := _SubFormFieldRuleTrigger{}
 
-	err = json.Unmarshal(data, &varSubFormFieldRuleTrigger)
+	err = decodeModelJSON(data, &varSubFormFieldRuleTrigger)
 
 	if err != nil {
 		return err
@@ -226,7 +237,7 @@ func (o *SubFormFieldRuleTrigger) UnmarshalJSON(data []byte) (err error) {
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "id")
 		delete(additionalProperties, "operator")
 		delete(additionalProperties, "value")

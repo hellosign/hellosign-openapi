@@ -18,9 +18,12 @@ func main() {
 		log.Fatal("Set DROPBOX_SIGN_API_KEY")
 	}
 	ctx = context.WithValue(ctx, sign.ContextBasicAuth, sign.BasicAuth{UserName: key})
+	if os.Getenv("CLIENT_ID") == "" {
+		log.Fatal("Set CLIENT_ID")
+	}
 	client := sign.NewAPIClient(sign.NewConfiguration())
 	body := sign.UnclaimedDraftCreateEmbeddedRequest{
-		ClientId:              "b6b8e7deaf8f0b95c029dca049356d4a2cf9710a",
+		ClientId:              os.Getenv("CLIENT_ID"),
 		FileUrls:              []string{"https://www.dropbox.com/s/ad9qnhbrjjn64tu/mutual-NDA-example.pdf?dl=1"},
 		RequesterEmailAddress: "jack@dropboxsign.com",
 		TestMode:              sign.PtrBool(true),

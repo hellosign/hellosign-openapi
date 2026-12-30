@@ -27,8 +27,8 @@ type BulkSendJobResponse struct {
 	// True if you are the owner of this BulkSendJob, false if it's been shared with you by a team member.
 	IsCreator *bool `json:"is_creator,omitempty"`
 	// Time that the BulkSendJob was created.
-	CreatedAt            *int32 `json:"created_at,omitempty"`
-	AdditionalProperties map[string]interface{}
+	CreatedAt            *int32                 `json:"created_at,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _BulkSendJobResponse BulkSendJobResponse
@@ -213,6 +213,17 @@ func (o BulkSendJobResponse) ToMap() (map[string]interface{}, error) {
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "bulk_send_job_id":
+			continue
+		case "total":
+			continue
+		case "is_creator":
+			continue
+		case "created_at":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -222,7 +233,7 @@ func (o BulkSendJobResponse) ToMap() (map[string]interface{}, error) {
 func (o *BulkSendJobResponse) UnmarshalJSON(data []byte) (err error) {
 	varBulkSendJobResponse := _BulkSendJobResponse{}
 
-	err = json.Unmarshal(data, &varBulkSendJobResponse)
+	err = decodeModelJSON(data, &varBulkSendJobResponse)
 
 	if err != nil {
 		return err
@@ -232,7 +243,7 @@ func (o *BulkSendJobResponse) UnmarshalJSON(data []byte) (err error) {
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "bulk_send_job_id")
 		delete(additionalProperties, "total")
 		delete(additionalProperties, "is_creator")

@@ -22,8 +22,8 @@ var _ MappedNullable = &SubFieldOptions{}
 // SubFieldOptions This allows the requester to specify field options for a signature request.
 type SubFieldOptions struct {
 	// Allows requester to specify the date format (see list of allowed [formats](/api/reference/constants/#date-formats))  **NOTE:** Only available for Premium and higher.
-	DateFormat           string `json:"date_format"`
-	AdditionalProperties map[string]interface{}
+	DateFormat           string                 `json:"date_format"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _SubFieldOptions SubFieldOptions
@@ -83,6 +83,11 @@ func (o SubFieldOptions) ToMap() (map[string]interface{}, error) {
 	toSerialize["date_format"] = o.DateFormat
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "date_format":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -99,7 +104,7 @@ func (o *SubFieldOptions) UnmarshalJSON(data []byte) (err error) {
 
 	allProperties := make(map[string]interface{})
 
-	err = json.Unmarshal(data, &allProperties)
+	err = decodeModelJSON(data, &allProperties)
 
 	if err != nil {
 		return err
@@ -113,7 +118,7 @@ func (o *SubFieldOptions) UnmarshalJSON(data []byte) (err error) {
 
 	varSubFieldOptions := _SubFieldOptions{}
 
-	err = json.Unmarshal(data, &varSubFieldOptions)
+	err = decodeModelJSON(data, &varSubFieldOptions)
 
 	if err != nil {
 		return err
@@ -123,7 +128,7 @@ func (o *SubFieldOptions) UnmarshalJSON(data []byte) (err error) {
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "date_format")
 		o.AdditionalProperties = additionalProperties
 	}

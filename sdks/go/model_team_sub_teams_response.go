@@ -22,10 +22,10 @@ var _ MappedNullable = &TeamSubTeamsResponse{}
 // TeamSubTeamsResponse struct for TeamSubTeamsResponse
 type TeamSubTeamsResponse struct {
 	// Contains a list with sub teams.
-	SubTeams             []SubTeamResponse `json:"sub_teams"`
-	ListInfo             ListInfoResponse  `json:"list_info"`
-	Warnings             []WarningResponse `json:"warnings,omitempty"`
-	AdditionalProperties map[string]interface{}
+	SubTeams             []SubTeamResponse      `json:"sub_teams"`
+	ListInfo             ListInfoResponse       `json:"list_info"`
+	Warnings             []WarningResponse      `json:"warnings,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _TeamSubTeamsResponse TeamSubTeamsResponse
@@ -146,6 +146,15 @@ func (o TeamSubTeamsResponse) ToMap() (map[string]interface{}, error) {
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "sub_teams":
+			continue
+		case "list_info":
+			continue
+		case "warnings":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -163,7 +172,7 @@ func (o *TeamSubTeamsResponse) UnmarshalJSON(data []byte) (err error) {
 
 	allProperties := make(map[string]interface{})
 
-	err = json.Unmarshal(data, &allProperties)
+	err = decodeModelJSON(data, &allProperties)
 
 	if err != nil {
 		return err
@@ -177,7 +186,7 @@ func (o *TeamSubTeamsResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varTeamSubTeamsResponse := _TeamSubTeamsResponse{}
 
-	err = json.Unmarshal(data, &varTeamSubTeamsResponse)
+	err = decodeModelJSON(data, &varTeamSubTeamsResponse)
 
 	if err != nil {
 		return err
@@ -187,7 +196,7 @@ func (o *TeamSubTeamsResponse) UnmarshalJSON(data []byte) (err error) {
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "sub_teams")
 		delete(additionalProperties, "list_info")
 		delete(additionalProperties, "warnings")

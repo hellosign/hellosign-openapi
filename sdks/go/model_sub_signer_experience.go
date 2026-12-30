@@ -21,8 +21,8 @@ var _ MappedNullable = &SubSignerExperience{}
 // SubSignerExperience Configuration options for modifying the settings of the signer application. Supports changing the form view behavior.
 type SubSignerExperience struct {
 	// Changes the form view setting experienced by the signer. Supported versions are:  - `disabled` - Form view is disabled, and the signer cannot change it  - `enabled` - Form view is disabled initially, the signer can turn it on using a toggle  - `enabled_by_default` - Form view is enabled initially. The signer can turn it off using a toggle  - `forced` - Form view is enabled initially. The signer cannot change it, the toggle is hidden.
-	FormView             *string `json:"form_view,omitempty"`
-	AdditionalProperties map[string]interface{}
+	FormView             *string                `json:"form_view,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _SubSignerExperience SubSignerExperience
@@ -91,6 +91,11 @@ func (o SubSignerExperience) ToMap() (map[string]interface{}, error) {
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "form_view":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -100,7 +105,7 @@ func (o SubSignerExperience) ToMap() (map[string]interface{}, error) {
 func (o *SubSignerExperience) UnmarshalJSON(data []byte) (err error) {
 	varSubSignerExperience := _SubSignerExperience{}
 
-	err = json.Unmarshal(data, &varSubSignerExperience)
+	err = decodeModelJSON(data, &varSubSignerExperience)
 
 	if err != nil {
 		return err
@@ -110,7 +115,7 @@ func (o *SubSignerExperience) UnmarshalJSON(data []byte) (err error) {
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "form_view")
 		o.AdditionalProperties = additionalProperties
 	}

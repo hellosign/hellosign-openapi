@@ -28,8 +28,8 @@ type SubCustomField struct {
 	// Used to set an editable merge field when working with pre-filled data. When `true`, the custom field must specify a signer role in `editor`.
 	Required *bool `json:"required,omitempty"`
 	// The string that resolves (aka \"pre-fills\") to the merge field on the final document(s) used for signing.
-	Value                *string `json:"value,omitempty"`
-	AdditionalProperties map[string]interface{}
+	Value                *string                `json:"value,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _SubCustomField SubCustomField
@@ -198,6 +198,17 @@ func (o SubCustomField) ToMap() (map[string]interface{}, error) {
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "editor":
+			continue
+		case "name":
+			continue
+		case "required":
+			continue
+		case "value":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -214,7 +225,7 @@ func (o *SubCustomField) UnmarshalJSON(data []byte) (err error) {
 
 	allProperties := make(map[string]interface{})
 
-	err = json.Unmarshal(data, &allProperties)
+	err = decodeModelJSON(data, &allProperties)
 
 	if err != nil {
 		return err
@@ -228,7 +239,7 @@ func (o *SubCustomField) UnmarshalJSON(data []byte) (err error) {
 
 	varSubCustomField := _SubCustomField{}
 
-	err = json.Unmarshal(data, &varSubCustomField)
+	err = decodeModelJSON(data, &varSubCustomField)
 
 	if err != nil {
 		return err
@@ -238,7 +249,7 @@ func (o *SubCustomField) UnmarshalJSON(data []byte) (err error) {
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "editor")
 		delete(additionalProperties, "name")
 		delete(additionalProperties, "required")

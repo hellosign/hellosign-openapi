@@ -27,7 +27,7 @@ type SubSignatureRequestGroupedSigners struct {
 	Order NullableInt32 `json:"order,omitempty"`
 	// Signers belonging to this Group.  **NOTE:** Only `name`, `email_address`, and `pin` are available to Grouped Signers. We will ignore all other properties, even though they are listed below.
 	Signers              []SubSignatureRequestSigner `json:"signers"`
-	AdditionalProperties map[string]interface{}
+	AdditionalProperties map[string]interface{}      `json:"-"`
 }
 
 type _SubSignatureRequestGroupedSigners SubSignatureRequestGroupedSigners
@@ -159,6 +159,15 @@ func (o SubSignatureRequestGroupedSigners) ToMap() (map[string]interface{}, erro
 	toSerialize["signers"] = o.Signers
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "group":
+			continue
+		case "order":
+			continue
+		case "signers":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -176,7 +185,7 @@ func (o *SubSignatureRequestGroupedSigners) UnmarshalJSON(data []byte) (err erro
 
 	allProperties := make(map[string]interface{})
 
-	err = json.Unmarshal(data, &allProperties)
+	err = decodeModelJSON(data, &allProperties)
 
 	if err != nil {
 		return err
@@ -190,7 +199,7 @@ func (o *SubSignatureRequestGroupedSigners) UnmarshalJSON(data []byte) (err erro
 
 	varSubSignatureRequestGroupedSigners := _SubSignatureRequestGroupedSigners{}
 
-	err = json.Unmarshal(data, &varSubSignatureRequestGroupedSigners)
+	err = decodeModelJSON(data, &varSubSignatureRequestGroupedSigners)
 
 	if err != nil {
 		return err
@@ -200,7 +209,7 @@ func (o *SubSignatureRequestGroupedSigners) UnmarshalJSON(data []byte) (err erro
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "group")
 		delete(additionalProperties, "order")
 		delete(additionalProperties, "signers")

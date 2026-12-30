@@ -71,6 +71,10 @@ func (a *TeamAPIService) TeamAddMemberExecute(r ApiTeamAddMemberRequest) (*TeamG
 		localVarReturnValue *TeamGetResponse
 	)
 
+	if r.ctx != nil && r.ctx.Err() != nil {
+		return localVarReturnValue, nil, r.ctx.Err()
+	}
+
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TeamAPIService.TeamAddMember")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
@@ -107,7 +111,7 @@ func (a *TeamAPIService) TeamAddMemberExecute(r ApiTeamAddMemberRequest) (*TeamG
 	}
 	// body params
 	localVarPostBody = r.teamAddMemberRequest
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles, true)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
@@ -125,21 +129,7 @@ func (a *TeamAPIService) TeamAddMemberExecute(r ApiTeamAddMemberRequest) (*TeamG
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		if localVarHTTPResponse.StatusCode >= 400 && localVarHTTPResponse.StatusCode < 500 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
+		return localVarReturnValue, localVarHTTPResponse, responseError(localVarHTTPResponse, localVarBody)
 	}
 
 	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
@@ -195,6 +185,10 @@ func (a *TeamAPIService) TeamCreateExecute(r ApiTeamCreateRequest) (*TeamGetResp
 		localVarReturnValue *TeamGetResponse
 	)
 
+	if r.ctx != nil && r.ctx.Err() != nil {
+		return localVarReturnValue, nil, r.ctx.Err()
+	}
+
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TeamAPIService.TeamCreate")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
@@ -228,7 +222,7 @@ func (a *TeamAPIService) TeamCreateExecute(r ApiTeamCreateRequest) (*TeamGetResp
 	}
 	// body params
 	localVarPostBody = r.teamCreateRequest
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles, true)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
@@ -246,21 +240,7 @@ func (a *TeamAPIService) TeamCreateExecute(r ApiTeamCreateRequest) (*TeamGetResp
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		if localVarHTTPResponse.StatusCode >= 400 && localVarHTTPResponse.StatusCode < 500 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
+		return localVarReturnValue, localVarHTTPResponse, responseError(localVarHTTPResponse, localVarBody)
 	}
 
 	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
@@ -307,6 +287,10 @@ func (a *TeamAPIService) TeamDeleteExecute(r ApiTeamDeleteRequest) (*http.Respon
 		formFiles          []formFile
 	)
 
+	if r.ctx != nil && r.ctx.Err() != nil {
+		return nil, r.ctx.Err()
+	}
+
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TeamAPIService.TeamDelete")
 	if err != nil {
 		return nil, &GenericOpenAPIError{error: err.Error()}
@@ -335,7 +319,7 @@ func (a *TeamAPIService) TeamDeleteExecute(r ApiTeamDeleteRequest) (*http.Respon
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles, true)
 	if err != nil {
 		return nil, err
 	}
@@ -353,21 +337,7 @@ func (a *TeamAPIService) TeamDeleteExecute(r ApiTeamDeleteRequest) (*http.Respon
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		if localVarHTTPResponse.StatusCode >= 400 && localVarHTTPResponse.StatusCode < 500 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarHTTPResponse, newErr
-			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
-		}
-		return localVarHTTPResponse, newErr
+		return localVarHTTPResponse, responseError(localVarHTTPResponse, localVarBody)
 	}
 
 	return localVarHTTPResponse, nil
@@ -408,6 +378,10 @@ func (a *TeamAPIService) TeamGetExecute(r ApiTeamGetRequest) (*TeamGetResponse, 
 		localVarReturnValue *TeamGetResponse
 	)
 
+	if r.ctx != nil && r.ctx.Err() != nil {
+		return localVarReturnValue, nil, r.ctx.Err()
+	}
+
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TeamAPIService.TeamGet")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
@@ -436,7 +410,7 @@ func (a *TeamAPIService) TeamGetExecute(r ApiTeamGetRequest) (*TeamGetResponse, 
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles, true)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
@@ -454,21 +428,7 @@ func (a *TeamAPIService) TeamGetExecute(r ApiTeamGetRequest) (*TeamGetResponse, 
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		if localVarHTTPResponse.StatusCode >= 400 && localVarHTTPResponse.StatusCode < 500 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
+		return localVarReturnValue, localVarHTTPResponse, responseError(localVarHTTPResponse, localVarBody)
 	}
 
 	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
@@ -525,6 +485,10 @@ func (a *TeamAPIService) TeamInfoExecute(r ApiTeamInfoRequest) (*TeamGetInfoResp
 		localVarReturnValue *TeamGetInfoResponse
 	)
 
+	if r.ctx != nil && r.ctx.Err() != nil {
+		return localVarReturnValue, nil, r.ctx.Err()
+	}
+
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TeamAPIService.TeamInfo")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
@@ -556,7 +520,7 @@ func (a *TeamAPIService) TeamInfoExecute(r ApiTeamInfoRequest) (*TeamGetInfoResp
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles, true)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
@@ -574,21 +538,7 @@ func (a *TeamAPIService) TeamInfoExecute(r ApiTeamInfoRequest) (*TeamGetInfoResp
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		if localVarHTTPResponse.StatusCode >= 400 && localVarHTTPResponse.StatusCode < 500 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
+		return localVarReturnValue, localVarHTTPResponse, responseError(localVarHTTPResponse, localVarBody)
 	}
 
 	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
@@ -645,6 +595,10 @@ func (a *TeamAPIService) TeamInvitesExecute(r ApiTeamInvitesRequest) (*TeamInvit
 		localVarReturnValue *TeamInvitesResponse
 	)
 
+	if r.ctx != nil && r.ctx.Err() != nil {
+		return localVarReturnValue, nil, r.ctx.Err()
+	}
+
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TeamAPIService.TeamInvites")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
@@ -676,7 +630,7 @@ func (a *TeamAPIService) TeamInvitesExecute(r ApiTeamInvitesRequest) (*TeamInvit
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles, true)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
@@ -694,21 +648,7 @@ func (a *TeamAPIService) TeamInvitesExecute(r ApiTeamInvitesRequest) (*TeamInvit
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		if localVarHTTPResponse.StatusCode >= 400 && localVarHTTPResponse.StatusCode < 500 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
+		return localVarReturnValue, localVarHTTPResponse, responseError(localVarHTTPResponse, localVarBody)
 	}
 
 	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
@@ -775,12 +715,19 @@ func (a *TeamAPIService) TeamMembersExecute(r ApiTeamMembersRequest) (*TeamMembe
 		localVarReturnValue *TeamMembersResponse
 	)
 
+	if r.ctx != nil && r.ctx.Err() != nil {
+		return localVarReturnValue, nil, r.ctx.Err()
+	}
+
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TeamAPIService.TeamMembers")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
 	localVarPath := localBasePath + "/team/members/{team_id}"
+	if !validPathID(r.teamId) {
+		return localVarReturnValue, nil, reportError("invalid team_id path parameter")
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"team_id"+"}", url.PathEscape(parameterValueToString(r.teamId, "teamId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -818,7 +765,7 @@ func (a *TeamAPIService) TeamMembersExecute(r ApiTeamMembersRequest) (*TeamMembe
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles, true)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
@@ -836,21 +783,7 @@ func (a *TeamAPIService) TeamMembersExecute(r ApiTeamMembersRequest) (*TeamMembe
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		if localVarHTTPResponse.StatusCode >= 400 && localVarHTTPResponse.StatusCode < 500 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
+		return localVarReturnValue, localVarHTTPResponse, responseError(localVarHTTPResponse, localVarBody)
 	}
 
 	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
@@ -906,6 +839,10 @@ func (a *TeamAPIService) TeamRemoveMemberExecute(r ApiTeamRemoveMemberRequest) (
 		localVarReturnValue *TeamGetResponse
 	)
 
+	if r.ctx != nil && r.ctx.Err() != nil {
+		return localVarReturnValue, nil, r.ctx.Err()
+	}
+
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TeamAPIService.TeamRemoveMember")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
@@ -939,7 +876,7 @@ func (a *TeamAPIService) TeamRemoveMemberExecute(r ApiTeamRemoveMemberRequest) (
 	}
 	// body params
 	localVarPostBody = r.teamRemoveMemberRequest
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles, true)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
@@ -957,21 +894,7 @@ func (a *TeamAPIService) TeamRemoveMemberExecute(r ApiTeamRemoveMemberRequest) (
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		if localVarHTTPResponse.StatusCode >= 400 && localVarHTTPResponse.StatusCode < 500 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
+		return localVarReturnValue, localVarHTTPResponse, responseError(localVarHTTPResponse, localVarBody)
 	}
 
 	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
@@ -1028,6 +951,10 @@ func (a *TeamAPIService) TeamSettingsGetExecute(r ApiTeamSettingsGetRequest) (*T
 		localVarReturnValue *TeamSettingsResponse
 	)
 
+	if r.ctx != nil && r.ctx.Err() != nil {
+		return localVarReturnValue, nil, r.ctx.Err()
+	}
+
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TeamAPIService.TeamSettingsGet")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
@@ -1059,7 +986,7 @@ func (a *TeamAPIService) TeamSettingsGetExecute(r ApiTeamSettingsGetRequest) (*T
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles, true)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
@@ -1077,21 +1004,7 @@ func (a *TeamAPIService) TeamSettingsGetExecute(r ApiTeamSettingsGetRequest) (*T
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		if localVarHTTPResponse.StatusCode >= 400 && localVarHTTPResponse.StatusCode < 500 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
+		return localVarReturnValue, localVarHTTPResponse, responseError(localVarHTTPResponse, localVarBody)
 	}
 
 	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
@@ -1154,6 +1067,10 @@ func (a *TeamAPIService) TeamSettingsUpdateExecute(r ApiTeamSettingsUpdateReques
 		localVarReturnValue *TeamSettingsResponse
 	)
 
+	if r.ctx != nil && r.ctx.Err() != nil {
+		return localVarReturnValue, nil, r.ctx.Err()
+	}
+
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TeamAPIService.TeamSettingsUpdate")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
@@ -1190,7 +1107,7 @@ func (a *TeamAPIService) TeamSettingsUpdateExecute(r ApiTeamSettingsUpdateReques
 	}
 	// body params
 	localVarPostBody = r.teamSettingsUpdateRequest
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles, true)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
@@ -1208,21 +1125,7 @@ func (a *TeamAPIService) TeamSettingsUpdateExecute(r ApiTeamSettingsUpdateReques
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		if localVarHTTPResponse.StatusCode >= 400 && localVarHTTPResponse.StatusCode < 500 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
+		return localVarReturnValue, localVarHTTPResponse, responseError(localVarHTTPResponse, localVarBody)
 	}
 
 	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
@@ -1289,12 +1192,19 @@ func (a *TeamAPIService) TeamSubTeamsExecute(r ApiTeamSubTeamsRequest) (*TeamSub
 		localVarReturnValue *TeamSubTeamsResponse
 	)
 
+	if r.ctx != nil && r.ctx.Err() != nil {
+		return localVarReturnValue, nil, r.ctx.Err()
+	}
+
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TeamAPIService.TeamSubTeams")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
 	localVarPath := localBasePath + "/team/sub_teams/{team_id}"
+	if !validPathID(r.teamId) {
+		return localVarReturnValue, nil, reportError("invalid team_id path parameter")
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"team_id"+"}", url.PathEscape(parameterValueToString(r.teamId, "teamId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -1332,7 +1242,7 @@ func (a *TeamAPIService) TeamSubTeamsExecute(r ApiTeamSubTeamsRequest) (*TeamSub
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles, true)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
@@ -1350,21 +1260,7 @@ func (a *TeamAPIService) TeamSubTeamsExecute(r ApiTeamSubTeamsRequest) (*TeamSub
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		if localVarHTTPResponse.StatusCode >= 400 && localVarHTTPResponse.StatusCode < 500 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
+		return localVarReturnValue, localVarHTTPResponse, responseError(localVarHTTPResponse, localVarBody)
 	}
 
 	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
@@ -1420,6 +1316,10 @@ func (a *TeamAPIService) TeamUpdateExecute(r ApiTeamUpdateRequest) (*TeamGetResp
 		localVarReturnValue *TeamGetResponse
 	)
 
+	if r.ctx != nil && r.ctx.Err() != nil {
+		return localVarReturnValue, nil, r.ctx.Err()
+	}
+
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TeamAPIService.TeamUpdate")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
@@ -1453,7 +1353,7 @@ func (a *TeamAPIService) TeamUpdateExecute(r ApiTeamUpdateRequest) (*TeamGetResp
 	}
 	// body params
 	localVarPostBody = r.teamUpdateRequest
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles, true)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
@@ -1471,21 +1371,7 @@ func (a *TeamAPIService) TeamUpdateExecute(r ApiTeamUpdateRequest) (*TeamGetResp
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		if localVarHTTPResponse.StatusCode >= 400 && localVarHTTPResponse.StatusCode < 500 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
+		return localVarReturnValue, localVarHTTPResponse, responseError(localVarHTTPResponse, localVarBody)
 	}
 
 	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))

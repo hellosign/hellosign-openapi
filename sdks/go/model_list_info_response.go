@@ -27,8 +27,8 @@ type ListInfoResponse struct {
 	// Number of the page being returned.
 	Page *int32 `json:"page,omitempty"`
 	// Objects returned per page.
-	PageSize             *int32 `json:"page_size,omitempty"`
-	AdditionalProperties map[string]interface{}
+	PageSize             *int32                 `json:"page_size,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _ListInfoResponse ListInfoResponse
@@ -213,6 +213,17 @@ func (o ListInfoResponse) ToMap() (map[string]interface{}, error) {
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "num_pages":
+			continue
+		case "num_results":
+			continue
+		case "page":
+			continue
+		case "page_size":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -222,7 +233,7 @@ func (o ListInfoResponse) ToMap() (map[string]interface{}, error) {
 func (o *ListInfoResponse) UnmarshalJSON(data []byte) (err error) {
 	varListInfoResponse := _ListInfoResponse{}
 
-	err = json.Unmarshal(data, &varListInfoResponse)
+	err = decodeModelJSON(data, &varListInfoResponse)
 
 	if err != nil {
 		return err
@@ -232,7 +243,7 @@ func (o *ListInfoResponse) UnmarshalJSON(data []byte) (err error) {
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "num_pages")
 		delete(additionalProperties, "num_results")
 		delete(additionalProperties, "page")

@@ -27,8 +27,8 @@ type ReportResponse struct {
 	// The (inclusive) end date for the report data in MM/DD/YYYY format.
 	EndDate *string `json:"end_date,omitempty"`
 	// The type(s) of the report you are requesting. Allowed values are \"user_activity\" and \"document_status\". User activity reports contain list of all users and their activity during the specified date range. Document status report contain a list of signature requests created in the specified time range (and their status).
-	ReportType           []string `json:"report_type,omitempty"`
-	AdditionalProperties map[string]interface{}
+	ReportType           []string               `json:"report_type,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _ReportResponse ReportResponse
@@ -202,6 +202,17 @@ func (o ReportResponse) ToMap() (map[string]interface{}, error) {
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "success":
+			continue
+		case "start_date":
+			continue
+		case "end_date":
+			continue
+		case "report_type":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -211,7 +222,7 @@ func (o ReportResponse) ToMap() (map[string]interface{}, error) {
 func (o *ReportResponse) UnmarshalJSON(data []byte) (err error) {
 	varReportResponse := _ReportResponse{}
 
-	err = json.Unmarshal(data, &varReportResponse)
+	err = decodeModelJSON(data, &varReportResponse)
 
 	if err != nil {
 		return err
@@ -221,7 +232,7 @@ func (o *ReportResponse) UnmarshalJSON(data []byte) (err error) {
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "success")
 		delete(additionalProperties, "start_date")
 		delete(additionalProperties, "end_date")

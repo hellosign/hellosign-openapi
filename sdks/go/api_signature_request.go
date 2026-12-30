@@ -69,6 +69,10 @@ func (a *SignatureRequestAPIService) SignatureRequestBulkCreateEmbeddedWithTempl
 		localVarReturnValue *BulkSendJobSendResponse
 	)
 
+	if r.ctx != nil && r.ctx.Err() != nil {
+		return localVarReturnValue, nil, r.ctx.Err()
+	}
+
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SignatureRequestAPIService.SignatureRequestBulkCreateEmbeddedWithTemplate")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
@@ -110,7 +114,7 @@ func (a *SignatureRequestAPIService) SignatureRequestBulkCreateEmbeddedWithTempl
 		localVarPostBody = nil
 		localVarHeaderParams["Content-Type"] = "multipart/form-data"
 	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles, true)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
@@ -128,21 +132,7 @@ func (a *SignatureRequestAPIService) SignatureRequestBulkCreateEmbeddedWithTempl
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		if localVarHTTPResponse.StatusCode >= 400 && localVarHTTPResponse.StatusCode < 500 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
+		return localVarReturnValue, localVarHTTPResponse, responseError(localVarHTTPResponse, localVarBody)
 	}
 
 	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
@@ -202,6 +192,10 @@ func (a *SignatureRequestAPIService) SignatureRequestBulkSendWithTemplateExecute
 		localVarReturnValue *BulkSendJobSendResponse
 	)
 
+	if r.ctx != nil && r.ctx.Err() != nil {
+		return localVarReturnValue, nil, r.ctx.Err()
+	}
+
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SignatureRequestAPIService.SignatureRequestBulkSendWithTemplate")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
@@ -243,7 +237,7 @@ func (a *SignatureRequestAPIService) SignatureRequestBulkSendWithTemplateExecute
 		localVarPostBody = nil
 		localVarHeaderParams["Content-Type"] = "multipart/form-data"
 	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles, true)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
@@ -261,21 +255,7 @@ func (a *SignatureRequestAPIService) SignatureRequestBulkSendWithTemplateExecute
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		if localVarHTTPResponse.StatusCode >= 400 && localVarHTTPResponse.StatusCode < 500 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
+		return localVarReturnValue, localVarHTTPResponse, responseError(localVarHTTPResponse, localVarBody)
 	}
 
 	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
@@ -333,12 +313,19 @@ func (a *SignatureRequestAPIService) SignatureRequestCancelExecute(r ApiSignatur
 		formFiles          []formFile
 	)
 
+	if r.ctx != nil && r.ctx.Err() != nil {
+		return nil, r.ctx.Err()
+	}
+
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SignatureRequestAPIService.SignatureRequestCancel")
 	if err != nil {
 		return nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
 	localVarPath := localBasePath + "/signature_request/cancel/{signature_request_id}"
+	if !validPathID(r.signatureRequestId) {
+		return nil, reportError("invalid signature_request_id path parameter")
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"signature_request_id"+"}", url.PathEscape(parameterValueToString(r.signatureRequestId, "signatureRequestId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -362,7 +349,7 @@ func (a *SignatureRequestAPIService) SignatureRequestCancelExecute(r ApiSignatur
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles, true)
 	if err != nil {
 		return nil, err
 	}
@@ -380,21 +367,7 @@ func (a *SignatureRequestAPIService) SignatureRequestCancelExecute(r ApiSignatur
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		if localVarHTTPResponse.StatusCode >= 400 && localVarHTTPResponse.StatusCode < 500 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarHTTPResponse, newErr
-			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
-		}
-		return localVarHTTPResponse, newErr
+		return localVarHTTPResponse, responseError(localVarHTTPResponse, localVarBody)
 	}
 
 	return localVarHTTPResponse, nil
@@ -443,6 +416,10 @@ func (a *SignatureRequestAPIService) SignatureRequestCreateEmbeddedExecute(r Api
 		localVarReturnValue *SignatureRequestGetResponse
 	)
 
+	if r.ctx != nil && r.ctx.Err() != nil {
+		return localVarReturnValue, nil, r.ctx.Err()
+	}
+
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SignatureRequestAPIService.SignatureRequestCreateEmbedded")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
@@ -484,7 +461,7 @@ func (a *SignatureRequestAPIService) SignatureRequestCreateEmbeddedExecute(r Api
 		localVarPostBody = nil
 		localVarHeaderParams["Content-Type"] = "multipart/form-data"
 	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles, true)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
@@ -502,21 +479,7 @@ func (a *SignatureRequestAPIService) SignatureRequestCreateEmbeddedExecute(r Api
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		if localVarHTTPResponse.StatusCode >= 400 && localVarHTTPResponse.StatusCode < 500 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
+		return localVarReturnValue, localVarHTTPResponse, responseError(localVarHTTPResponse, localVarBody)
 	}
 
 	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
@@ -574,6 +537,10 @@ func (a *SignatureRequestAPIService) SignatureRequestCreateEmbeddedWithTemplateE
 		localVarReturnValue *SignatureRequestGetResponse
 	)
 
+	if r.ctx != nil && r.ctx.Err() != nil {
+		return localVarReturnValue, nil, r.ctx.Err()
+	}
+
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SignatureRequestAPIService.SignatureRequestCreateEmbeddedWithTemplate")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
@@ -615,7 +582,7 @@ func (a *SignatureRequestAPIService) SignatureRequestCreateEmbeddedWithTemplateE
 		localVarPostBody = nil
 		localVarHeaderParams["Content-Type"] = "multipart/form-data"
 	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles, true)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
@@ -633,21 +600,7 @@ func (a *SignatureRequestAPIService) SignatureRequestCreateEmbeddedWithTemplateE
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		if localVarHTTPResponse.StatusCode >= 400 && localVarHTTPResponse.StatusCode < 500 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
+		return localVarReturnValue, localVarHTTPResponse, responseError(localVarHTTPResponse, localVarBody)
 	}
 
 	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
@@ -710,12 +663,19 @@ func (a *SignatureRequestAPIService) SignatureRequestEditExecute(r ApiSignatureR
 		localVarReturnValue *SignatureRequestGetResponse
 	)
 
+	if r.ctx != nil && r.ctx.Err() != nil {
+		return localVarReturnValue, nil, r.ctx.Err()
+	}
+
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SignatureRequestAPIService.SignatureRequestEdit")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
 	localVarPath := localBasePath + "/signature_request/edit/{signature_request_id}"
+	if !validPathID(r.signatureRequestId) {
+		return localVarReturnValue, nil, reportError("invalid signature_request_id path parameter")
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"signature_request_id"+"}", url.PathEscape(parameterValueToString(r.signatureRequestId, "signatureRequestId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -752,7 +712,7 @@ func (a *SignatureRequestAPIService) SignatureRequestEditExecute(r ApiSignatureR
 		localVarPostBody = nil
 		localVarHeaderParams["Content-Type"] = "multipart/form-data"
 	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles, true)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
@@ -770,21 +730,7 @@ func (a *SignatureRequestAPIService) SignatureRequestEditExecute(r ApiSignatureR
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		if localVarHTTPResponse.StatusCode >= 400 && localVarHTTPResponse.StatusCode < 500 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
+		return localVarReturnValue, localVarHTTPResponse, responseError(localVarHTTPResponse, localVarBody)
 	}
 
 	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
@@ -847,12 +793,19 @@ func (a *SignatureRequestAPIService) SignatureRequestEditEmbeddedExecute(r ApiSi
 		localVarReturnValue *SignatureRequestGetResponse
 	)
 
+	if r.ctx != nil && r.ctx.Err() != nil {
+		return localVarReturnValue, nil, r.ctx.Err()
+	}
+
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SignatureRequestAPIService.SignatureRequestEditEmbedded")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
 	localVarPath := localBasePath + "/signature_request/edit_embedded/{signature_request_id}"
+	if !validPathID(r.signatureRequestId) {
+		return localVarReturnValue, nil, reportError("invalid signature_request_id path parameter")
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"signature_request_id"+"}", url.PathEscape(parameterValueToString(r.signatureRequestId, "signatureRequestId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -889,7 +842,7 @@ func (a *SignatureRequestAPIService) SignatureRequestEditEmbeddedExecute(r ApiSi
 		localVarPostBody = nil
 		localVarHeaderParams["Content-Type"] = "multipart/form-data"
 	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles, true)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
@@ -907,21 +860,7 @@ func (a *SignatureRequestAPIService) SignatureRequestEditEmbeddedExecute(r ApiSi
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		if localVarHTTPResponse.StatusCode >= 400 && localVarHTTPResponse.StatusCode < 500 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
+		return localVarReturnValue, localVarHTTPResponse, responseError(localVarHTTPResponse, localVarBody)
 	}
 
 	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
@@ -984,12 +923,19 @@ func (a *SignatureRequestAPIService) SignatureRequestEditEmbeddedWithTemplateExe
 		localVarReturnValue *SignatureRequestGetResponse
 	)
 
+	if r.ctx != nil && r.ctx.Err() != nil {
+		return localVarReturnValue, nil, r.ctx.Err()
+	}
+
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SignatureRequestAPIService.SignatureRequestEditEmbeddedWithTemplate")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
 	localVarPath := localBasePath + "/signature_request/edit_embedded_with_template/{signature_request_id}"
+	if !validPathID(r.signatureRequestId) {
+		return localVarReturnValue, nil, reportError("invalid signature_request_id path parameter")
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"signature_request_id"+"}", url.PathEscape(parameterValueToString(r.signatureRequestId, "signatureRequestId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -1026,7 +972,7 @@ func (a *SignatureRequestAPIService) SignatureRequestEditEmbeddedWithTemplateExe
 		localVarPostBody = nil
 		localVarHeaderParams["Content-Type"] = "multipart/form-data"
 	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles, true)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
@@ -1044,21 +990,7 @@ func (a *SignatureRequestAPIService) SignatureRequestEditEmbeddedWithTemplateExe
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		if localVarHTTPResponse.StatusCode >= 400 && localVarHTTPResponse.StatusCode < 500 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
+		return localVarReturnValue, localVarHTTPResponse, responseError(localVarHTTPResponse, localVarBody)
 	}
 
 	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
@@ -1121,12 +1053,19 @@ func (a *SignatureRequestAPIService) SignatureRequestEditWithTemplateExecute(r A
 		localVarReturnValue *SignatureRequestGetResponse
 	)
 
+	if r.ctx != nil && r.ctx.Err() != nil {
+		return localVarReturnValue, nil, r.ctx.Err()
+	}
+
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SignatureRequestAPIService.SignatureRequestEditWithTemplate")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
 	localVarPath := localBasePath + "/signature_request/edit_with_template/{signature_request_id}"
+	if !validPathID(r.signatureRequestId) {
+		return localVarReturnValue, nil, reportError("invalid signature_request_id path parameter")
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"signature_request_id"+"}", url.PathEscape(parameterValueToString(r.signatureRequestId, "signatureRequestId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -1163,7 +1102,7 @@ func (a *SignatureRequestAPIService) SignatureRequestEditWithTemplateExecute(r A
 		localVarPostBody = nil
 		localVarHeaderParams["Content-Type"] = "multipart/form-data"
 	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles, true)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
@@ -1181,21 +1120,7 @@ func (a *SignatureRequestAPIService) SignatureRequestEditWithTemplateExecute(r A
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		if localVarHTTPResponse.StatusCode >= 400 && localVarHTTPResponse.StatusCode < 500 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
+		return localVarReturnValue, localVarHTTPResponse, responseError(localVarHTTPResponse, localVarBody)
 	}
 
 	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
@@ -1225,6 +1150,7 @@ func (r ApiSignatureRequestFilesRequest) FileType(fileType string) ApiSignatureR
 
 // Execute returns a temporary file positioned at its start.
 // The caller must close the file and remove it by name after use.
+// The response body has an independent cursor valid while the file is open.
 func (r ApiSignatureRequestFilesRequest) Execute() (*os.File, *http.Response, error) {
 	return r.ApiService.SignatureRequestFilesExecute(r)
 }
@@ -1259,12 +1185,19 @@ func (a *SignatureRequestAPIService) SignatureRequestFilesExecute(r ApiSignature
 		localVarReturnValue *os.File
 	)
 
+	if r.ctx != nil && r.ctx.Err() != nil {
+		return localVarReturnValue, nil, r.ctx.Err()
+	}
+
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SignatureRequestAPIService.SignatureRequestFiles")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
 	localVarPath := localBasePath + "/signature_request/files/{signature_request_id}"
+	if !validPathID(r.signatureRequestId) {
+		return localVarReturnValue, nil, reportError("invalid signature_request_id path parameter")
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"signature_request_id"+"}", url.PathEscape(parameterValueToString(r.signatureRequestId, "signatureRequestId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -1295,7 +1228,7 @@ func (a *SignatureRequestAPIService) SignatureRequestFilesExecute(r ApiSignature
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles, true)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
@@ -1305,6 +1238,10 @@ func (a *SignatureRequestAPIService) SignatureRequestFilesExecute(r ApiSignature
 		return localVarReturnValue, localVarHTTPResponse, err
 	}
 
+	if localVarHTTPResponse.StatusCode >= 200 && localVarHTTPResponse.StatusCode < 300 {
+		localVarReturnValue, err = saveDownload(r.ctx, localVarHTTPResponse)
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
 	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
 	localVarHTTPResponse.Body.Close()
 	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
@@ -1313,30 +1250,7 @@ func (a *SignatureRequestAPIService) SignatureRequestFilesExecute(r ApiSignature
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		if localVarHTTPResponse.StatusCode >= 400 && localVarHTTPResponse.StatusCode < 500 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
+		return localVarReturnValue, localVarHTTPResponse, responseError(localVarHTTPResponse, localVarBody)
 	}
 
 	return localVarReturnValue, localVarHTTPResponse, nil
@@ -1382,12 +1296,19 @@ func (a *SignatureRequestAPIService) SignatureRequestFilesAsDataUriExecute(r Api
 		localVarReturnValue *FileResponseDataUri
 	)
 
+	if r.ctx != nil && r.ctx.Err() != nil {
+		return localVarReturnValue, nil, r.ctx.Err()
+	}
+
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SignatureRequestAPIService.SignatureRequestFilesAsDataUri")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
 	localVarPath := localBasePath + "/signature_request/files_as_data_uri/{signature_request_id}"
+	if !validPathID(r.signatureRequestId) {
+		return localVarReturnValue, nil, reportError("invalid signature_request_id path parameter")
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"signature_request_id"+"}", url.PathEscape(parameterValueToString(r.signatureRequestId, "signatureRequestId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -1411,7 +1332,7 @@ func (a *SignatureRequestAPIService) SignatureRequestFilesAsDataUriExecute(r Api
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles, true)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
@@ -1429,21 +1350,7 @@ func (a *SignatureRequestAPIService) SignatureRequestFilesAsDataUriExecute(r Api
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		if localVarHTTPResponse.StatusCode >= 400 && localVarHTTPResponse.StatusCode < 500 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
+		return localVarReturnValue, localVarHTTPResponse, responseError(localVarHTTPResponse, localVarBody)
 	}
 
 	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
@@ -1505,12 +1412,19 @@ func (a *SignatureRequestAPIService) SignatureRequestFilesAsFileUrlExecute(r Api
 		localVarReturnValue *FileResponse
 	)
 
+	if r.ctx != nil && r.ctx.Err() != nil {
+		return localVarReturnValue, nil, r.ctx.Err()
+	}
+
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SignatureRequestAPIService.SignatureRequestFilesAsFileUrl")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
 	localVarPath := localBasePath + "/signature_request/files_as_file_url/{signature_request_id}"
+	if !validPathID(r.signatureRequestId) {
+		return localVarReturnValue, nil, reportError("invalid signature_request_id path parameter")
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"signature_request_id"+"}", url.PathEscape(parameterValueToString(r.signatureRequestId, "signatureRequestId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -1541,7 +1455,7 @@ func (a *SignatureRequestAPIService) SignatureRequestFilesAsFileUrlExecute(r Api
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles, true)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
@@ -1559,21 +1473,7 @@ func (a *SignatureRequestAPIService) SignatureRequestFilesAsFileUrlExecute(r Api
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		if localVarHTTPResponse.StatusCode >= 400 && localVarHTTPResponse.StatusCode < 500 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
+		return localVarReturnValue, localVarHTTPResponse, responseError(localVarHTTPResponse, localVarBody)
 	}
 
 	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
@@ -1626,12 +1526,19 @@ func (a *SignatureRequestAPIService) SignatureRequestGetExecute(r ApiSignatureRe
 		localVarReturnValue *SignatureRequestGetResponse
 	)
 
+	if r.ctx != nil && r.ctx.Err() != nil {
+		return localVarReturnValue, nil, r.ctx.Err()
+	}
+
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SignatureRequestAPIService.SignatureRequestGet")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
 	localVarPath := localBasePath + "/signature_request/{signature_request_id}"
+	if !validPathID(r.signatureRequestId) {
+		return localVarReturnValue, nil, reportError("invalid signature_request_id path parameter")
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"signature_request_id"+"}", url.PathEscape(parameterValueToString(r.signatureRequestId, "signatureRequestId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -1655,7 +1562,7 @@ func (a *SignatureRequestAPIService) SignatureRequestGetExecute(r ApiSignatureRe
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles, true)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
@@ -1673,21 +1580,7 @@ func (a *SignatureRequestAPIService) SignatureRequestGetExecute(r ApiSignatureRe
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		if localVarHTTPResponse.StatusCode >= 400 && localVarHTTPResponse.StatusCode < 500 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
+		return localVarReturnValue, localVarHTTPResponse, responseError(localVarHTTPResponse, localVarBody)
 	}
 
 	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
@@ -1767,6 +1660,10 @@ func (a *SignatureRequestAPIService) SignatureRequestListExecute(r ApiSignatureR
 		localVarReturnValue *SignatureRequestListResponse
 	)
 
+	if r.ctx != nil && r.ctx.Err() != nil {
+		return localVarReturnValue, nil, r.ctx.Err()
+	}
+
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SignatureRequestAPIService.SignatureRequestList")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
@@ -1815,7 +1712,7 @@ func (a *SignatureRequestAPIService) SignatureRequestListExecute(r ApiSignatureR
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles, true)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
@@ -1833,21 +1730,7 @@ func (a *SignatureRequestAPIService) SignatureRequestListExecute(r ApiSignatureR
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		if localVarHTTPResponse.StatusCode >= 400 && localVarHTTPResponse.StatusCode < 500 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
+		return localVarReturnValue, localVarHTTPResponse, responseError(localVarHTTPResponse, localVarBody)
 	}
 
 	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
@@ -1900,12 +1783,19 @@ func (a *SignatureRequestAPIService) SignatureRequestReleaseHoldExecute(r ApiSig
 		localVarReturnValue *SignatureRequestGetResponse
 	)
 
+	if r.ctx != nil && r.ctx.Err() != nil {
+		return localVarReturnValue, nil, r.ctx.Err()
+	}
+
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SignatureRequestAPIService.SignatureRequestReleaseHold")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
 	localVarPath := localBasePath + "/signature_request/release_hold/{signature_request_id}"
+	if !validPathID(r.signatureRequestId) {
+		return localVarReturnValue, nil, reportError("invalid signature_request_id path parameter")
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"signature_request_id"+"}", url.PathEscape(parameterValueToString(r.signatureRequestId, "signatureRequestId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -1929,7 +1819,7 @@ func (a *SignatureRequestAPIService) SignatureRequestReleaseHoldExecute(r ApiSig
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles, true)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
@@ -1947,21 +1837,7 @@ func (a *SignatureRequestAPIService) SignatureRequestReleaseHoldExecute(r ApiSig
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		if localVarHTTPResponse.StatusCode >= 400 && localVarHTTPResponse.StatusCode < 500 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
+		return localVarReturnValue, localVarHTTPResponse, responseError(localVarHTTPResponse, localVarBody)
 	}
 
 	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
@@ -2022,12 +1898,19 @@ func (a *SignatureRequestAPIService) SignatureRequestRemindExecute(r ApiSignatur
 		localVarReturnValue *SignatureRequestGetResponse
 	)
 
+	if r.ctx != nil && r.ctx.Err() != nil {
+		return localVarReturnValue, nil, r.ctx.Err()
+	}
+
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SignatureRequestAPIService.SignatureRequestRemind")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
 	localVarPath := localBasePath + "/signature_request/remind/{signature_request_id}"
+	if !validPathID(r.signatureRequestId) {
+		return localVarReturnValue, nil, reportError("invalid signature_request_id path parameter")
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"signature_request_id"+"}", url.PathEscape(parameterValueToString(r.signatureRequestId, "signatureRequestId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -2056,7 +1939,7 @@ func (a *SignatureRequestAPIService) SignatureRequestRemindExecute(r ApiSignatur
 	}
 	// body params
 	localVarPostBody = r.signatureRequestRemindRequest
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles, true)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
@@ -2074,21 +1957,7 @@ func (a *SignatureRequestAPIService) SignatureRequestRemindExecute(r ApiSignatur
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		if localVarHTTPResponse.StatusCode >= 400 && localVarHTTPResponse.StatusCode < 500 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
+		return localVarReturnValue, localVarHTTPResponse, responseError(localVarHTTPResponse, localVarBody)
 	}
 
 	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
@@ -2142,12 +2011,19 @@ func (a *SignatureRequestAPIService) SignatureRequestRemoveExecute(r ApiSignatur
 		formFiles          []formFile
 	)
 
+	if r.ctx != nil && r.ctx.Err() != nil {
+		return nil, r.ctx.Err()
+	}
+
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SignatureRequestAPIService.SignatureRequestRemove")
 	if err != nil {
 		return nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
 	localVarPath := localBasePath + "/signature_request/remove/{signature_request_id}"
+	if !validPathID(r.signatureRequestId) {
+		return nil, reportError("invalid signature_request_id path parameter")
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"signature_request_id"+"}", url.PathEscape(parameterValueToString(r.signatureRequestId, "signatureRequestId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -2171,7 +2047,7 @@ func (a *SignatureRequestAPIService) SignatureRequestRemoveExecute(r ApiSignatur
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles, true)
 	if err != nil {
 		return nil, err
 	}
@@ -2189,21 +2065,7 @@ func (a *SignatureRequestAPIService) SignatureRequestRemoveExecute(r ApiSignatur
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		if localVarHTTPResponse.StatusCode >= 400 && localVarHTTPResponse.StatusCode < 500 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarHTTPResponse, newErr
-			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
-		}
-		return localVarHTTPResponse, newErr
+		return localVarHTTPResponse, responseError(localVarHTTPResponse, localVarBody)
 	}
 
 	return localVarHTTPResponse, nil
@@ -2252,6 +2114,10 @@ func (a *SignatureRequestAPIService) SignatureRequestSendExecute(r ApiSignatureR
 		localVarReturnValue *SignatureRequestGetResponse
 	)
 
+	if r.ctx != nil && r.ctx.Err() != nil {
+		return localVarReturnValue, nil, r.ctx.Err()
+	}
+
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SignatureRequestAPIService.SignatureRequestSend")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
@@ -2293,7 +2159,7 @@ func (a *SignatureRequestAPIService) SignatureRequestSendExecute(r ApiSignatureR
 		localVarPostBody = nil
 		localVarHeaderParams["Content-Type"] = "multipart/form-data"
 	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles, true)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
@@ -2311,21 +2177,7 @@ func (a *SignatureRequestAPIService) SignatureRequestSendExecute(r ApiSignatureR
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		if localVarHTTPResponse.StatusCode >= 400 && localVarHTTPResponse.StatusCode < 500 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
+		return localVarReturnValue, localVarHTTPResponse, responseError(localVarHTTPResponse, localVarBody)
 	}
 
 	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
@@ -2383,6 +2235,10 @@ func (a *SignatureRequestAPIService) SignatureRequestSendWithTemplateExecute(r A
 		localVarReturnValue *SignatureRequestGetResponse
 	)
 
+	if r.ctx != nil && r.ctx.Err() != nil {
+		return localVarReturnValue, nil, r.ctx.Err()
+	}
+
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SignatureRequestAPIService.SignatureRequestSendWithTemplate")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
@@ -2424,7 +2280,7 @@ func (a *SignatureRequestAPIService) SignatureRequestSendWithTemplateExecute(r A
 		localVarPostBody = nil
 		localVarHeaderParams["Content-Type"] = "multipart/form-data"
 	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles, true)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
@@ -2442,21 +2298,7 @@ func (a *SignatureRequestAPIService) SignatureRequestSendWithTemplateExecute(r A
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		if localVarHTTPResponse.StatusCode >= 400 && localVarHTTPResponse.StatusCode < 500 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
+		return localVarReturnValue, localVarHTTPResponse, responseError(localVarHTTPResponse, localVarBody)
 	}
 
 	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
@@ -2519,12 +2361,19 @@ func (a *SignatureRequestAPIService) SignatureRequestUpdateExecute(r ApiSignatur
 		localVarReturnValue *SignatureRequestGetResponse
 	)
 
+	if r.ctx != nil && r.ctx.Err() != nil {
+		return localVarReturnValue, nil, r.ctx.Err()
+	}
+
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SignatureRequestAPIService.SignatureRequestUpdate")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
 	localVarPath := localBasePath + "/signature_request/update/{signature_request_id}"
+	if !validPathID(r.signatureRequestId) {
+		return localVarReturnValue, nil, reportError("invalid signature_request_id path parameter")
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"signature_request_id"+"}", url.PathEscape(parameterValueToString(r.signatureRequestId, "signatureRequestId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -2553,7 +2402,7 @@ func (a *SignatureRequestAPIService) SignatureRequestUpdateExecute(r ApiSignatur
 	}
 	// body params
 	localVarPostBody = r.signatureRequestUpdateRequest
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles, true)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
@@ -2571,21 +2420,7 @@ func (a *SignatureRequestAPIService) SignatureRequestUpdateExecute(r ApiSignatur
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		if localVarHTTPResponse.StatusCode >= 400 && localVarHTTPResponse.StatusCode < 500 {
-			var v ErrorResponse
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
+		return localVarReturnValue, localVarHTTPResponse, responseError(localVarHTTPResponse, localVarBody)
 	}
 
 	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))

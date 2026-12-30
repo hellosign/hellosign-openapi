@@ -28,8 +28,8 @@ type OAuthTokenRefreshRequest struct {
 	// The client ID for your API app. Required for new API apps. To enhance security, we recommend making it required for existing apps in your app settings.
 	ClientId *string `json:"client_id,omitempty"`
 	// The client secret for your API app. Required for new API apps. To enhance security, we recommend making it required for existing apps in your app settings.
-	ClientSecret         *string `json:"client_secret,omitempty"`
-	AdditionalProperties map[string]interface{}
+	ClientSecret         *string                `json:"client_secret,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _OAuthTokenRefreshRequest OAuthTokenRefreshRequest
@@ -187,6 +187,17 @@ func (o OAuthTokenRefreshRequest) ToMap() (map[string]interface{}, error) {
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "grant_type":
+			continue
+		case "refresh_token":
+			continue
+		case "client_id":
+			continue
+		case "client_secret":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -204,7 +215,7 @@ func (o *OAuthTokenRefreshRequest) UnmarshalJSON(data []byte) (err error) {
 
 	allProperties := make(map[string]interface{})
 
-	err = json.Unmarshal(data, &allProperties)
+	err = decodeModelJSON(data, &allProperties)
 
 	if err != nil {
 		return err
@@ -218,7 +229,7 @@ func (o *OAuthTokenRefreshRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varOAuthTokenRefreshRequest := _OAuthTokenRefreshRequest{}
 
-	err = json.Unmarshal(data, &varOAuthTokenRefreshRequest)
+	err = decodeModelJSON(data, &varOAuthTokenRefreshRequest)
 
 	if err != nil {
 		return err
@@ -228,7 +239,7 @@ func (o *OAuthTokenRefreshRequest) UnmarshalJSON(data []byte) (err error) {
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "grant_type")
 		delete(additionalProperties, "refresh_token")
 		delete(additionalProperties, "client_id")

@@ -80,8 +80,8 @@ type UnclaimedDraftCreateEmbeddedWithTemplateRequest struct {
 	// This allows the requester to specify whether the user is allowed to provide email addresses to CC when claiming the draft.
 	AllowCcs *bool `json:"allow_ccs,omitempty"`
 	// Controls which signer experience settings the sender can change and sets defaults for the signing experience. Omitted values inherit saved settings where available.
-	SenderOptions        *SubSenderOptions `json:"sender_options,omitempty"`
-	AdditionalProperties map[string]interface{}
+	SenderOptions        *SubSenderOptions      `json:"sender_options,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _UnclaimedDraftCreateEmbeddedWithTemplateRequest UnclaimedDraftCreateEmbeddedWithTemplateRequest
@@ -1225,6 +1225,71 @@ func (o UnclaimedDraftCreateEmbeddedWithTemplateRequest) ToMap() (map[string]int
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "allow_decline":
+			continue
+		case "allow_reassign":
+			continue
+		case "ccs":
+			continue
+		case "client_id":
+			continue
+		case "custom_fields":
+			continue
+		case "editor_options":
+			continue
+		case "field_options":
+			continue
+		case "files":
+			continue
+		case "file_urls":
+			continue
+		case "force_signer_roles":
+			continue
+		case "force_subject_message":
+			continue
+		case "hold_request":
+			continue
+		case "is_for_embedded_signing":
+			continue
+		case "message":
+			continue
+		case "metadata":
+			continue
+		case "preview_only":
+			continue
+		case "requester_email_address":
+			continue
+		case "requesting_redirect_url":
+			continue
+		case "show_preview":
+			continue
+		case "show_progress_stepper":
+			continue
+		case "signers":
+			continue
+		case "signing_options":
+			continue
+		case "signing_redirect_url":
+			continue
+		case "skip_me_now":
+			continue
+		case "subject":
+			continue
+		case "template_ids":
+			continue
+		case "test_mode":
+			continue
+		case "title":
+			continue
+		case "populate_auto_fill_fields":
+			continue
+		case "allow_ccs":
+			continue
+		case "sender_options":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -1243,7 +1308,7 @@ func (o *UnclaimedDraftCreateEmbeddedWithTemplateRequest) UnmarshalJSON(data []b
 
 	allProperties := make(map[string]interface{})
 
-	err = json.Unmarshal(data, &allProperties)
+	err = decodeModelJSON(data, &allProperties)
 
 	if err != nil {
 		return err
@@ -1257,7 +1322,7 @@ func (o *UnclaimedDraftCreateEmbeddedWithTemplateRequest) UnmarshalJSON(data []b
 
 	varUnclaimedDraftCreateEmbeddedWithTemplateRequest := _UnclaimedDraftCreateEmbeddedWithTemplateRequest{}
 
-	err = json.Unmarshal(data, &varUnclaimedDraftCreateEmbeddedWithTemplateRequest)
+	err = decodeModelJSON(data, &varUnclaimedDraftCreateEmbeddedWithTemplateRequest)
 
 	if err != nil {
 		return err
@@ -1267,7 +1332,7 @@ func (o *UnclaimedDraftCreateEmbeddedWithTemplateRequest) UnmarshalJSON(data []b
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "allow_decline")
 		delete(additionalProperties, "allow_reassign")
 		delete(additionalProperties, "ccs")

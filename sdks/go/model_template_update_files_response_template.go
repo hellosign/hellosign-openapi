@@ -24,8 +24,8 @@ type TemplateUpdateFilesResponseTemplate struct {
 	TemplateId *string `json:"template_id,omitempty"`
 	// A list of warnings.
 	// Deprecated
-	Warnings             []WarningResponse `json:"warnings,omitempty"`
-	AdditionalProperties map[string]interface{}
+	Warnings             []WarningResponse      `json:"warnings,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _TemplateUpdateFilesResponseTemplate TemplateUpdateFilesResponseTemplate
@@ -132,6 +132,13 @@ func (o TemplateUpdateFilesResponseTemplate) ToMap() (map[string]interface{}, er
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "template_id":
+			continue
+		case "warnings":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -141,7 +148,7 @@ func (o TemplateUpdateFilesResponseTemplate) ToMap() (map[string]interface{}, er
 func (o *TemplateUpdateFilesResponseTemplate) UnmarshalJSON(data []byte) (err error) {
 	varTemplateUpdateFilesResponseTemplate := _TemplateUpdateFilesResponseTemplate{}
 
-	err = json.Unmarshal(data, &varTemplateUpdateFilesResponseTemplate)
+	err = decodeModelJSON(data, &varTemplateUpdateFilesResponseTemplate)
 
 	if err != nil {
 		return err
@@ -151,7 +158,7 @@ func (o *TemplateUpdateFilesResponseTemplate) UnmarshalJSON(data []byte) (err er
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "template_id")
 		delete(additionalProperties, "warnings")
 		o.AdditionalProperties = additionalProperties

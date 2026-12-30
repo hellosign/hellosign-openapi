@@ -46,8 +46,8 @@ type SubFormFieldsPerDocumentRadio struct {
 	// String referencing group defined in `form_field_groups` parameter.
 	Group string `json:"group"`
 	// `true` for checking the radio field by default, otherwise `false`. Only one radio field per group can be `true`.
-	IsChecked            bool `json:"is_checked"`
-	AdditionalProperties map[string]interface{}
+	IsChecked            bool                   `json:"is_checked"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _SubFormFieldsPerDocumentRadio SubFormFieldsPerDocumentRadio
@@ -450,6 +450,35 @@ func (o SubFormFieldsPerDocumentRadio) ToMap() (map[string]interface{}, error) {
 	toSerialize["is_checked"] = o.IsChecked
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "document_index":
+			continue
+		case "api_id":
+			continue
+		case "height":
+			continue
+		case "name":
+			continue
+		case "page":
+			continue
+		case "required":
+			continue
+		case "signer":
+			continue
+		case "type":
+			continue
+		case "width":
+			continue
+		case "x":
+			continue
+		case "y":
+			continue
+		case "group":
+			continue
+		case "is_checked":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -476,7 +505,7 @@ func (o *SubFormFieldsPerDocumentRadio) UnmarshalJSON(data []byte) (err error) {
 
 	allProperties := make(map[string]interface{})
 
-	err = json.Unmarshal(data, &allProperties)
+	err = decodeModelJSON(data, &allProperties)
 
 	if err != nil {
 		return err
@@ -490,7 +519,7 @@ func (o *SubFormFieldsPerDocumentRadio) UnmarshalJSON(data []byte) (err error) {
 
 	varSubFormFieldsPerDocumentRadio := _SubFormFieldsPerDocumentRadio{}
 
-	err = json.Unmarshal(data, &varSubFormFieldsPerDocumentRadio)
+	err = decodeModelJSON(data, &varSubFormFieldsPerDocumentRadio)
 
 	if err != nil {
 		return err
@@ -500,7 +529,7 @@ func (o *SubFormFieldsPerDocumentRadio) UnmarshalJSON(data []byte) (err error) {
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "document_index")
 		delete(additionalProperties, "api_id")
 		delete(additionalProperties, "height")

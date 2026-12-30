@@ -27,8 +27,8 @@ type TemplateResponseAccountQuota struct {
 	// Signature requests remaining.
 	DocumentsLeft *int32 `json:"documents_left,omitempty"`
 	// SMS verifications remaining.
-	SmsVerificationsLeft *int32 `json:"sms_verifications_left,omitempty"`
-	AdditionalProperties map[string]interface{}
+	SmsVerificationsLeft *int32                 `json:"sms_verifications_left,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _TemplateResponseAccountQuota TemplateResponseAccountQuota
@@ -202,6 +202,17 @@ func (o TemplateResponseAccountQuota) ToMap() (map[string]interface{}, error) {
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "templates_left":
+			continue
+		case "api_signature_requests_left":
+			continue
+		case "documents_left":
+			continue
+		case "sms_verifications_left":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -211,7 +222,7 @@ func (o TemplateResponseAccountQuota) ToMap() (map[string]interface{}, error) {
 func (o *TemplateResponseAccountQuota) UnmarshalJSON(data []byte) (err error) {
 	varTemplateResponseAccountQuota := _TemplateResponseAccountQuota{}
 
-	err = json.Unmarshal(data, &varTemplateResponseAccountQuota)
+	err = decodeModelJSON(data, &varTemplateResponseAccountQuota)
 
 	if err != nil {
 		return err
@@ -221,7 +232,7 @@ func (o *TemplateResponseAccountQuota) UnmarshalJSON(data []byte) (err error) {
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "templates_left")
 		delete(additionalProperties, "api_signature_requests_left")
 		delete(additionalProperties, "documents_left")

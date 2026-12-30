@@ -35,6 +35,7 @@ func (v TemplateResponseDocumentCustomFieldCheckbox) AsBase() TemplateResponseDo
 }
 
 // GetActualInstance returns the concrete field pointer for a type switch.
+// Future response variants are preserved as json.RawMessage.
 func (v TemplateResponseDocumentCustomFieldBase) GetActualInstance() any { return v.value }
 
 func (v TemplateResponseDocumentCustomFieldBase) MarshalJSON() ([]byte, error) {
@@ -58,6 +59,10 @@ func (v *TemplateResponseDocumentCustomFieldBase) UnmarshalJSON(data []byte) err
 	case "checkbox":
 		value = new(TemplateResponseDocumentCustomFieldCheckbox)
 	default:
+		if tag.Type != "" {
+			v.value = append(json.RawMessage(nil), data...)
+			return nil
+		}
 		return fmt.Errorf("unknown TemplateResponseDocumentCustomFieldBase type %q", tag.Type)
 	}
 	if err := json.Unmarshal(data, value); err != nil {

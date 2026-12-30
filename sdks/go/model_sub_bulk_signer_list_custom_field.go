@@ -24,8 +24,8 @@ type SubBulkSignerListCustomField struct {
 	// The name of the custom field. Must be the field's `name` or `api_id`.
 	Name string `json:"name"`
 	// The value of the custom field.
-	Value                string `json:"value"`
-	AdditionalProperties map[string]interface{}
+	Value                string                 `json:"value"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _SubBulkSignerListCustomField SubBulkSignerListCustomField
@@ -111,6 +111,13 @@ func (o SubBulkSignerListCustomField) ToMap() (map[string]interface{}, error) {
 	toSerialize["value"] = o.Value
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "name":
+			continue
+		case "value":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -128,7 +135,7 @@ func (o *SubBulkSignerListCustomField) UnmarshalJSON(data []byte) (err error) {
 
 	allProperties := make(map[string]interface{})
 
-	err = json.Unmarshal(data, &allProperties)
+	err = decodeModelJSON(data, &allProperties)
 
 	if err != nil {
 		return err
@@ -142,7 +149,7 @@ func (o *SubBulkSignerListCustomField) UnmarshalJSON(data []byte) (err error) {
 
 	varSubBulkSignerListCustomField := _SubBulkSignerListCustomField{}
 
-	err = json.Unmarshal(data, &varSubBulkSignerListCustomField)
+	err = decodeModelJSON(data, &varSubBulkSignerListCustomField)
 
 	if err != nil {
 		return err
@@ -152,7 +159,7 @@ func (o *SubBulkSignerListCustomField) UnmarshalJSON(data []byte) (err error) {
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "name")
 		delete(additionalProperties, "value")
 		o.AdditionalProperties = additionalProperties

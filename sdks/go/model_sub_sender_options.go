@@ -23,8 +23,8 @@ type SubSenderOptions struct {
 	// Use `editable` to show the controls and let the sender change the settings, `readonly` to show the controls without allowing changes, or `hidden` to hide the controls while applying the configured settings. When omitted, the control mode inherits the saved setting. If there is no saved setting, the controls are editable for drafts without templates and read-only for drafts with templates, subject to existing visibility restrictions. Conflicting control modes across templates use `readonly` and return a warning.
 	SignerExperienceControl *string `json:"signer_experience_control,omitempty"`
 	// Default settings for the signing experience. Each omitted setting inherits the saved template or draft setting where available. For a draft that combines templates, form view must be supported by all templates. If they support form view but have different defaults and you omit `form_view`, the signer starts with form view off and may turn it on. The response includes a warning.
-	SignerExperience     *SubSignerExperience `json:"signer_experience,omitempty"`
-	AdditionalProperties map[string]interface{}
+	SignerExperience     *SubSignerExperience   `json:"signer_experience,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _SubSenderOptions SubSenderOptions
@@ -128,6 +128,13 @@ func (o SubSenderOptions) ToMap() (map[string]interface{}, error) {
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "signer_experience_control":
+			continue
+		case "signer_experience":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -137,7 +144,7 @@ func (o SubSenderOptions) ToMap() (map[string]interface{}, error) {
 func (o *SubSenderOptions) UnmarshalJSON(data []byte) (err error) {
 	varSubSenderOptions := _SubSenderOptions{}
 
-	err = json.Unmarshal(data, &varSubSenderOptions)
+	err = decodeModelJSON(data, &varSubSenderOptions)
 
 	if err != nil {
 		return err
@@ -147,7 +154,7 @@ func (o *SubSenderOptions) UnmarshalJSON(data []byte) (err error) {
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "signer_experience_control")
 		delete(additionalProperties, "signer_experience")
 		o.AdditionalProperties = additionalProperties

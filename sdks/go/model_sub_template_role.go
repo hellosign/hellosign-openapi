@@ -23,8 +23,8 @@ type SubTemplateRole struct {
 	// The role name of the signer that will be displayed when the template is used to create a signature request.
 	Name *string `json:"name,omitempty"`
 	// The order in which this signer role is required to sign.
-	Order                NullableInt32 `json:"order,omitempty"`
-	AdditionalProperties map[string]interface{}
+	Order                NullableInt32          `json:"order,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _SubTemplateRole SubTemplateRole
@@ -139,6 +139,13 @@ func (o SubTemplateRole) ToMap() (map[string]interface{}, error) {
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "name":
+			continue
+		case "order":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -148,7 +155,7 @@ func (o SubTemplateRole) ToMap() (map[string]interface{}, error) {
 func (o *SubTemplateRole) UnmarshalJSON(data []byte) (err error) {
 	varSubTemplateRole := _SubTemplateRole{}
 
-	err = json.Unmarshal(data, &varSubTemplateRole)
+	err = decodeModelJSON(data, &varSubTemplateRole)
 
 	if err != nil {
 		return err
@@ -158,7 +165,7 @@ func (o *SubTemplateRole) UnmarshalJSON(data []byte) (err error) {
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "name")
 		delete(additionalProperties, "order")
 		o.AdditionalProperties = additionalProperties

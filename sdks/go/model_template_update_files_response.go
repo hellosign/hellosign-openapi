@@ -22,7 +22,7 @@ var _ MappedNullable = &TemplateUpdateFilesResponse{}
 // TemplateUpdateFilesResponse struct for TemplateUpdateFilesResponse
 type TemplateUpdateFilesResponse struct {
 	Template             TemplateUpdateFilesResponseTemplate `json:"template"`
-	AdditionalProperties map[string]interface{}
+	AdditionalProperties map[string]interface{}              `json:"-"`
 }
 
 type _TemplateUpdateFilesResponse TemplateUpdateFilesResponse
@@ -82,6 +82,11 @@ func (o TemplateUpdateFilesResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize["template"] = o.Template
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "template":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -98,7 +103,7 @@ func (o *TemplateUpdateFilesResponse) UnmarshalJSON(data []byte) (err error) {
 
 	allProperties := make(map[string]interface{})
 
-	err = json.Unmarshal(data, &allProperties)
+	err = decodeModelJSON(data, &allProperties)
 
 	if err != nil {
 		return err
@@ -112,7 +117,7 @@ func (o *TemplateUpdateFilesResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varTemplateUpdateFilesResponse := _TemplateUpdateFilesResponse{}
 
-	err = json.Unmarshal(data, &varTemplateUpdateFilesResponse)
+	err = decodeModelJSON(data, &varTemplateUpdateFilesResponse)
 
 	if err != nil {
 		return err
@@ -122,7 +127,7 @@ func (o *TemplateUpdateFilesResponse) UnmarshalJSON(data []byte) (err error) {
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "template")
 		o.AdditionalProperties = additionalProperties
 	}

@@ -21,8 +21,8 @@ var _ MappedNullable = &AccountResponseUsage{}
 // AccountResponseUsage Details concerning monthly usage
 type AccountResponseUsage struct {
 	// Number of fax pages sent
-	FaxPagesSent         NullableInt32 `json:"fax_pages_sent,omitempty"`
-	AdditionalProperties map[string]interface{}
+	FaxPagesSent         NullableInt32          `json:"fax_pages_sent,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _AccountResponseUsage AccountResponseUsage
@@ -102,6 +102,11 @@ func (o AccountResponseUsage) ToMap() (map[string]interface{}, error) {
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "fax_pages_sent":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -111,7 +116,7 @@ func (o AccountResponseUsage) ToMap() (map[string]interface{}, error) {
 func (o *AccountResponseUsage) UnmarshalJSON(data []byte) (err error) {
 	varAccountResponseUsage := _AccountResponseUsage{}
 
-	err = json.Unmarshal(data, &varAccountResponseUsage)
+	err = decodeModelJSON(data, &varAccountResponseUsage)
 
 	if err != nil {
 		return err
@@ -121,7 +126,7 @@ func (o *AccountResponseUsage) UnmarshalJSON(data []byte) (err error) {
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "fax_pages_sent")
 		o.AdditionalProperties = additionalProperties
 	}

@@ -23,8 +23,8 @@ type TemplateResponseDocumentFieldGroupRule struct {
 	// Examples: `require_0-1` `require_1` `require_1-ormore`  - Check out the list of [acceptable `requirement` checkbox type values](/api/reference/constants/#checkbox-field-grouping). - Check out the list of [acceptable `requirement` radio type fields](/api/reference/constants/#radio-field-grouping). - Radio groups require **at least** two fields per group.
 	Requirement *string `json:"requirement,omitempty"`
 	// Name of the group
-	GroupLabel           *string `json:"groupLabel,omitempty"`
-	AdditionalProperties map[string]interface{}
+	GroupLabel           *string                `json:"groupLabel,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _TemplateResponseDocumentFieldGroupRule TemplateResponseDocumentFieldGroupRule
@@ -128,6 +128,13 @@ func (o TemplateResponseDocumentFieldGroupRule) ToMap() (map[string]interface{},
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "requirement":
+			continue
+		case "groupLabel":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -137,7 +144,7 @@ func (o TemplateResponseDocumentFieldGroupRule) ToMap() (map[string]interface{},
 func (o *TemplateResponseDocumentFieldGroupRule) UnmarshalJSON(data []byte) (err error) {
 	varTemplateResponseDocumentFieldGroupRule := _TemplateResponseDocumentFieldGroupRule{}
 
-	err = json.Unmarshal(data, &varTemplateResponseDocumentFieldGroupRule)
+	err = decodeModelJSON(data, &varTemplateResponseDocumentFieldGroupRule)
 
 	if err != nil {
 		return err
@@ -147,7 +154,7 @@ func (o *TemplateResponseDocumentFieldGroupRule) UnmarshalJSON(data []byte) (err
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "requirement")
 		delete(additionalProperties, "groupLabel")
 		o.AdditionalProperties = additionalProperties

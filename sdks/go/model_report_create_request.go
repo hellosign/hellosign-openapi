@@ -26,8 +26,8 @@ type ReportCreateRequest struct {
 	// The type(s) of the report you are requesting. Allowed values are `user_activity` and `document_status`. User activity reports contain list of all users and their activity during the specified date range. Document status report contain a list of signature requests created in the specified time range (and their status).
 	ReportType []string `json:"report_type"`
 	// The (inclusive) start date for the report data in `MM/DD/YYYY` format.
-	StartDate            string `json:"start_date"`
-	AdditionalProperties map[string]interface{}
+	StartDate            string                 `json:"start_date"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _ReportCreateRequest ReportCreateRequest
@@ -139,6 +139,15 @@ func (o ReportCreateRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize["start_date"] = o.StartDate
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "end_date":
+			continue
+		case "report_type":
+			continue
+		case "start_date":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -157,7 +166,7 @@ func (o *ReportCreateRequest) UnmarshalJSON(data []byte) (err error) {
 
 	allProperties := make(map[string]interface{})
 
-	err = json.Unmarshal(data, &allProperties)
+	err = decodeModelJSON(data, &allProperties)
 
 	if err != nil {
 		return err
@@ -171,7 +180,7 @@ func (o *ReportCreateRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varReportCreateRequest := _ReportCreateRequest{}
 
-	err = json.Unmarshal(data, &varReportCreateRequest)
+	err = decodeModelJSON(data, &varReportCreateRequest)
 
 	if err != nil {
 		return err
@@ -181,7 +190,7 @@ func (o *ReportCreateRequest) UnmarshalJSON(data []byte) (err error) {
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "end_date")
 		delete(additionalProperties, "report_type")
 		delete(additionalProperties, "start_date")

@@ -23,8 +23,8 @@ type TemplateResponseFieldAvgTextLength struct {
 	// Number of lines.
 	NumLines *int32 `json:"num_lines,omitempty"`
 	// Number of characters per line.
-	NumCharsPerLine      *int32 `json:"num_chars_per_line,omitempty"`
-	AdditionalProperties map[string]interface{}
+	NumCharsPerLine      *int32                 `json:"num_chars_per_line,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _TemplateResponseFieldAvgTextLength TemplateResponseFieldAvgTextLength
@@ -128,6 +128,13 @@ func (o TemplateResponseFieldAvgTextLength) ToMap() (map[string]interface{}, err
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "num_lines":
+			continue
+		case "num_chars_per_line":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -137,7 +144,7 @@ func (o TemplateResponseFieldAvgTextLength) ToMap() (map[string]interface{}, err
 func (o *TemplateResponseFieldAvgTextLength) UnmarshalJSON(data []byte) (err error) {
 	varTemplateResponseFieldAvgTextLength := _TemplateResponseFieldAvgTextLength{}
 
-	err = json.Unmarshal(data, &varTemplateResponseFieldAvgTextLength)
+	err = decodeModelJSON(data, &varTemplateResponseFieldAvgTextLength)
 
 	if err != nil {
 		return err
@@ -147,7 +154,7 @@ func (o *TemplateResponseFieldAvgTextLength) UnmarshalJSON(data []byte) (err err
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "num_lines")
 		delete(additionalProperties, "num_chars_per_line")
 		o.AdditionalProperties = additionalProperties

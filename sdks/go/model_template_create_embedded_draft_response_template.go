@@ -28,8 +28,8 @@ type TemplateCreateEmbeddedDraftResponseTemplate struct {
 	ExpiresAt *int32 `json:"expires_at,omitempty"`
 	// A list of warnings.
 	// Deprecated
-	Warnings             []WarningResponse `json:"warnings,omitempty"`
-	AdditionalProperties map[string]interface{}
+	Warnings             []WarningResponse      `json:"warnings,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _TemplateCreateEmbeddedDraftResponseTemplate TemplateCreateEmbeddedDraftResponseTemplate
@@ -206,6 +206,17 @@ func (o TemplateCreateEmbeddedDraftResponseTemplate) ToMap() (map[string]interfa
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "template_id":
+			continue
+		case "edit_url":
+			continue
+		case "expires_at":
+			continue
+		case "warnings":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -215,7 +226,7 @@ func (o TemplateCreateEmbeddedDraftResponseTemplate) ToMap() (map[string]interfa
 func (o *TemplateCreateEmbeddedDraftResponseTemplate) UnmarshalJSON(data []byte) (err error) {
 	varTemplateCreateEmbeddedDraftResponseTemplate := _TemplateCreateEmbeddedDraftResponseTemplate{}
 
-	err = json.Unmarshal(data, &varTemplateCreateEmbeddedDraftResponseTemplate)
+	err = decodeModelJSON(data, &varTemplateCreateEmbeddedDraftResponseTemplate)
 
 	if err != nil {
 		return err
@@ -225,7 +236,7 @@ func (o *TemplateCreateEmbeddedDraftResponseTemplate) UnmarshalJSON(data []byte)
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "template_id")
 		delete(additionalProperties, "edit_url")
 		delete(additionalProperties, "expires_at")

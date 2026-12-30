@@ -23,8 +23,8 @@ type SubTeamResponse struct {
 	// The id of a team
 	TeamId *string `json:"team_id,omitempty"`
 	// The name of a team
-	Name                 *string `json:"name,omitempty"`
-	AdditionalProperties map[string]interface{}
+	Name                 *string                `json:"name,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _SubTeamResponse SubTeamResponse
@@ -128,6 +128,13 @@ func (o SubTeamResponse) ToMap() (map[string]interface{}, error) {
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "team_id":
+			continue
+		case "name":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -137,7 +144,7 @@ func (o SubTeamResponse) ToMap() (map[string]interface{}, error) {
 func (o *SubTeamResponse) UnmarshalJSON(data []byte) (err error) {
 	varSubTeamResponse := _SubTeamResponse{}
 
-	err = json.Unmarshal(data, &varSubTeamResponse)
+	err = decodeModelJSON(data, &varSubTeamResponse)
 
 	if err != nil {
 		return err
@@ -147,7 +154,7 @@ func (o *SubTeamResponse) UnmarshalJSON(data []byte) (err error) {
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "team_id")
 		delete(additionalProperties, "name")
 		o.AdditionalProperties = additionalProperties

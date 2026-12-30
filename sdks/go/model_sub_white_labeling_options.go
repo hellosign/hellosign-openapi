@@ -35,8 +35,8 @@ type SubWhiteLabelingOptions struct {
 	TextColor1                    *string `json:"text_color1,omitempty"`
 	TextColor2                    *string `json:"text_color2,omitempty"`
 	// Resets white labeling options to defaults. Only useful when updating an API App.
-	ResetToDefault       *bool `json:"reset_to_default,omitempty"`
-	AdditionalProperties map[string]interface{}
+	ResetToDefault       *bool                  `json:"reset_to_default,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _SubWhiteLabelingOptions SubWhiteLabelingOptions
@@ -651,6 +651,39 @@ func (o SubWhiteLabelingOptions) ToMap() (map[string]interface{}, error) {
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "header_background_color":
+			continue
+		case "legal_version":
+			continue
+		case "link_color":
+			continue
+		case "page_background_color":
+			continue
+		case "primary_button_color":
+			continue
+		case "primary_button_color_hover":
+			continue
+		case "primary_button_text_color":
+			continue
+		case "primary_button_text_color_hover":
+			continue
+		case "secondary_button_color":
+			continue
+		case "secondary_button_color_hover":
+			continue
+		case "secondary_button_text_color":
+			continue
+		case "secondary_button_text_color_hover":
+			continue
+		case "text_color1":
+			continue
+		case "text_color2":
+			continue
+		case "reset_to_default":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -660,7 +693,7 @@ func (o SubWhiteLabelingOptions) ToMap() (map[string]interface{}, error) {
 func (o *SubWhiteLabelingOptions) UnmarshalJSON(data []byte) (err error) {
 	varSubWhiteLabelingOptions := _SubWhiteLabelingOptions{}
 
-	err = json.Unmarshal(data, &varSubWhiteLabelingOptions)
+	err = decodeModelJSON(data, &varSubWhiteLabelingOptions)
 
 	if err != nil {
 		return err
@@ -670,7 +703,7 @@ func (o *SubWhiteLabelingOptions) UnmarshalJSON(data []byte) (err error) {
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "header_background_color")
 		delete(additionalProperties, "legal_version")
 		delete(additionalProperties, "link_color")

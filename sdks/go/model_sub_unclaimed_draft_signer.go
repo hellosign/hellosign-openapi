@@ -26,8 +26,8 @@ type SubUnclaimedDraftSigner struct {
 	// The name of the signer.
 	Name string `json:"name"`
 	// The order the signer is required to sign in.
-	Order                NullableInt32 `json:"order,omitempty"`
-	AdditionalProperties map[string]interface{}
+	Order                NullableInt32          `json:"order,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _SubUnclaimedDraftSigner SubUnclaimedDraftSigner
@@ -159,6 +159,15 @@ func (o SubUnclaimedDraftSigner) ToMap() (map[string]interface{}, error) {
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "email_address":
+			continue
+		case "name":
+			continue
+		case "order":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -176,7 +185,7 @@ func (o *SubUnclaimedDraftSigner) UnmarshalJSON(data []byte) (err error) {
 
 	allProperties := make(map[string]interface{})
 
-	err = json.Unmarshal(data, &allProperties)
+	err = decodeModelJSON(data, &allProperties)
 
 	if err != nil {
 		return err
@@ -190,7 +199,7 @@ func (o *SubUnclaimedDraftSigner) UnmarshalJSON(data []byte) (err error) {
 
 	varSubUnclaimedDraftSigner := _SubUnclaimedDraftSigner{}
 
-	err = json.Unmarshal(data, &varSubUnclaimedDraftSigner)
+	err = decodeModelJSON(data, &varSubUnclaimedDraftSigner)
 
 	if err != nil {
 		return err
@@ -200,7 +209,7 @@ func (o *SubUnclaimedDraftSigner) UnmarshalJSON(data []byte) (err error) {
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "email_address")
 		delete(additionalProperties, "name")
 		delete(additionalProperties, "order")

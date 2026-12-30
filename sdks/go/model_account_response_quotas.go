@@ -31,8 +31,8 @@ type AccountResponseQuotas struct {
 	// SMS verifications remaining.
 	SmsVerificationsLeft NullableInt32 `json:"sms_verifications_left,omitempty"`
 	// Number of fax pages left
-	NumFaxPagesLeft      NullableInt32 `json:"num_fax_pages_left,omitempty"`
-	AdditionalProperties map[string]interface{}
+	NumFaxPagesLeft      NullableInt32          `json:"num_fax_pages_left,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _AccountResponseQuotas AccountResponseQuotas
@@ -342,6 +342,21 @@ func (o AccountResponseQuotas) ToMap() (map[string]interface{}, error) {
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "api_signature_requests_left":
+			continue
+		case "documents_left":
+			continue
+		case "templates_total":
+			continue
+		case "templates_left":
+			continue
+		case "sms_verifications_left":
+			continue
+		case "num_fax_pages_left":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -351,7 +366,7 @@ func (o AccountResponseQuotas) ToMap() (map[string]interface{}, error) {
 func (o *AccountResponseQuotas) UnmarshalJSON(data []byte) (err error) {
 	varAccountResponseQuotas := _AccountResponseQuotas{}
 
-	err = json.Unmarshal(data, &varAccountResponseQuotas)
+	err = decodeModelJSON(data, &varAccountResponseQuotas)
 
 	if err != nil {
 		return err
@@ -361,7 +376,7 @@ func (o *AccountResponseQuotas) UnmarshalJSON(data []byte) (err error) {
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "api_signature_requests_left")
 		delete(additionalProperties, "documents_left")
 		delete(additionalProperties, "templates_total")

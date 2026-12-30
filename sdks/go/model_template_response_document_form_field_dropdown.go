@@ -42,8 +42,8 @@ type TemplateResponseDocumentFormFieldDropdown struct {
 	// The name of the group this field is in. If this field is not a group, this defaults to `null` except for Radio fields.
 	Group NullableString `json:"group,omitempty"`
 	// The options available for this dropdown form field.
-	Options              []string `json:"options,omitempty"`
-	AdditionalProperties map[string]interface{}
+	Options              []string               `json:"options,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _TemplateResponseDocumentFormFieldDropdown TemplateResponseDocumentFormFieldDropdown
@@ -466,6 +466,31 @@ func (o TemplateResponseDocumentFormFieldDropdown) ToMap() (map[string]interface
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "api_id":
+			continue
+		case "name":
+			continue
+		case "type":
+			continue
+		case "signer":
+			continue
+		case "x":
+			continue
+		case "y":
+			continue
+		case "width":
+			continue
+		case "height":
+			continue
+		case "required":
+			continue
+		case "group":
+			continue
+		case "options":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -482,7 +507,7 @@ func (o *TemplateResponseDocumentFormFieldDropdown) UnmarshalJSON(data []byte) (
 
 	allProperties := make(map[string]interface{})
 
-	err = json.Unmarshal(data, &allProperties)
+	err = decodeModelJSON(data, &allProperties)
 
 	if err != nil {
 		return err
@@ -496,7 +521,7 @@ func (o *TemplateResponseDocumentFormFieldDropdown) UnmarshalJSON(data []byte) (
 
 	varTemplateResponseDocumentFormFieldDropdown := _TemplateResponseDocumentFormFieldDropdown{}
 
-	err = json.Unmarshal(data, &varTemplateResponseDocumentFormFieldDropdown)
+	err = decodeModelJSON(data, &varTemplateResponseDocumentFormFieldDropdown)
 
 	if err != nil {
 		return err
@@ -506,7 +531,7 @@ func (o *TemplateResponseDocumentFormFieldDropdown) UnmarshalJSON(data []byte) (
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "api_id")
 		delete(additionalProperties, "name")
 		delete(additionalProperties, "type")

@@ -23,8 +23,8 @@ var _ MappedNullable = &BulkSendJobSendResponse{}
 type BulkSendJobSendResponse struct {
 	BulkSendJob BulkSendJobResponse `json:"bulk_send_job"`
 	// A list of warnings.
-	Warnings             []WarningResponse `json:"warnings,omitempty"`
-	AdditionalProperties map[string]interface{}
+	Warnings             []WarningResponse      `json:"warnings,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _BulkSendJobSendResponse BulkSendJobSendResponse
@@ -119,6 +119,13 @@ func (o BulkSendJobSendResponse) ToMap() (map[string]interface{}, error) {
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "bulk_send_job":
+			continue
+		case "warnings":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -135,7 +142,7 @@ func (o *BulkSendJobSendResponse) UnmarshalJSON(data []byte) (err error) {
 
 	allProperties := make(map[string]interface{})
 
-	err = json.Unmarshal(data, &allProperties)
+	err = decodeModelJSON(data, &allProperties)
 
 	if err != nil {
 		return err
@@ -149,7 +156,7 @@ func (o *BulkSendJobSendResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varBulkSendJobSendResponse := _BulkSendJobSendResponse{}
 
-	err = json.Unmarshal(data, &varBulkSendJobSendResponse)
+	err = decodeModelJSON(data, &varBulkSendJobSendResponse)
 
 	if err != nil {
 		return err
@@ -159,7 +166,7 @@ func (o *BulkSendJobSendResponse) UnmarshalJSON(data []byte) (err error) {
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "bulk_send_job")
 		delete(additionalProperties, "warnings")
 		o.AdditionalProperties = additionalProperties

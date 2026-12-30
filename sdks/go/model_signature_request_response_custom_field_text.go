@@ -32,8 +32,8 @@ type SignatureRequestResponseCustomFieldText struct {
 	// The name of the Role that is able to edit this field.
 	Editor NullableString `json:"editor,omitempty"`
 	// A text string for text fields
-	Value                *string `json:"value,omitempty"`
-	AdditionalProperties map[string]interface{}
+	Value                *string                `json:"value,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _SignatureRequestResponseCustomFieldText SignatureRequestResponseCustomFieldText
@@ -272,6 +272,21 @@ func (o SignatureRequestResponseCustomFieldText) ToMap() (map[string]interface{}
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "type":
+			continue
+		case "name":
+			continue
+		case "required":
+			continue
+		case "api_id":
+			continue
+		case "editor":
+			continue
+		case "value":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -289,7 +304,7 @@ func (o *SignatureRequestResponseCustomFieldText) UnmarshalJSON(data []byte) (er
 
 	allProperties := make(map[string]interface{})
 
-	err = json.Unmarshal(data, &allProperties)
+	err = decodeModelJSON(data, &allProperties)
 
 	if err != nil {
 		return err
@@ -303,7 +318,7 @@ func (o *SignatureRequestResponseCustomFieldText) UnmarshalJSON(data []byte) (er
 
 	varSignatureRequestResponseCustomFieldText := _SignatureRequestResponseCustomFieldText{}
 
-	err = json.Unmarshal(data, &varSignatureRequestResponseCustomFieldText)
+	err = decodeModelJSON(data, &varSignatureRequestResponseCustomFieldText)
 
 	if err != nil {
 		return err
@@ -313,7 +328,7 @@ func (o *SignatureRequestResponseCustomFieldText) UnmarshalJSON(data []byte) (er
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "type")
 		delete(additionalProperties, "name")
 		delete(additionalProperties, "required")

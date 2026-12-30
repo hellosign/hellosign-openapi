@@ -25,8 +25,8 @@ type TemplateAddUserRequest struct {
 	// The email address of the Account to give access to the Template. **NOTE:** The account id prevails if it is also provided.
 	EmailAddress *string `json:"email_address,omitempty"`
 	// If set to `true`, the user does not receive an email notification when a template has been shared with them. Defaults to `false`.
-	SkipNotification     *bool `json:"skip_notification,omitempty"`
-	AdditionalProperties map[string]interface{}
+	SkipNotification     *bool                  `json:"skip_notification,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _TemplateAddUserRequest TemplateAddUserRequest
@@ -169,6 +169,15 @@ func (o TemplateAddUserRequest) ToMap() (map[string]interface{}, error) {
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "account_id":
+			continue
+		case "email_address":
+			continue
+		case "skip_notification":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -178,7 +187,7 @@ func (o TemplateAddUserRequest) ToMap() (map[string]interface{}, error) {
 func (o *TemplateAddUserRequest) UnmarshalJSON(data []byte) (err error) {
 	varTemplateAddUserRequest := _TemplateAddUserRequest{}
 
-	err = json.Unmarshal(data, &varTemplateAddUserRequest)
+	err = decodeModelJSON(data, &varTemplateAddUserRequest)
 
 	if err != nil {
 		return err
@@ -188,7 +197,7 @@ func (o *TemplateAddUserRequest) UnmarshalJSON(data []byte) (err error) {
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "account_id")
 		delete(additionalProperties, "email_address")
 		delete(additionalProperties, "skip_notification")

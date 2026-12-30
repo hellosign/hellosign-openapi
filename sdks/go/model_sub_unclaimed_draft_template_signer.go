@@ -26,8 +26,8 @@ type SubUnclaimedDraftTemplateSigner struct {
 	// The name of the signer filling the role of `role`.
 	Name string `json:"name"`
 	// The email address of the signer filling the role of `role`.
-	EmailAddress         string `json:"email_address"`
-	AdditionalProperties map[string]interface{}
+	EmailAddress         string                 `json:"email_address"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _SubUnclaimedDraftTemplateSigner SubUnclaimedDraftTemplateSigner
@@ -139,6 +139,15 @@ func (o SubUnclaimedDraftTemplateSigner) ToMap() (map[string]interface{}, error)
 	toSerialize["email_address"] = o.EmailAddress
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "role":
+			continue
+		case "name":
+			continue
+		case "email_address":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -157,7 +166,7 @@ func (o *SubUnclaimedDraftTemplateSigner) UnmarshalJSON(data []byte) (err error)
 
 	allProperties := make(map[string]interface{})
 
-	err = json.Unmarshal(data, &allProperties)
+	err = decodeModelJSON(data, &allProperties)
 
 	if err != nil {
 		return err
@@ -171,7 +180,7 @@ func (o *SubUnclaimedDraftTemplateSigner) UnmarshalJSON(data []byte) (err error)
 
 	varSubUnclaimedDraftTemplateSigner := _SubUnclaimedDraftTemplateSigner{}
 
-	err = json.Unmarshal(data, &varSubUnclaimedDraftTemplateSigner)
+	err = decodeModelJSON(data, &varSubUnclaimedDraftTemplateSigner)
 
 	if err != nil {
 		return err
@@ -181,7 +190,7 @@ func (o *SubUnclaimedDraftTemplateSigner) UnmarshalJSON(data []byte) (err error)
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "role")
 		delete(additionalProperties, "name")
 		delete(additionalProperties, "email_address")

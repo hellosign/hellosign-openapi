@@ -32,7 +32,7 @@ type TemplateResponseDocument struct {
 	CustomFields []TemplateResponseDocumentCustomFieldBase `json:"custom_fields,omitempty"`
 	// An array describing static overlay fields. **NOTE:** Only available for certain subscriptions.
 	StaticFields         []TemplateResponseDocumentStaticFieldBase `json:"static_fields,omitempty"`
-	AdditionalProperties map[string]interface{}
+	AdditionalProperties map[string]interface{}                    `json:"-"`
 }
 
 type _TemplateResponseDocument TemplateResponseDocument
@@ -276,6 +276,21 @@ func (o TemplateResponseDocument) ToMap() (map[string]interface{}, error) {
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "name":
+			continue
+		case "index":
+			continue
+		case "field_groups":
+			continue
+		case "form_fields":
+			continue
+		case "custom_fields":
+			continue
+		case "static_fields":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -285,7 +300,7 @@ func (o TemplateResponseDocument) ToMap() (map[string]interface{}, error) {
 func (o *TemplateResponseDocument) UnmarshalJSON(data []byte) (err error) {
 	varTemplateResponseDocument := _TemplateResponseDocument{}
 
-	err = json.Unmarshal(data, &varTemplateResponseDocument)
+	err = decodeModelJSON(data, &varTemplateResponseDocument)
 
 	if err != nil {
 		return err
@@ -295,7 +310,7 @@ func (o *TemplateResponseDocument) UnmarshalJSON(data []byte) (err error) {
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "name")
 		delete(additionalProperties, "index")
 		delete(additionalProperties, "field_groups")

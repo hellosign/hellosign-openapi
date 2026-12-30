@@ -31,8 +31,8 @@ type UnclaimedDraftResponse struct {
 	// When the link expires.
 	ExpiresAt NullableInt32 `json:"expires_at,omitempty"`
 	// Whether this is a test draft. Signature requests made from test drafts have no legal value.
-	TestMode             *bool `json:"test_mode,omitempty"`
-	AdditionalProperties map[string]interface{}
+	TestMode             *bool                  `json:"test_mode,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _UnclaimedDraftResponse UnclaimedDraftResponse
@@ -320,6 +320,21 @@ func (o UnclaimedDraftResponse) ToMap() (map[string]interface{}, error) {
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "signature_request_id":
+			continue
+		case "claim_url":
+			continue
+		case "signing_redirect_url":
+			continue
+		case "requesting_redirect_url":
+			continue
+		case "expires_at":
+			continue
+		case "test_mode":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -329,7 +344,7 @@ func (o UnclaimedDraftResponse) ToMap() (map[string]interface{}, error) {
 func (o *UnclaimedDraftResponse) UnmarshalJSON(data []byte) (err error) {
 	varUnclaimedDraftResponse := _UnclaimedDraftResponse{}
 
-	err = json.Unmarshal(data, &varUnclaimedDraftResponse)
+	err = decodeModelJSON(data, &varUnclaimedDraftResponse)
 
 	if err != nil {
 		return err
@@ -339,7 +354,7 @@ func (o *UnclaimedDraftResponse) UnmarshalJSON(data []byte) (err error) {
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "signature_request_id")
 		delete(additionalProperties, "claim_url")
 		delete(additionalProperties, "signing_redirect_url")

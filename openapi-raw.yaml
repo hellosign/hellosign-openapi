@@ -4981,7 +4981,7 @@ paths:
                 $ref: '#/components/schemas/FileResponseDataUri'
               examples:
                 example:
-                  $ref: '#/components/examples/SignatureRequestFilesResponse'
+                  $ref: '#/components/examples/FileResponseDataUri'
         4XX:
           description: failed_operation
           content:
@@ -7940,7 +7940,7 @@ paths:
                 $ref: '#/components/schemas/FileResponseDataUri'
               examples:
                 example:
-                  $ref: '#/components/examples/TemplateFilesResponse'
+                  $ref: '#/components/examples/FileResponseDataUri'
         4XX:
           description: failed_operation
           content:
@@ -17221,6 +17221,10 @@ components:
       summary: '_t__FaxListResponseExample::SUMMARY'
       value:
         $ref: examples/json/FaxListResponse.json
+    FileResponseDataUri:
+      summary: 'Default Example'
+      value:
+        $ref: examples/json/FileResponseDataUri.json
     ReportCreateResponse:
       summary: '_t__ReportCreateResponseExample::SUMMARY'
       value:

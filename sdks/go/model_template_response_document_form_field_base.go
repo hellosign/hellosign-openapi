@@ -71,6 +71,7 @@ func (v TemplateResponseDocumentFormFieldInitials) AsBase() TemplateResponseDocu
 }
 
 // GetActualInstance returns the concrete field pointer for a type switch.
+// Future response variants are preserved as json.RawMessage.
 func (v TemplateResponseDocumentFormFieldBase) GetActualInstance() any { return v.value }
 
 func (v TemplateResponseDocumentFormFieldBase) MarshalJSON() ([]byte, error) {
@@ -106,6 +107,10 @@ func (v *TemplateResponseDocumentFormFieldBase) UnmarshalJSON(data []byte) error
 	case "initials":
 		value = new(TemplateResponseDocumentFormFieldInitials)
 	default:
+		if tag.Type != "" {
+			v.value = append(json.RawMessage(nil), data...)
+			return nil
+		}
 		return fmt.Errorf("unknown TemplateResponseDocumentFormFieldBase type %q", tag.Type)
 	}
 	if err := json.Unmarshal(data, value); err != nil {

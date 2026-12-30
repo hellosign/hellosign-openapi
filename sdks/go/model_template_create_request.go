@@ -60,8 +60,8 @@ type TemplateCreateRequest struct {
 	// Sent with a value of `true` to ignore the validation errors from text tags extraction. Defaults to `false`.
 	IgnoreTextTagsExtractionErrors *bool `json:"ignore_text_tags_extraction_errors,omitempty"`
 	// Controls which signer experience settings the sender can change and sets defaults for the signing experience. Omitted values inherit saved settings where available.
-	SenderOptions        *SubSenderOptions `json:"sender_options,omitempty"`
-	AdditionalProperties map[string]interface{}
+	SenderOptions        *SubSenderOptions      `json:"sender_options,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _TemplateCreateRequest TemplateCreateRequest
@@ -793,6 +793,49 @@ func (o TemplateCreateRequest) ToMap() (map[string]interface{}, error) {
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "files":
+			continue
+		case "file_urls":
+			continue
+		case "allow_reassign":
+			continue
+		case "attachments":
+			continue
+		case "cc_roles":
+			continue
+		case "client_id":
+			continue
+		case "field_options":
+			continue
+		case "form_field_groups":
+			continue
+		case "form_field_rules":
+			continue
+		case "form_fields_per_document":
+			continue
+		case "merge_fields":
+			continue
+		case "message":
+			continue
+		case "metadata":
+			continue
+		case "signer_roles":
+			continue
+		case "subject":
+			continue
+		case "test_mode":
+			continue
+		case "title":
+			continue
+		case "use_preexisting_fields":
+			continue
+		case "ignore_text_tags_extraction_errors":
+			continue
+		case "sender_options":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -810,7 +853,7 @@ func (o *TemplateCreateRequest) UnmarshalJSON(data []byte) (err error) {
 
 	allProperties := make(map[string]interface{})
 
-	err = json.Unmarshal(data, &allProperties)
+	err = decodeModelJSON(data, &allProperties)
 
 	if err != nil {
 		return err
@@ -824,7 +867,7 @@ func (o *TemplateCreateRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varTemplateCreateRequest := _TemplateCreateRequest{}
 
-	err = json.Unmarshal(data, &varTemplateCreateRequest)
+	err = decodeModelJSON(data, &varTemplateCreateRequest)
 
 	if err != nil {
 		return err
@@ -834,7 +877,7 @@ func (o *TemplateCreateRequest) UnmarshalJSON(data []byte) (err error) {
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "files")
 		delete(additionalProperties, "file_urls")
 		delete(additionalProperties, "allow_reassign")

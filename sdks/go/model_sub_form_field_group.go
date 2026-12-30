@@ -26,8 +26,8 @@ type SubFormFieldGroup struct {
 	// Name of the group
 	GroupLabel string `json:"group_label"`
 	// Examples: `require_0-1` `require_1` `require_1-ormore`  - Check out the list of [acceptable `requirement` checkbox type values](/api/reference/constants/#checkbox-field-grouping). - Check out the list of [acceptable `requirement` radio type fields](/api/reference/constants/#radio-field-grouping). - Radio groups require **at least** two fields per group.
-	Requirement          string `json:"requirement"`
-	AdditionalProperties map[string]interface{}
+	Requirement          string                 `json:"requirement"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _SubFormFieldGroup SubFormFieldGroup
@@ -139,6 +139,15 @@ func (o SubFormFieldGroup) ToMap() (map[string]interface{}, error) {
 	toSerialize["requirement"] = o.Requirement
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "group_id":
+			continue
+		case "group_label":
+			continue
+		case "requirement":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -157,7 +166,7 @@ func (o *SubFormFieldGroup) UnmarshalJSON(data []byte) (err error) {
 
 	allProperties := make(map[string]interface{})
 
-	err = json.Unmarshal(data, &allProperties)
+	err = decodeModelJSON(data, &allProperties)
 
 	if err != nil {
 		return err
@@ -171,7 +180,7 @@ func (o *SubFormFieldGroup) UnmarshalJSON(data []byte) (err error) {
 
 	varSubFormFieldGroup := _SubFormFieldGroup{}
 
-	err = json.Unmarshal(data, &varSubFormFieldGroup)
+	err = decodeModelJSON(data, &varSubFormFieldGroup)
 
 	if err != nil {
 		return err
@@ -181,7 +190,7 @@ func (o *SubFormFieldGroup) UnmarshalJSON(data []byte) (err error) {
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "group_id")
 		delete(additionalProperties, "group_label")
 		delete(additionalProperties, "requirement")

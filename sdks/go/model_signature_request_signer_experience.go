@@ -22,8 +22,8 @@ var _ MappedNullable = &SignatureRequestSignerExperience{}
 // SignatureRequestSignerExperience Configuration options for modifying the settings of the signer application. Supports changing the form view behavior.
 type SignatureRequestSignerExperience struct {
 	// Changes the form view setting experienced by the signer. Supported versions are:  - `disabled` - Form view is disabled, and the signer cannot change it  - `enabled` - Form view is disabled initially, the signer can turn it on using a toggle  - `enabled_by_default` - Form view is enabled initially. The signer can turn it off using a toggle  - `forced` - Form view is enabled initially. The signer cannot change it, the toggle is hidden.
-	FormView             string `json:"form_view"`
-	AdditionalProperties map[string]interface{}
+	FormView             string                 `json:"form_view"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _SignatureRequestSignerExperience SignatureRequestSignerExperience
@@ -83,6 +83,11 @@ func (o SignatureRequestSignerExperience) ToMap() (map[string]interface{}, error
 	toSerialize["form_view"] = o.FormView
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "form_view":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -99,7 +104,7 @@ func (o *SignatureRequestSignerExperience) UnmarshalJSON(data []byte) (err error
 
 	allProperties := make(map[string]interface{})
 
-	err = json.Unmarshal(data, &allProperties)
+	err = decodeModelJSON(data, &allProperties)
 
 	if err != nil {
 		return err
@@ -113,7 +118,7 @@ func (o *SignatureRequestSignerExperience) UnmarshalJSON(data []byte) (err error
 
 	varSignatureRequestSignerExperience := _SignatureRequestSignerExperience{}
 
-	err = json.Unmarshal(data, &varSignatureRequestSignerExperience)
+	err = decodeModelJSON(data, &varSignatureRequestSignerExperience)
 
 	if err != nil {
 		return err
@@ -123,7 +128,7 @@ func (o *SignatureRequestSignerExperience) UnmarshalJSON(data []byte) (err error
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "form_view")
 		o.AdditionalProperties = additionalProperties
 	}

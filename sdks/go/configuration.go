@@ -119,9 +119,12 @@ func NewConfiguration() *Configuration {
 	return cfg
 }
 
-// AddDefaultHeader adds a new HTTP header to the default header in the request
+// AddDefaultHeader sets a case-insensitive default. Operation headers and context authentication take precedence.
 func (c *Configuration) AddDefaultHeader(key string, value string) {
-	c.DefaultHeader[key] = value
+	if c.DefaultHeader == nil {
+		c.DefaultHeader = make(map[string]string)
+	}
+	c.DefaultHeader[http.CanonicalHeaderKey(key)] = value
 }
 
 // URL formats template on a index using given variables

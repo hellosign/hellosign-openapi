@@ -23,8 +23,8 @@ type TemplateResponseSignerRole struct {
 	// The name of the Role.
 	Name *string `json:"name,omitempty"`
 	// If signer order is assigned this is the 0-based index for this role.
-	Order                *int32 `json:"order,omitempty"`
-	AdditionalProperties map[string]interface{}
+	Order                *int32                 `json:"order,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _TemplateResponseSignerRole TemplateResponseSignerRole
@@ -128,6 +128,13 @@ func (o TemplateResponseSignerRole) ToMap() (map[string]interface{}, error) {
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "name":
+			continue
+		case "order":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -137,7 +144,7 @@ func (o TemplateResponseSignerRole) ToMap() (map[string]interface{}, error) {
 func (o *TemplateResponseSignerRole) UnmarshalJSON(data []byte) (err error) {
 	varTemplateResponseSignerRole := _TemplateResponseSignerRole{}
 
-	err = json.Unmarshal(data, &varTemplateResponseSignerRole)
+	err = decodeModelJSON(data, &varTemplateResponseSignerRole)
 
 	if err != nil {
 		return err
@@ -147,7 +154,7 @@ func (o *TemplateResponseSignerRole) UnmarshalJSON(data []byte) (err error) {
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "name")
 		delete(additionalProperties, "order")
 		o.AdditionalProperties = additionalProperties

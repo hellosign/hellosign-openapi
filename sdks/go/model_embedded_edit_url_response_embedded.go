@@ -23,8 +23,8 @@ type EmbeddedEditUrlResponseEmbedded struct {
 	// A template url that can be opened in an iFrame.
 	EditUrl *string `json:"edit_url,omitempty"`
 	// The specific time that the the `edit_url` link expires, in epoch.
-	ExpiresAt            *int32 `json:"expires_at,omitempty"`
-	AdditionalProperties map[string]interface{}
+	ExpiresAt            *int32                 `json:"expires_at,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _EmbeddedEditUrlResponseEmbedded EmbeddedEditUrlResponseEmbedded
@@ -128,6 +128,13 @@ func (o EmbeddedEditUrlResponseEmbedded) ToMap() (map[string]interface{}, error)
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "edit_url":
+			continue
+		case "expires_at":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -137,7 +144,7 @@ func (o EmbeddedEditUrlResponseEmbedded) ToMap() (map[string]interface{}, error)
 func (o *EmbeddedEditUrlResponseEmbedded) UnmarshalJSON(data []byte) (err error) {
 	varEmbeddedEditUrlResponseEmbedded := _EmbeddedEditUrlResponseEmbedded{}
 
-	err = json.Unmarshal(data, &varEmbeddedEditUrlResponseEmbedded)
+	err = decodeModelJSON(data, &varEmbeddedEditUrlResponseEmbedded)
 
 	if err != nil {
 		return err
@@ -147,7 +154,7 @@ func (o *EmbeddedEditUrlResponseEmbedded) UnmarshalJSON(data []byte) (err error)
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "edit_url")
 		delete(additionalProperties, "expires_at")
 		o.AdditionalProperties = additionalProperties

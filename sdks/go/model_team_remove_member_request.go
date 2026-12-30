@@ -29,8 +29,8 @@ type TeamRemoveMemberRequest struct {
 	// Id of the new Team.
 	NewTeamId *string `json:"new_team_id,omitempty"`
 	// A new role member will take in a new Team.  **NOTE:** This parameter is used only if `new_team_id` is provided.
-	NewRole              *string `json:"new_role,omitempty"`
-	AdditionalProperties map[string]interface{}
+	NewRole              *string                `json:"new_role,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _TeamRemoveMemberRequest TeamRemoveMemberRequest
@@ -239,6 +239,19 @@ func (o TeamRemoveMemberRequest) ToMap() (map[string]interface{}, error) {
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "account_id":
+			continue
+		case "email_address":
+			continue
+		case "new_owner_email_address":
+			continue
+		case "new_team_id":
+			continue
+		case "new_role":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -248,7 +261,7 @@ func (o TeamRemoveMemberRequest) ToMap() (map[string]interface{}, error) {
 func (o *TeamRemoveMemberRequest) UnmarshalJSON(data []byte) (err error) {
 	varTeamRemoveMemberRequest := _TeamRemoveMemberRequest{}
 
-	err = json.Unmarshal(data, &varTeamRemoveMemberRequest)
+	err = decodeModelJSON(data, &varTeamRemoveMemberRequest)
 
 	if err != nil {
 		return err
@@ -258,7 +271,7 @@ func (o *TeamRemoveMemberRequest) UnmarshalJSON(data []byte) (err error) {
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "account_id")
 		delete(additionalProperties, "email_address")
 		delete(additionalProperties, "new_owner_email_address")

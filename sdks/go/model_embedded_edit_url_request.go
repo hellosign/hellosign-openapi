@@ -40,8 +40,8 @@ type EmbeddedEditUrlRequest struct {
 	// Whether this is a test, locked templates will only be available for editing if this is set to `true`. Defaults to `false`.
 	TestMode *bool `json:"test_mode,omitempty"`
 	// Controls which signer experience settings the sender can change and sets defaults for the signing experience. Omitted values inherit saved settings where available.
-	SenderOptions        *SubSenderOptions `json:"sender_options,omitempty"`
-	AdditionalProperties map[string]interface{}
+	SenderOptions        *SubSenderOptions      `json:"sender_options,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _EmbeddedEditUrlRequest EmbeddedEditUrlRequest
@@ -488,6 +488,31 @@ func (o EmbeddedEditUrlRequest) ToMap() (map[string]interface{}, error) {
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "allow_edit_ccs":
+			continue
+		case "cc_roles":
+			continue
+		case "editor_options":
+			continue
+		case "force_signer_roles":
+			continue
+		case "force_subject_message":
+			continue
+		case "merge_fields":
+			continue
+		case "preview_only":
+			continue
+		case "show_preview":
+			continue
+		case "show_progress_stepper":
+			continue
+		case "test_mode":
+			continue
+		case "sender_options":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -497,7 +522,7 @@ func (o EmbeddedEditUrlRequest) ToMap() (map[string]interface{}, error) {
 func (o *EmbeddedEditUrlRequest) UnmarshalJSON(data []byte) (err error) {
 	varEmbeddedEditUrlRequest := _EmbeddedEditUrlRequest{}
 
-	err = json.Unmarshal(data, &varEmbeddedEditUrlRequest)
+	err = decodeModelJSON(data, &varEmbeddedEditUrlRequest)
 
 	if err != nil {
 		return err
@@ -507,7 +532,7 @@ func (o *EmbeddedEditUrlRequest) UnmarshalJSON(data []byte) (err error) {
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "allow_edit_ccs")
 		delete(additionalProperties, "cc_roles")
 		delete(additionalProperties, "editor_options")

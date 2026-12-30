@@ -69,8 +69,12 @@ type BulkSendJobGetResponseSignatureRequests struct {
 	// An array of signature objects, 1 for each signer.
 	Signatures []SignatureRequestResponseSignatures `json:"signatures,omitempty"`
 	// The id of the BulkSendJob.
-	BulkSendJobId        *string `json:"bulk_send_job_id,omitempty"`
-	AdditionalProperties map[string]interface{}
+	BulkSendJobId        *string                `json:"bulk_send_job_id,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
+	nullTemplateIds      bool
+	nullCustomFields     bool
+	nullAttachments      bool
+	nullResponseData     bool
 }
 
 type _BulkSendJobGetResponseSignatureRequests BulkSendJobGetResponseSignatureRequests
@@ -794,6 +798,9 @@ func (o *BulkSendJobGetResponseSignatureRequests) GetTemplateIds() []string {
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *BulkSendJobGetResponseSignatureRequests) GetTemplateIdsOk() ([]string, bool) {
+	if o != nil && o.nullTemplateIds && IsNil(o.TemplateIds) {
+		return nil, true
+	}
 	if o == nil || IsNil(o.TemplateIds) {
 		return nil, false
 	}
@@ -802,6 +809,9 @@ func (o *BulkSendJobGetResponseSignatureRequests) GetTemplateIdsOk() ([]string, 
 
 // HasTemplateIds returns a boolean if a field has been set.
 func (o *BulkSendJobGetResponseSignatureRequests) HasTemplateIds() bool {
+	if o != nil && o.nullTemplateIds {
+		return true
+	}
 	if o != nil && !IsNil(o.TemplateIds) {
 		return true
 	}
@@ -811,6 +821,7 @@ func (o *BulkSendJobGetResponseSignatureRequests) HasTemplateIds() bool {
 
 // SetTemplateIds gets a reference to the given []string and assigns it to the TemplateIds field.
 func (o *BulkSendJobGetResponseSignatureRequests) SetTemplateIds(v []string) {
+	o.nullTemplateIds = v == nil
 	o.TemplateIds = v
 }
 
@@ -827,6 +838,9 @@ func (o *BulkSendJobGetResponseSignatureRequests) GetCustomFields() []SignatureR
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *BulkSendJobGetResponseSignatureRequests) GetCustomFieldsOk() ([]SignatureRequestResponseCustomFieldBase, bool) {
+	if o != nil && o.nullCustomFields && IsNil(o.CustomFields) {
+		return nil, true
+	}
 	if o == nil || IsNil(o.CustomFields) {
 		return nil, false
 	}
@@ -835,6 +849,9 @@ func (o *BulkSendJobGetResponseSignatureRequests) GetCustomFieldsOk() ([]Signatu
 
 // HasCustomFields returns a boolean if a field has been set.
 func (o *BulkSendJobGetResponseSignatureRequests) HasCustomFields() bool {
+	if o != nil && o.nullCustomFields {
+		return true
+	}
 	if o != nil && !IsNil(o.CustomFields) {
 		return true
 	}
@@ -844,6 +861,7 @@ func (o *BulkSendJobGetResponseSignatureRequests) HasCustomFields() bool {
 
 // SetCustomFields gets a reference to the given []SignatureRequestResponseCustomFieldBase and assigns it to the CustomFields field.
 func (o *BulkSendJobGetResponseSignatureRequests) SetCustomFields(v []SignatureRequestResponseCustomFieldBase) {
+	o.nullCustomFields = v == nil
 	o.CustomFields = v
 }
 
@@ -860,6 +878,9 @@ func (o *BulkSendJobGetResponseSignatureRequests) GetAttachments() []SignatureRe
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *BulkSendJobGetResponseSignatureRequests) GetAttachmentsOk() ([]SignatureRequestResponseAttachment, bool) {
+	if o != nil && o.nullAttachments && IsNil(o.Attachments) {
+		return nil, true
+	}
 	if o == nil || IsNil(o.Attachments) {
 		return nil, false
 	}
@@ -868,6 +889,9 @@ func (o *BulkSendJobGetResponseSignatureRequests) GetAttachmentsOk() ([]Signatur
 
 // HasAttachments returns a boolean if a field has been set.
 func (o *BulkSendJobGetResponseSignatureRequests) HasAttachments() bool {
+	if o != nil && o.nullAttachments {
+		return true
+	}
 	if o != nil && !IsNil(o.Attachments) {
 		return true
 	}
@@ -877,6 +901,7 @@ func (o *BulkSendJobGetResponseSignatureRequests) HasAttachments() bool {
 
 // SetAttachments gets a reference to the given []SignatureRequestResponseAttachment and assigns it to the Attachments field.
 func (o *BulkSendJobGetResponseSignatureRequests) SetAttachments(v []SignatureRequestResponseAttachment) {
+	o.nullAttachments = v == nil
 	o.Attachments = v
 }
 
@@ -893,6 +918,9 @@ func (o *BulkSendJobGetResponseSignatureRequests) GetResponseData() []SignatureR
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *BulkSendJobGetResponseSignatureRequests) GetResponseDataOk() ([]SignatureRequestResponseDataBase, bool) {
+	if o != nil && o.nullResponseData && IsNil(o.ResponseData) {
+		return nil, true
+	}
 	if o == nil || IsNil(o.ResponseData) {
 		return nil, false
 	}
@@ -901,6 +929,9 @@ func (o *BulkSendJobGetResponseSignatureRequests) GetResponseDataOk() ([]Signatu
 
 // HasResponseData returns a boolean if a field has been set.
 func (o *BulkSendJobGetResponseSignatureRequests) HasResponseData() bool {
+	if o != nil && o.nullResponseData {
+		return true
+	}
 	if o != nil && !IsNil(o.ResponseData) {
 		return true
 	}
@@ -910,6 +941,7 @@ func (o *BulkSendJobGetResponseSignatureRequests) HasResponseData() bool {
 
 // SetResponseData gets a reference to the given []SignatureRequestResponseDataBase and assigns it to the ResponseData field.
 func (o *BulkSendJobGetResponseSignatureRequests) SetResponseData(v []SignatureRequestResponseDataBase) {
+	o.nullResponseData = v == nil
 	o.ResponseData = v
 }
 
@@ -1044,14 +1076,26 @@ func (o BulkSendJobGetResponseSignatureRequests) ToMap() (map[string]interface{}
 	if o.FinalCopyUri.IsSet() {
 		toSerialize["final_copy_uri"] = o.FinalCopyUri.Get()
 	}
+	if o.nullTemplateIds {
+		toSerialize["template_ids"] = nil
+	}
 	if o.TemplateIds != nil {
 		toSerialize["template_ids"] = o.TemplateIds
+	}
+	if o.nullCustomFields {
+		toSerialize["custom_fields"] = nil
 	}
 	if o.CustomFields != nil {
 		toSerialize["custom_fields"] = o.CustomFields
 	}
+	if o.nullAttachments {
+		toSerialize["attachments"] = nil
+	}
 	if o.Attachments != nil {
 		toSerialize["attachments"] = o.Attachments
+	}
+	if o.nullResponseData {
+		toSerialize["response_data"] = nil
 	}
 	if o.ResponseData != nil {
 		toSerialize["response_data"] = o.ResponseData
@@ -1064,6 +1108,59 @@ func (o BulkSendJobGetResponseSignatureRequests) ToMap() (map[string]interface{}
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "test_mode":
+			continue
+		case "signature_request_id":
+			continue
+		case "requester_email_address":
+			continue
+		case "title":
+			continue
+		case "original_title":
+			continue
+		case "subject":
+			continue
+		case "message":
+			continue
+		case "metadata":
+			continue
+		case "created_at":
+			continue
+		case "expires_at":
+			continue
+		case "is_complete":
+			continue
+		case "is_declined":
+			continue
+		case "has_error":
+			continue
+		case "files_url":
+			continue
+		case "signing_url":
+			continue
+		case "details_url":
+			continue
+		case "cc_email_addresses":
+			continue
+		case "signing_redirect_url":
+			continue
+		case "final_copy_uri":
+			continue
+		case "template_ids":
+			continue
+		case "custom_fields":
+			continue
+		case "attachments":
+			continue
+		case "response_data":
+			continue
+		case "signatures":
+			continue
+		case "bulk_send_job_id":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -1073,7 +1170,7 @@ func (o BulkSendJobGetResponseSignatureRequests) ToMap() (map[string]interface{}
 func (o *BulkSendJobGetResponseSignatureRequests) UnmarshalJSON(data []byte) (err error) {
 	varBulkSendJobGetResponseSignatureRequests := _BulkSendJobGetResponseSignatureRequests{}
 
-	err = json.Unmarshal(data, &varBulkSendJobGetResponseSignatureRequests)
+	err = decodeModelJSON(data, &varBulkSendJobGetResponseSignatureRequests)
 
 	if err != nil {
 		return err
@@ -1083,7 +1180,7 @@ func (o *BulkSendJobGetResponseSignatureRequests) UnmarshalJSON(data []byte) (er
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "test_mode")
 		delete(additionalProperties, "signature_request_id")
 		delete(additionalProperties, "requester_email_address")
@@ -1103,9 +1200,21 @@ func (o *BulkSendJobGetResponseSignatureRequests) UnmarshalJSON(data []byte) (er
 		delete(additionalProperties, "cc_email_addresses")
 		delete(additionalProperties, "signing_redirect_url")
 		delete(additionalProperties, "final_copy_uri")
+		if value, present := additionalProperties["template_ids"]; present && value == nil {
+			o.nullTemplateIds = true
+		}
 		delete(additionalProperties, "template_ids")
+		if value, present := additionalProperties["custom_fields"]; present && value == nil {
+			o.nullCustomFields = true
+		}
 		delete(additionalProperties, "custom_fields")
+		if value, present := additionalProperties["attachments"]; present && value == nil {
+			o.nullAttachments = true
+		}
 		delete(additionalProperties, "attachments")
+		if value, present := additionalProperties["response_data"]; present && value == nil {
+			o.nullResponseData = true
+		}
 		delete(additionalProperties, "response_data")
 		delete(additionalProperties, "signatures")
 		delete(additionalProperties, "bulk_send_job_id")

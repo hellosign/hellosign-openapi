@@ -31,7 +31,7 @@ type TemplateResponseAccount struct {
 	// Returns `true` if the user has a paid HelloFax account.
 	IsPaidHf             *bool                         `json:"is_paid_hf,omitempty"`
 	Quotas               *TemplateResponseAccountQuota `json:"quotas,omitempty"`
-	AdditionalProperties map[string]interface{}
+	AdditionalProperties map[string]interface{}        `json:"-"`
 }
 
 type _TemplateResponseAccount TemplateResponseAccount
@@ -275,6 +275,21 @@ func (o TemplateResponseAccount) ToMap() (map[string]interface{}, error) {
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "account_id":
+			continue
+		case "email_address":
+			continue
+		case "is_locked":
+			continue
+		case "is_paid_hs":
+			continue
+		case "is_paid_hf":
+			continue
+		case "quotas":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -284,7 +299,7 @@ func (o TemplateResponseAccount) ToMap() (map[string]interface{}, error) {
 func (o *TemplateResponseAccount) UnmarshalJSON(data []byte) (err error) {
 	varTemplateResponseAccount := _TemplateResponseAccount{}
 
-	err = json.Unmarshal(data, &varTemplateResponseAccount)
+	err = decodeModelJSON(data, &varTemplateResponseAccount)
 
 	if err != nil {
 		return err
@@ -294,7 +309,7 @@ func (o *TemplateResponseAccount) UnmarshalJSON(data []byte) (err error) {
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "account_id")
 		delete(additionalProperties, "email_address")
 		delete(additionalProperties, "is_locked")

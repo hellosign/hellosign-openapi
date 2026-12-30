@@ -24,8 +24,8 @@ type SignatureRequestRemindRequest struct {
 	// The email address of the signer to send a reminder to.
 	EmailAddress string `json:"email_address"`
 	// The name of the signer to send a reminder to. Include if two or more signers share an email address.
-	Name                 *string `json:"name,omitempty"`
-	AdditionalProperties map[string]interface{}
+	Name                 *string                `json:"name,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _SignatureRequestRemindRequest SignatureRequestRemindRequest
@@ -120,6 +120,13 @@ func (o SignatureRequestRemindRequest) ToMap() (map[string]interface{}, error) {
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "email_address":
+			continue
+		case "name":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -136,7 +143,7 @@ func (o *SignatureRequestRemindRequest) UnmarshalJSON(data []byte) (err error) {
 
 	allProperties := make(map[string]interface{})
 
-	err = json.Unmarshal(data, &allProperties)
+	err = decodeModelJSON(data, &allProperties)
 
 	if err != nil {
 		return err
@@ -150,7 +157,7 @@ func (o *SignatureRequestRemindRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varSignatureRequestRemindRequest := _SignatureRequestRemindRequest{}
 
-	err = json.Unmarshal(data, &varSignatureRequestRemindRequest)
+	err = decodeModelJSON(data, &varSignatureRequestRemindRequest)
 
 	if err != nil {
 		return err
@@ -160,7 +167,7 @@ func (o *SignatureRequestRemindRequest) UnmarshalJSON(data []byte) (err error) {
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "email_address")
 		delete(additionalProperties, "name")
 		o.AdditionalProperties = additionalProperties

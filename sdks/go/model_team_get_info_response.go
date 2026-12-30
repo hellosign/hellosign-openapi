@@ -23,8 +23,8 @@ var _ MappedNullable = &TeamGetInfoResponse{}
 type TeamGetInfoResponse struct {
 	Team TeamInfoResponse `json:"team"`
 	// A list of warnings.
-	Warnings             []WarningResponse `json:"warnings,omitempty"`
-	AdditionalProperties map[string]interface{}
+	Warnings             []WarningResponse      `json:"warnings,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _TeamGetInfoResponse TeamGetInfoResponse
@@ -119,6 +119,13 @@ func (o TeamGetInfoResponse) ToMap() (map[string]interface{}, error) {
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "team":
+			continue
+		case "warnings":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -135,7 +142,7 @@ func (o *TeamGetInfoResponse) UnmarshalJSON(data []byte) (err error) {
 
 	allProperties := make(map[string]interface{})
 
-	err = json.Unmarshal(data, &allProperties)
+	err = decodeModelJSON(data, &allProperties)
 
 	if err != nil {
 		return err
@@ -149,7 +156,7 @@ func (o *TeamGetInfoResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varTeamGetInfoResponse := _TeamGetInfoResponse{}
 
-	err = json.Unmarshal(data, &varTeamGetInfoResponse)
+	err = decodeModelJSON(data, &varTeamGetInfoResponse)
 
 	if err != nil {
 		return err
@@ -159,7 +166,7 @@ func (o *TeamGetInfoResponse) UnmarshalJSON(data []byte) (err error) {
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "team")
 		delete(additionalProperties, "warnings")
 		o.AdditionalProperties = additionalProperties

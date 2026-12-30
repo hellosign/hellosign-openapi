@@ -70,8 +70,8 @@ type SignatureRequestEditRequest struct {
 	// Sent with a value of `true` to ignore the validation errors from text tags extraction. Defaults to `false`.
 	IgnoreTextTagsExtractionErrors *bool `json:"ignore_text_tags_extraction_errors,omitempty"`
 	// When the signature request will expire. Unsigned signatures will be moved to the expired status, and no longer signable. See [Signature Request Expiration Date](https://developers.hellosign.com/docs/signature-request/expiration/) for details.
-	ExpiresAt            NullableInt32 `json:"expires_at,omitempty"`
-	AdditionalProperties map[string]interface{}
+	ExpiresAt            NullableInt32          `json:"expires_at,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _SignatureRequestEditRequest SignatureRequestEditRequest
@@ -1054,6 +1054,61 @@ func (o SignatureRequestEditRequest) ToMap() (map[string]interface{}, error) {
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "files":
+			continue
+		case "file_urls":
+			continue
+		case "signers":
+			continue
+		case "grouped_signers":
+			continue
+		case "allow_decline":
+			continue
+		case "allow_reassign":
+			continue
+		case "attachments":
+			continue
+		case "cc_email_addresses":
+			continue
+		case "client_id":
+			continue
+		case "custom_fields":
+			continue
+		case "field_options":
+			continue
+		case "form_field_groups":
+			continue
+		case "form_field_rules":
+			continue
+		case "form_fields_per_document":
+			continue
+		case "hide_text_tags":
+			continue
+		case "is_eid":
+			continue
+		case "message":
+			continue
+		case "metadata":
+			continue
+		case "signing_options":
+			continue
+		case "signing_redirect_url":
+			continue
+		case "subject":
+			continue
+		case "test_mode":
+			continue
+		case "title":
+			continue
+		case "use_text_tags":
+			continue
+		case "ignore_text_tags_extraction_errors":
+			continue
+		case "expires_at":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -1063,7 +1118,7 @@ func (o SignatureRequestEditRequest) ToMap() (map[string]interface{}, error) {
 func (o *SignatureRequestEditRequest) UnmarshalJSON(data []byte) (err error) {
 	varSignatureRequestEditRequest := _SignatureRequestEditRequest{}
 
-	err = json.Unmarshal(data, &varSignatureRequestEditRequest)
+	err = decodeModelJSON(data, &varSignatureRequestEditRequest)
 
 	if err != nil {
 		return err
@@ -1073,7 +1128,7 @@ func (o *SignatureRequestEditRequest) UnmarshalJSON(data []byte) (err error) {
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "files")
 		delete(additionalProperties, "file_urls")
 		delete(additionalProperties, "signers")

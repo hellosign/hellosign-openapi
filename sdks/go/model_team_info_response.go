@@ -28,8 +28,8 @@ type TeamInfoResponse struct {
 	// Number of members within a team
 	NumMembers *int32 `json:"num_members,omitempty"`
 	// Number of sub teams within a team
-	NumSubTeams          *int32 `json:"num_sub_teams,omitempty"`
-	AdditionalProperties map[string]interface{}
+	NumSubTeams          *int32                 `json:"num_sub_teams,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _TeamInfoResponse TeamInfoResponse
@@ -249,6 +249,19 @@ func (o TeamInfoResponse) ToMap() (map[string]interface{}, error) {
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "team_id":
+			continue
+		case "team_parent":
+			continue
+		case "name":
+			continue
+		case "num_members":
+			continue
+		case "num_sub_teams":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -258,7 +271,7 @@ func (o TeamInfoResponse) ToMap() (map[string]interface{}, error) {
 func (o *TeamInfoResponse) UnmarshalJSON(data []byte) (err error) {
 	varTeamInfoResponse := _TeamInfoResponse{}
 
-	err = json.Unmarshal(data, &varTeamInfoResponse)
+	err = decodeModelJSON(data, &varTeamInfoResponse)
 
 	if err != nil {
 		return err
@@ -268,7 +281,7 @@ func (o *TeamInfoResponse) UnmarshalJSON(data []byte) (err error) {
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "team_id")
 		delete(additionalProperties, "team_parent")
 		delete(additionalProperties, "name")

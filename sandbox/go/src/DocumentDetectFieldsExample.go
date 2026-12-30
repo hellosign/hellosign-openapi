@@ -24,7 +24,7 @@ func main() {
 		log.Fatal(err)
 	}
 	defer file.Close()
-	body := sign.DocumentFieldDetectionRequest{}
+	body := sign.DocumentFieldDetectionRequest{DetectionMode: "annotations"}
 	body.File = file
 	result, _, err := client.DocumentAPI.DocumentDetectFields(ctx).DocumentFieldDetectionRequest(body).Execute()
 	if err != nil {

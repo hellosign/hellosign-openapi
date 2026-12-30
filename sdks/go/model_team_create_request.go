@@ -23,8 +23,8 @@ type TeamCreateRequest struct {
 	// The name of your Team.
 	Name *string `json:"name,omitempty"`
 	// Id of an existing team to create this team under. Omit it to create a root team. Creating a subteam requires an organization admin.
-	ParentTeamId         *string `json:"parent_team_id,omitempty"`
-	AdditionalProperties map[string]interface{}
+	ParentTeamId         *string                `json:"parent_team_id,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _TeamCreateRequest TeamCreateRequest
@@ -132,6 +132,13 @@ func (o TeamCreateRequest) ToMap() (map[string]interface{}, error) {
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "name":
+			continue
+		case "parent_team_id":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -141,7 +148,7 @@ func (o TeamCreateRequest) ToMap() (map[string]interface{}, error) {
 func (o *TeamCreateRequest) UnmarshalJSON(data []byte) (err error) {
 	varTeamCreateRequest := _TeamCreateRequest{}
 
-	err = json.Unmarshal(data, &varTeamCreateRequest)
+	err = decodeModelJSON(data, &varTeamCreateRequest)
 
 	if err != nil {
 		return err
@@ -151,7 +158,7 @@ func (o *TeamCreateRequest) UnmarshalJSON(data []byte) (err error) {
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "name")
 		delete(additionalProperties, "parent_team_id")
 		o.AdditionalProperties = additionalProperties

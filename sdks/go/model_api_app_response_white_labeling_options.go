@@ -20,21 +20,21 @@ var _ MappedNullable = &ApiAppResponseWhiteLabelingOptions{}
 
 // ApiAppResponseWhiteLabelingOptions An object with options to customize the app's signer page
 type ApiAppResponseWhiteLabelingOptions struct {
-	HeaderBackgroundColor         *string `json:"header_background_color,omitempty"`
-	LegalVersion                  *string `json:"legal_version,omitempty"`
-	LinkColor                     *string `json:"link_color,omitempty"`
-	PageBackgroundColor           *string `json:"page_background_color,omitempty"`
-	PrimaryButtonColor            *string `json:"primary_button_color,omitempty"`
-	PrimaryButtonColorHover       *string `json:"primary_button_color_hover,omitempty"`
-	PrimaryButtonTextColor        *string `json:"primary_button_text_color,omitempty"`
-	PrimaryButtonTextColorHover   *string `json:"primary_button_text_color_hover,omitempty"`
-	SecondaryButtonColor          *string `json:"secondary_button_color,omitempty"`
-	SecondaryButtonColorHover     *string `json:"secondary_button_color_hover,omitempty"`
-	SecondaryButtonTextColor      *string `json:"secondary_button_text_color,omitempty"`
-	SecondaryButtonTextColorHover *string `json:"secondary_button_text_color_hover,omitempty"`
-	TextColor1                    *string `json:"text_color1,omitempty"`
-	TextColor2                    *string `json:"text_color2,omitempty"`
-	AdditionalProperties          map[string]interface{}
+	HeaderBackgroundColor         *string                `json:"header_background_color,omitempty"`
+	LegalVersion                  *string                `json:"legal_version,omitempty"`
+	LinkColor                     *string                `json:"link_color,omitempty"`
+	PageBackgroundColor           *string                `json:"page_background_color,omitempty"`
+	PrimaryButtonColor            *string                `json:"primary_button_color,omitempty"`
+	PrimaryButtonColorHover       *string                `json:"primary_button_color_hover,omitempty"`
+	PrimaryButtonTextColor        *string                `json:"primary_button_text_color,omitempty"`
+	PrimaryButtonTextColorHover   *string                `json:"primary_button_text_color_hover,omitempty"`
+	SecondaryButtonColor          *string                `json:"secondary_button_color,omitempty"`
+	SecondaryButtonColorHover     *string                `json:"secondary_button_color_hover,omitempty"`
+	SecondaryButtonTextColor      *string                `json:"secondary_button_text_color,omitempty"`
+	SecondaryButtonTextColorHover *string                `json:"secondary_button_text_color_hover,omitempty"`
+	TextColor1                    *string                `json:"text_color1,omitempty"`
+	TextColor2                    *string                `json:"text_color2,omitempty"`
+	AdditionalProperties          map[string]interface{} `json:"-"`
 }
 
 type _ApiAppResponseWhiteLabelingOptions ApiAppResponseWhiteLabelingOptions
@@ -558,6 +558,37 @@ func (o ApiAppResponseWhiteLabelingOptions) ToMap() (map[string]interface{}, err
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "header_background_color":
+			continue
+		case "legal_version":
+			continue
+		case "link_color":
+			continue
+		case "page_background_color":
+			continue
+		case "primary_button_color":
+			continue
+		case "primary_button_color_hover":
+			continue
+		case "primary_button_text_color":
+			continue
+		case "primary_button_text_color_hover":
+			continue
+		case "secondary_button_color":
+			continue
+		case "secondary_button_color_hover":
+			continue
+		case "secondary_button_text_color":
+			continue
+		case "secondary_button_text_color_hover":
+			continue
+		case "text_color1":
+			continue
+		case "text_color2":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -567,7 +598,7 @@ func (o ApiAppResponseWhiteLabelingOptions) ToMap() (map[string]interface{}, err
 func (o *ApiAppResponseWhiteLabelingOptions) UnmarshalJSON(data []byte) (err error) {
 	varApiAppResponseWhiteLabelingOptions := _ApiAppResponseWhiteLabelingOptions{}
 
-	err = json.Unmarshal(data, &varApiAppResponseWhiteLabelingOptions)
+	err = decodeModelJSON(data, &varApiAppResponseWhiteLabelingOptions)
 
 	if err != nil {
 		return err
@@ -577,7 +608,7 @@ func (o *ApiAppResponseWhiteLabelingOptions) UnmarshalJSON(data []byte) (err err
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "header_background_color")
 		delete(additionalProperties, "legal_version")
 		delete(additionalProperties, "link_color")

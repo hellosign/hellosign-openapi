@@ -25,9 +25,9 @@ type FaxLineResponseFaxLine struct {
 	// Created at
 	CreatedAt *int32 `json:"created_at,omitempty"`
 	// Updated at
-	UpdatedAt            *int32            `json:"updated_at,omitempty"`
-	Accounts             []AccountResponse `json:"accounts,omitempty"`
-	AdditionalProperties map[string]interface{}
+	UpdatedAt            *int32                 `json:"updated_at,omitempty"`
+	Accounts             []AccountResponse      `json:"accounts,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _FaxLineResponseFaxLine FaxLineResponseFaxLine
@@ -201,6 +201,17 @@ func (o FaxLineResponseFaxLine) ToMap() (map[string]interface{}, error) {
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "number":
+			continue
+		case "created_at":
+			continue
+		case "updated_at":
+			continue
+		case "accounts":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -210,7 +221,7 @@ func (o FaxLineResponseFaxLine) ToMap() (map[string]interface{}, error) {
 func (o *FaxLineResponseFaxLine) UnmarshalJSON(data []byte) (err error) {
 	varFaxLineResponseFaxLine := _FaxLineResponseFaxLine{}
 
-	err = json.Unmarshal(data, &varFaxLineResponseFaxLine)
+	err = decodeModelJSON(data, &varFaxLineResponseFaxLine)
 
 	if err != nil {
 		return err
@@ -220,7 +231,7 @@ func (o *FaxLineResponseFaxLine) UnmarshalJSON(data []byte) (err error) {
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "number")
 		delete(additionalProperties, "created_at")
 		delete(additionalProperties, "updated_at")

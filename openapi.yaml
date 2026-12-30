@@ -4972,7 +4972,7 @@ paths:
                 $ref: '#/components/schemas/FileResponseDataUri'
               examples:
                 example:
-                  $ref: '#/components/examples/SignatureRequestFilesResponse'
+                  $ref: '#/components/examples/FileResponseDataUri'
         '4XX':
           description: failed_operation
           content:
@@ -7961,7 +7961,7 @@ paths:
                 $ref: '#/components/schemas/FileResponseDataUri'
               examples:
                 example:
-                  $ref: '#/components/examples/TemplateFilesResponse'
+                  $ref: '#/components/examples/FileResponseDataUri'
         '4XX':
           description: failed_operation
           content:
@@ -17210,7 +17210,7 @@ components:
     IdempotencyKey:
       name: Idempotency-Key
       in: header
-      description: 'An optional key of 1 to 255 characters used to safely retry a request. Reusing a key with different request parameters returns a conflict.'
+      description: 'Optional header on an authenticated POST or PUT. Reuse the same key (1 to 255 characters) when retrying the same request. Different parameters cause a conflict. See [Idempotency](/api/manual-reference-pages/idempotency) for details.'
       required: false
       schema:
         type: string
@@ -17573,6 +17573,10 @@ components:
       summary: 'Returns the properties and settings of multiple Faxes'
       value:
         $ref: examples/json/FaxListResponse.json
+    FileResponseDataUri:
+      summary: 'Default Example'
+      value:
+        $ref: examples/json/FileResponseDataUri.json
     ReportCreateResponse:
       summary: Report
       value:
@@ -17992,7 +17996,7 @@ components:
         format: int64
         example: 1430170900
     Idempotent-Replayed:
-      description: 'Indicates that the response was replayed from a previous request with the same idempotency key.'
+      description: 'Sent when the request included an Idempotency-Key. True when replaying a stored response, false otherwise. See [Idempotency](/api/manual-reference-pages/idempotency) for details.'
       required: false
       schema:
         type: boolean

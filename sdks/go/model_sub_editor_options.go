@@ -23,8 +23,8 @@ type SubEditorOptions struct {
 	// Allows requesters to edit the list of signers
 	AllowEditSigners *bool `json:"allow_edit_signers,omitempty"`
 	// Allows requesters to edit documents, including delete and add
-	AllowEditDocuments   *bool `json:"allow_edit_documents,omitempty"`
-	AdditionalProperties map[string]interface{}
+	AllowEditDocuments   *bool                  `json:"allow_edit_documents,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _SubEditorOptions SubEditorOptions
@@ -136,6 +136,13 @@ func (o SubEditorOptions) ToMap() (map[string]interface{}, error) {
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "allow_edit_signers":
+			continue
+		case "allow_edit_documents":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -145,7 +152,7 @@ func (o SubEditorOptions) ToMap() (map[string]interface{}, error) {
 func (o *SubEditorOptions) UnmarshalJSON(data []byte) (err error) {
 	varSubEditorOptions := _SubEditorOptions{}
 
-	err = json.Unmarshal(data, &varSubEditorOptions)
+	err = decodeModelJSON(data, &varSubEditorOptions)
 
 	if err != nil {
 		return err
@@ -155,7 +162,7 @@ func (o *SubEditorOptions) UnmarshalJSON(data []byte) (err error) {
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "allow_edit_signers")
 		delete(additionalProperties, "allow_edit_documents")
 		o.AdditionalProperties = additionalProperties

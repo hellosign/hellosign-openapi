@@ -49,8 +49,8 @@ type SignatureRequestBulkCreateEmbeddedWithTemplateRequest struct {
 	// The title you want to assign to the SignatureRequest.
 	Title *string `json:"title,omitempty"`
 	// When the signature request will expire. Unsigned signatures will be moved to the expired status, and no longer signable. See [Signature Request Expiration Date](https://developers.hellosign.com/docs/signature-request/expiration/) for details.
-	ExpiresAt            NullableInt32 `json:"expires_at,omitempty"`
-	AdditionalProperties map[string]interface{}
+	ExpiresAt            NullableInt32          `json:"expires_at,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _SignatureRequestBulkCreateEmbeddedWithTemplateRequest SignatureRequestBulkCreateEmbeddedWithTemplateRequest
@@ -575,6 +575,37 @@ func (o SignatureRequestBulkCreateEmbeddedWithTemplateRequest) ToMap() (map[stri
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "template_ids":
+			continue
+		case "signer_file":
+			continue
+		case "signer_list":
+			continue
+		case "allow_decline":
+			continue
+		case "ccs":
+			continue
+		case "client_id":
+			continue
+		case "custom_fields":
+			continue
+		case "message":
+			continue
+		case "metadata":
+			continue
+		case "signing_redirect_url":
+			continue
+		case "subject":
+			continue
+		case "test_mode":
+			continue
+		case "title":
+			continue
+		case "expires_at":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -592,7 +623,7 @@ func (o *SignatureRequestBulkCreateEmbeddedWithTemplateRequest) UnmarshalJSON(da
 
 	allProperties := make(map[string]interface{})
 
-	err = json.Unmarshal(data, &allProperties)
+	err = decodeModelJSON(data, &allProperties)
 
 	if err != nil {
 		return err
@@ -606,7 +637,7 @@ func (o *SignatureRequestBulkCreateEmbeddedWithTemplateRequest) UnmarshalJSON(da
 
 	varSignatureRequestBulkCreateEmbeddedWithTemplateRequest := _SignatureRequestBulkCreateEmbeddedWithTemplateRequest{}
 
-	err = json.Unmarshal(data, &varSignatureRequestBulkCreateEmbeddedWithTemplateRequest)
+	err = decodeModelJSON(data, &varSignatureRequestBulkCreateEmbeddedWithTemplateRequest)
 
 	if err != nil {
 		return err
@@ -616,7 +647,7 @@ func (o *SignatureRequestBulkCreateEmbeddedWithTemplateRequest) UnmarshalJSON(da
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "template_ids")
 		delete(additionalProperties, "signer_file")
 		delete(additionalProperties, "signer_list")

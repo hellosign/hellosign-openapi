@@ -57,8 +57,8 @@ type SignatureRequestResponseSignatures struct {
 	// Previous signature identifier.
 	ReassignedFrom NullableString `json:"reassigned_from,omitempty"`
 	// Error message pertaining to this signer, or null.
-	Error                NullableString `json:"error,omitempty"`
-	AdditionalProperties map[string]interface{}
+	Error                NullableString         `json:"error,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _SignatureRequestResponseSignatures SignatureRequestResponseSignatures
@@ -922,6 +922,47 @@ func (o SignatureRequestResponseSignatures) ToMap() (map[string]interface{}, err
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "signature_id":
+			continue
+		case "signer_group_guid":
+			continue
+		case "signer_email_address":
+			continue
+		case "signer_name":
+			continue
+		case "signer_role":
+			continue
+		case "order":
+			continue
+		case "status_code":
+			continue
+		case "decline_reason":
+			continue
+		case "signed_at":
+			continue
+		case "last_viewed_at":
+			continue
+		case "last_reminded_at":
+			continue
+		case "has_pin":
+			continue
+		case "has_sms_auth":
+			continue
+		case "has_sms_delivery":
+			continue
+		case "sms_phone_number":
+			continue
+		case "reassigned_by":
+			continue
+		case "reassignment_reason":
+			continue
+		case "reassigned_from":
+			continue
+		case "error":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -931,7 +972,7 @@ func (o SignatureRequestResponseSignatures) ToMap() (map[string]interface{}, err
 func (o *SignatureRequestResponseSignatures) UnmarshalJSON(data []byte) (err error) {
 	varSignatureRequestResponseSignatures := _SignatureRequestResponseSignatures{}
 
-	err = json.Unmarshal(data, &varSignatureRequestResponseSignatures)
+	err = decodeModelJSON(data, &varSignatureRequestResponseSignatures)
 
 	if err != nil {
 		return err
@@ -941,7 +982,7 @@ func (o *SignatureRequestResponseSignatures) UnmarshalJSON(data []byte) (err err
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "signature_id")
 		delete(additionalProperties, "signer_group_guid")
 		delete(additionalProperties, "signer_email_address")

@@ -40,8 +40,8 @@ type DocumentFieldDetectionResponseDetectionResult struct {
 	// Errors encountered during field detection. Successfully detected fields may still be included in the response.
 	Errors []ErrorResponseError `json:"errors"`
 	// Suggestions for improving the field detection results.
-	Suggestions          []string `json:"suggestions"`
-	AdditionalProperties map[string]interface{}
+	Suggestions          []string               `json:"suggestions"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _DocumentFieldDetectionResponseDetectionResult DocumentFieldDetectionResponseDetectionResult
@@ -335,6 +335,29 @@ func (o DocumentFieldDetectionResponseDetectionResult) ToMap() (map[string]inter
 	toSerialize["suggestions"] = o.Suggestions
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "document_hash":
+			continue
+		case "detection_mode":
+			continue
+		case "page_count":
+			continue
+		case "pages_analyzed":
+			continue
+		case "detected_at":
+			continue
+		case "form_fields_per_document":
+			continue
+		case "form_field_groups":
+			continue
+		case "warnings":
+			continue
+		case "errors":
+			continue
+		case "suggestions":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -360,7 +383,7 @@ func (o *DocumentFieldDetectionResponseDetectionResult) UnmarshalJSON(data []byt
 
 	allProperties := make(map[string]interface{})
 
-	err = json.Unmarshal(data, &allProperties)
+	err = decodeModelJSON(data, &allProperties)
 
 	if err != nil {
 		return err
@@ -374,7 +397,7 @@ func (o *DocumentFieldDetectionResponseDetectionResult) UnmarshalJSON(data []byt
 
 	varDocumentFieldDetectionResponseDetectionResult := _DocumentFieldDetectionResponseDetectionResult{}
 
-	err = json.Unmarshal(data, &varDocumentFieldDetectionResponseDetectionResult)
+	err = decodeModelJSON(data, &varDocumentFieldDetectionResponseDetectionResult)
 
 	if err != nil {
 		return err
@@ -384,7 +407,7 @@ func (o *DocumentFieldDetectionResponseDetectionResult) UnmarshalJSON(data []byt
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "document_hash")
 		delete(additionalProperties, "detection_mode")
 		delete(additionalProperties, "page_count")

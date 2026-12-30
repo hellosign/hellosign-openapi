@@ -31,8 +31,8 @@ type SignatureRequestResponseDataValueTextMerge struct {
 	// A text field that has default text set by the api
 	Type *string `json:"type,omitempty"`
 	// The value of the form field.
-	Value                *string `json:"value,omitempty"`
-	AdditionalProperties map[string]interface{}
+	Value                *string                `json:"value,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _SignatureRequestResponseDataValueTextMerge SignatureRequestResponseDataValueTextMerge
@@ -280,6 +280,21 @@ func (o SignatureRequestResponseDataValueTextMerge) ToMap() (map[string]interfac
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "api_id":
+			continue
+		case "signature_id":
+			continue
+		case "name":
+			continue
+		case "required":
+			continue
+		case "type":
+			continue
+		case "value":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -289,7 +304,7 @@ func (o SignatureRequestResponseDataValueTextMerge) ToMap() (map[string]interfac
 func (o *SignatureRequestResponseDataValueTextMerge) UnmarshalJSON(data []byte) (err error) {
 	varSignatureRequestResponseDataValueTextMerge := _SignatureRequestResponseDataValueTextMerge{}
 
-	err = json.Unmarshal(data, &varSignatureRequestResponseDataValueTextMerge)
+	err = decodeModelJSON(data, &varSignatureRequestResponseDataValueTextMerge)
 
 	if err != nil {
 		return err
@@ -299,7 +314,7 @@ func (o *SignatureRequestResponseDataValueTextMerge) UnmarshalJSON(data []byte) 
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "api_id")
 		delete(additionalProperties, "signature_id")
 		delete(additionalProperties, "name")

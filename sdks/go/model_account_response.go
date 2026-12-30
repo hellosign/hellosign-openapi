@@ -41,7 +41,7 @@ type AccountResponse struct {
 	Locale               NullableString           `json:"locale,omitempty"`
 	Usage                *AccountResponseUsage    `json:"usage,omitempty"`
 	Settings             *AccountResponseSettings `json:"settings,omitempty"`
-	AdditionalProperties map[string]interface{}
+	AdditionalProperties map[string]interface{}   `json:"-"`
 }
 
 type _AccountResponse AccountResponse
@@ -539,6 +539,33 @@ func (o AccountResponse) ToMap() (map[string]interface{}, error) {
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "account_id":
+			continue
+		case "email_address":
+			continue
+		case "is_locked":
+			continue
+		case "is_paid_hs":
+			continue
+		case "is_paid_hf":
+			continue
+		case "quotas":
+			continue
+		case "callback_url":
+			continue
+		case "role_code":
+			continue
+		case "team_id":
+			continue
+		case "locale":
+			continue
+		case "usage":
+			continue
+		case "settings":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -548,7 +575,7 @@ func (o AccountResponse) ToMap() (map[string]interface{}, error) {
 func (o *AccountResponse) UnmarshalJSON(data []byte) (err error) {
 	varAccountResponse := _AccountResponse{}
 
-	err = json.Unmarshal(data, &varAccountResponse)
+	err = decodeModelJSON(data, &varAccountResponse)
 
 	if err != nil {
 		return err
@@ -558,7 +585,7 @@ func (o *AccountResponse) UnmarshalJSON(data []byte) (err error) {
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "account_id")
 		delete(additionalProperties, "email_address")
 		delete(additionalProperties, "is_locked")

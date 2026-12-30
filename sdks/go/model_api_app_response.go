@@ -36,7 +36,7 @@ type ApiAppResponse struct {
 	Options              NullableApiAppResponseOptions              `json:"options,omitempty"`
 	OwnerAccount         *ApiAppResponseOwnerAccount                `json:"owner_account,omitempty"`
 	WhiteLabelingOptions NullableApiAppResponseWhiteLabelingOptions `json:"white_labeling_options,omitempty"`
-	AdditionalProperties map[string]interface{}
+	AdditionalProperties map[string]interface{}                     `json:"-"`
 }
 
 type _ApiAppResponse ApiAppResponse
@@ -464,6 +464,29 @@ func (o ApiAppResponse) ToMap() (map[string]interface{}, error) {
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "callback_url":
+			continue
+		case "client_id":
+			continue
+		case "created_at":
+			continue
+		case "domains":
+			continue
+		case "name":
+			continue
+		case "is_approved":
+			continue
+		case "oauth":
+			continue
+		case "options":
+			continue
+		case "owner_account":
+			continue
+		case "white_labeling_options":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -473,7 +496,7 @@ func (o ApiAppResponse) ToMap() (map[string]interface{}, error) {
 func (o *ApiAppResponse) UnmarshalJSON(data []byte) (err error) {
 	varApiAppResponse := _ApiAppResponse{}
 
-	err = json.Unmarshal(data, &varApiAppResponse)
+	err = decodeModelJSON(data, &varApiAppResponse)
 
 	if err != nil {
 		return err
@@ -483,7 +506,7 @@ func (o *ApiAppResponse) UnmarshalJSON(data []byte) (err error) {
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "callback_url")
 		delete(additionalProperties, "client_id")
 		delete(additionalProperties, "created_at")

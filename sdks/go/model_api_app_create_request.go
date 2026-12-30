@@ -33,7 +33,7 @@ type ApiAppCreateRequest struct {
 	Oauth                *SubOAuth                `json:"oauth,omitempty"`
 	Options              *SubOptions              `json:"options,omitempty"`
 	WhiteLabelingOptions *SubWhiteLabelingOptions `json:"white_labeling_options,omitempty"`
-	AdditionalProperties map[string]interface{}
+	AdditionalProperties map[string]interface{}   `json:"-"`
 }
 
 type _ApiAppCreateRequest ApiAppCreateRequest
@@ -294,6 +294,23 @@ func (o ApiAppCreateRequest) ToMap() (map[string]interface{}, error) {
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "callback_url":
+			continue
+		case "custom_logo_file":
+			continue
+		case "domains":
+			continue
+		case "name":
+			continue
+		case "oauth":
+			continue
+		case "options":
+			continue
+		case "white_labeling_options":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -311,7 +328,7 @@ func (o *ApiAppCreateRequest) UnmarshalJSON(data []byte) (err error) {
 
 	allProperties := make(map[string]interface{})
 
-	err = json.Unmarshal(data, &allProperties)
+	err = decodeModelJSON(data, &allProperties)
 
 	if err != nil {
 		return err
@@ -325,7 +342,7 @@ func (o *ApiAppCreateRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varApiAppCreateRequest := _ApiAppCreateRequest{}
 
-	err = json.Unmarshal(data, &varApiAppCreateRequest)
+	err = decodeModelJSON(data, &varApiAppCreateRequest)
 
 	if err != nil {
 		return err
@@ -335,7 +352,7 @@ func (o *ApiAppCreateRequest) UnmarshalJSON(data []byte) (err error) {
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "callback_url")
 		delete(additionalProperties, "custom_logo_file")
 		delete(additionalProperties, "domains")

@@ -37,8 +37,8 @@ type UnclaimedDraftEditAndResendRequest struct {
 	// Whether this is a test, the signature request created from this draft will not be legally binding if set to `true`. Defaults to `false`.
 	TestMode *bool `json:"test_mode,omitempty"`
 	// Controls which signer experience settings the sender can change and sets defaults for the signing experience. Omitted values inherit saved settings where available.
-	SenderOptions        *SubSenderOptions `json:"sender_options,omitempty"`
-	AdditionalProperties map[string]interface{}
+	SenderOptions        *SubSenderOptions      `json:"sender_options,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _UnclaimedDraftEditAndResendRequest UnclaimedDraftEditAndResendRequest
@@ -386,6 +386,27 @@ func (o UnclaimedDraftEditAndResendRequest) ToMap() (map[string]interface{}, err
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "client_id":
+			continue
+		case "editor_options":
+			continue
+		case "is_for_embedded_signing":
+			continue
+		case "requester_email_address":
+			continue
+		case "requesting_redirect_url":
+			continue
+		case "show_progress_stepper":
+			continue
+		case "signing_redirect_url":
+			continue
+		case "test_mode":
+			continue
+		case "sender_options":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -402,7 +423,7 @@ func (o *UnclaimedDraftEditAndResendRequest) UnmarshalJSON(data []byte) (err err
 
 	allProperties := make(map[string]interface{})
 
-	err = json.Unmarshal(data, &allProperties)
+	err = decodeModelJSON(data, &allProperties)
 
 	if err != nil {
 		return err
@@ -416,7 +437,7 @@ func (o *UnclaimedDraftEditAndResendRequest) UnmarshalJSON(data []byte) (err err
 
 	varUnclaimedDraftEditAndResendRequest := _UnclaimedDraftEditAndResendRequest{}
 
-	err = json.Unmarshal(data, &varUnclaimedDraftEditAndResendRequest)
+	err = decodeModelJSON(data, &varUnclaimedDraftEditAndResendRequest)
 
 	if err != nil {
 		return err
@@ -426,7 +447,7 @@ func (o *UnclaimedDraftEditAndResendRequest) UnmarshalJSON(data []byte) (err err
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "client_id")
 		delete(additionalProperties, "editor_options")
 		delete(additionalProperties, "is_for_embedded_signing")

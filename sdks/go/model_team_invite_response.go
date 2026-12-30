@@ -31,8 +31,8 @@ type TeamInviteResponse struct {
 	// Timestamp when the invitation was redeemed.
 	RedeemedAt *int32 `json:"redeemed_at,omitempty"`
 	// Timestamp when the invitation is expiring.
-	ExpiresAt            *int32 `json:"expires_at,omitempty"`
-	AdditionalProperties map[string]interface{}
+	ExpiresAt            *int32                 `json:"expires_at,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _TeamInviteResponse TeamInviteResponse
@@ -276,6 +276,21 @@ func (o TeamInviteResponse) ToMap() (map[string]interface{}, error) {
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "email_address":
+			continue
+		case "team_id":
+			continue
+		case "role":
+			continue
+		case "sent_at":
+			continue
+		case "redeemed_at":
+			continue
+		case "expires_at":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -285,7 +300,7 @@ func (o TeamInviteResponse) ToMap() (map[string]interface{}, error) {
 func (o *TeamInviteResponse) UnmarshalJSON(data []byte) (err error) {
 	varTeamInviteResponse := _TeamInviteResponse{}
 
-	err = json.Unmarshal(data, &varTeamInviteResponse)
+	err = decodeModelJSON(data, &varTeamInviteResponse)
 
 	if err != nil {
 		return err
@@ -295,7 +310,7 @@ func (o *TeamInviteResponse) UnmarshalJSON(data []byte) (err error) {
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "email_address")
 		delete(additionalProperties, "team_id")
 		delete(additionalProperties, "role")

@@ -53,8 +53,8 @@ type TemplateResponseDocumentFormFieldText struct {
 	// When `validation_type` is set to `custom_regex`, this specifies the error message displayed to the signer when the text does not match the provided regex pattern.
 	ValidationCustomRegexFormatLabel NullableString `json:"validation_custom_regex_format_label,omitempty"`
 	// The name of the group this field is in. If this field is not a group, this defaults to `null` except for Radio fields.
-	Group                NullableString `json:"group,omitempty"`
-	AdditionalProperties map[string]interface{}
+	Group                NullableString         `json:"group,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _TemplateResponseDocumentFormFieldText TemplateResponseDocumentFormFieldText
@@ -720,6 +720,43 @@ func (o TemplateResponseDocumentFormFieldText) ToMap() (map[string]interface{}, 
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "api_id":
+			continue
+		case "name":
+			continue
+		case "type":
+			continue
+		case "signer":
+			continue
+		case "x":
+			continue
+		case "y":
+			continue
+		case "width":
+			continue
+		case "height":
+			continue
+		case "required":
+			continue
+		case "avg_text_length":
+			continue
+		case "isMultiline":
+			continue
+		case "originalFontSize":
+			continue
+		case "fontFamily":
+			continue
+		case "validation_type":
+			continue
+		case "validation_custom_regex":
+			continue
+		case "validation_custom_regex_format_label":
+			continue
+		case "group":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -736,7 +773,7 @@ func (o *TemplateResponseDocumentFormFieldText) UnmarshalJSON(data []byte) (err 
 
 	allProperties := make(map[string]interface{})
 
-	err = json.Unmarshal(data, &allProperties)
+	err = decodeModelJSON(data, &allProperties)
 
 	if err != nil {
 		return err
@@ -750,7 +787,7 @@ func (o *TemplateResponseDocumentFormFieldText) UnmarshalJSON(data []byte) (err 
 
 	varTemplateResponseDocumentFormFieldText := _TemplateResponseDocumentFormFieldText{}
 
-	err = json.Unmarshal(data, &varTemplateResponseDocumentFormFieldText)
+	err = decodeModelJSON(data, &varTemplateResponseDocumentFormFieldText)
 
 	if err != nil {
 		return err
@@ -760,7 +797,7 @@ func (o *TemplateResponseDocumentFormFieldText) UnmarshalJSON(data []byte) (err 
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "api_id")
 		delete(additionalProperties, "name")
 		delete(additionalProperties, "type")

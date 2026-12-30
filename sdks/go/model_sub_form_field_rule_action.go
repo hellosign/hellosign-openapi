@@ -26,9 +26,9 @@ type SubFormFieldRuleAction struct {
 	// **group_id** or **field_id** is required, but not both.  Must reference the ID of an existing group defined within `form_field_groups`.  Cannot use with `field_id`. Trigger and action fields and groups must belong to the same signer.
 	GroupId *string `json:"group_id,omitempty"`
 	// `true` to hide the target field when rule is satisfied, otherwise `false`.
-	Hidden               bool   `json:"hidden"`
-	Type                 string `json:"type"`
-	AdditionalProperties map[string]interface{}
+	Hidden               bool                   `json:"hidden"`
+	Type                 string                 `json:"type"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _SubFormFieldRuleAction SubFormFieldRuleAction
@@ -184,6 +184,17 @@ func (o SubFormFieldRuleAction) ToMap() (map[string]interface{}, error) {
 	toSerialize["type"] = o.Type
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "field_id":
+			continue
+		case "group_id":
+			continue
+		case "hidden":
+			continue
+		case "type":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -201,7 +212,7 @@ func (o *SubFormFieldRuleAction) UnmarshalJSON(data []byte) (err error) {
 
 	allProperties := make(map[string]interface{})
 
-	err = json.Unmarshal(data, &allProperties)
+	err = decodeModelJSON(data, &allProperties)
 
 	if err != nil {
 		return err
@@ -215,7 +226,7 @@ func (o *SubFormFieldRuleAction) UnmarshalJSON(data []byte) (err error) {
 
 	varSubFormFieldRuleAction := _SubFormFieldRuleAction{}
 
-	err = json.Unmarshal(data, &varSubFormFieldRuleAction)
+	err = decodeModelJSON(data, &varSubFormFieldRuleAction)
 
 	if err != nil {
 		return err
@@ -225,7 +236,7 @@ func (o *SubFormFieldRuleAction) UnmarshalJSON(data []byte) (err error) {
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "field_id")
 		delete(additionalProperties, "group_id")
 		delete(additionalProperties, "hidden")

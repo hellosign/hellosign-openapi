@@ -71,8 +71,8 @@ type UnclaimedDraftCreateRequest struct {
 	// When the signature request will expire. Unsigned signatures will be moved to the expired status, and no longer signable. See [Signature Request Expiration Date](https://developers.hellosign.com/docs/signature-request/expiration/) for details.  **NOTE:** This does not correspond to the **expires_at** returned in the response.
 	ExpiresAt NullableInt32 `json:"expires_at,omitempty"`
 	// Controls which signer experience settings the sender can change and sets defaults for the signing experience. Omitted values inherit saved settings where available.
-	SenderOptions        *SubSenderOptions `json:"sender_options,omitempty"`
-	AdditionalProperties map[string]interface{}
+	SenderOptions        *SubSenderOptions      `json:"sender_options,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _UnclaimedDraftCreateRequest UnclaimedDraftCreateRequest
@@ -1046,6 +1046,61 @@ func (o UnclaimedDraftCreateRequest) ToMap() (map[string]interface{}, error) {
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "files":
+			continue
+		case "file_urls":
+			continue
+		case "allow_decline":
+			continue
+		case "attachments":
+			continue
+		case "cc_email_addresses":
+			continue
+		case "client_id":
+			continue
+		case "custom_fields":
+			continue
+		case "field_options":
+			continue
+		case "form_field_groups":
+			continue
+		case "form_field_rules":
+			continue
+		case "form_fields_per_document":
+			continue
+		case "hide_text_tags":
+			continue
+		case "message":
+			continue
+		case "metadata":
+			continue
+		case "show_progress_stepper":
+			continue
+		case "signers":
+			continue
+		case "signing_options":
+			continue
+		case "signing_redirect_url":
+			continue
+		case "subject":
+			continue
+		case "test_mode":
+			continue
+		case "type":
+			continue
+		case "use_preexisting_fields":
+			continue
+		case "use_text_tags":
+			continue
+		case "ignore_text_tags_extraction_errors":
+			continue
+		case "expires_at":
+			continue
+		case "sender_options":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -1062,7 +1117,7 @@ func (o *UnclaimedDraftCreateRequest) UnmarshalJSON(data []byte) (err error) {
 
 	allProperties := make(map[string]interface{})
 
-	err = json.Unmarshal(data, &allProperties)
+	err = decodeModelJSON(data, &allProperties)
 
 	if err != nil {
 		return err
@@ -1076,7 +1131,7 @@ func (o *UnclaimedDraftCreateRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varUnclaimedDraftCreateRequest := _UnclaimedDraftCreateRequest{}
 
-	err = json.Unmarshal(data, &varUnclaimedDraftCreateRequest)
+	err = decodeModelJSON(data, &varUnclaimedDraftCreateRequest)
 
 	if err != nil {
 		return err
@@ -1086,7 +1141,7 @@ func (o *UnclaimedDraftCreateRequest) UnmarshalJSON(data []byte) (err error) {
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "files")
 		delete(additionalProperties, "file_urls")
 		delete(additionalProperties, "allow_decline")

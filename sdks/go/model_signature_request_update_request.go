@@ -28,8 +28,8 @@ type SignatureRequestUpdateRequest struct {
 	// The signature ID for the recipient.
 	SignatureId string `json:"signature_id"`
 	// The new time when the signature request will expire. Unsigned signatures will be moved to the expired status, and no longer signable. See [Signature Request Expiration Date](https://developers.hellosign.com/docs/signature-request/expiration/) for details.
-	ExpiresAt            NullableInt32 `json:"expires_at,omitempty"`
-	AdditionalProperties map[string]interface{}
+	ExpiresAt            NullableInt32          `json:"expires_at,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _SignatureRequestUpdateRequest SignatureRequestUpdateRequest
@@ -205,6 +205,17 @@ func (o SignatureRequestUpdateRequest) ToMap() (map[string]interface{}, error) {
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "email_address":
+			continue
+		case "name":
+			continue
+		case "signature_id":
+			continue
+		case "expires_at":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -221,7 +232,7 @@ func (o *SignatureRequestUpdateRequest) UnmarshalJSON(data []byte) (err error) {
 
 	allProperties := make(map[string]interface{})
 
-	err = json.Unmarshal(data, &allProperties)
+	err = decodeModelJSON(data, &allProperties)
 
 	if err != nil {
 		return err
@@ -235,7 +246,7 @@ func (o *SignatureRequestUpdateRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varSignatureRequestUpdateRequest := _SignatureRequestUpdateRequest{}
 
-	err = json.Unmarshal(data, &varSignatureRequestUpdateRequest)
+	err = decodeModelJSON(data, &varSignatureRequestUpdateRequest)
 
 	if err != nil {
 		return err
@@ -245,7 +256,7 @@ func (o *SignatureRequestUpdateRequest) UnmarshalJSON(data []byte) (err error) {
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "email_address")
 		delete(additionalProperties, "name")
 		delete(additionalProperties, "signature_id")

@@ -21,8 +21,8 @@ var _ MappedNullable = &FaxLineAreaCodeGetResponse{}
 
 // FaxLineAreaCodeGetResponse struct for FaxLineAreaCodeGetResponse
 type FaxLineAreaCodeGetResponse struct {
-	AreaCodes            []int32 `json:"area_codes"`
-	AdditionalProperties map[string]interface{}
+	AreaCodes            []int32                `json:"area_codes"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _FaxLineAreaCodeGetResponse FaxLineAreaCodeGetResponse
@@ -82,6 +82,11 @@ func (o FaxLineAreaCodeGetResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize["area_codes"] = o.AreaCodes
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "area_codes":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -98,7 +103,7 @@ func (o *FaxLineAreaCodeGetResponse) UnmarshalJSON(data []byte) (err error) {
 
 	allProperties := make(map[string]interface{})
 
-	err = json.Unmarshal(data, &allProperties)
+	err = decodeModelJSON(data, &allProperties)
 
 	if err != nil {
 		return err
@@ -112,7 +117,7 @@ func (o *FaxLineAreaCodeGetResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varFaxLineAreaCodeGetResponse := _FaxLineAreaCodeGetResponse{}
 
-	err = json.Unmarshal(data, &varFaxLineAreaCodeGetResponse)
+	err = decodeModelJSON(data, &varFaxLineAreaCodeGetResponse)
 
 	if err != nil {
 		return err
@@ -122,7 +127,7 @@ func (o *FaxLineAreaCodeGetResponse) UnmarshalJSON(data []byte) (err error) {
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "area_codes")
 		o.AdditionalProperties = additionalProperties
 	}

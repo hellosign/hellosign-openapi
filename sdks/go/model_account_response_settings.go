@@ -25,8 +25,8 @@ type AccountResponseSettings struct {
 	// Returns `true` if _Text message_ is enabled in Admin Console. [Read more](https://developers.hellosign.com/docs/sms-tools/walkthrough).
 	SmsDelivery *bool `json:"sms_delivery,omitempty"`
 	// Returns `true` if _Signer authentication_ is enabled in Admin Console. [Read more](https://developers.hellosign.com/docs/sms-tools/walkthrough).
-	SmsAuthentication    *bool `json:"sms_authentication,omitempty"`
-	AdditionalProperties map[string]interface{}
+	SmsAuthentication    *bool                  `json:"sms_authentication,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _AccountResponseSettings AccountResponseSettings
@@ -165,6 +165,15 @@ func (o AccountResponseSettings) ToMap() (map[string]interface{}, error) {
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "signer_access_codes":
+			continue
+		case "sms_delivery":
+			continue
+		case "sms_authentication":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -174,7 +183,7 @@ func (o AccountResponseSettings) ToMap() (map[string]interface{}, error) {
 func (o *AccountResponseSettings) UnmarshalJSON(data []byte) (err error) {
 	varAccountResponseSettings := _AccountResponseSettings{}
 
-	err = json.Unmarshal(data, &varAccountResponseSettings)
+	err = decodeModelJSON(data, &varAccountResponseSettings)
 
 	if err != nil {
 		return err
@@ -184,7 +193,7 @@ func (o *AccountResponseSettings) UnmarshalJSON(data []byte) (err error) {
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "signer_access_codes")
 		delete(additionalProperties, "sms_delivery")
 		delete(additionalProperties, "sms_authentication")

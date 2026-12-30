@@ -26,8 +26,8 @@ type FaxLineRemoveUserRequest struct {
 	// Account ID of the user to remove access
 	AccountId *string `json:"account_id,omitempty"`
 	// Email address of the user to remove access
-	EmailAddress         *string `json:"email_address,omitempty"`
-	AdditionalProperties map[string]interface{}
+	EmailAddress         *string                `json:"email_address,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _FaxLineRemoveUserRequest FaxLineRemoveUserRequest
@@ -157,6 +157,15 @@ func (o FaxLineRemoveUserRequest) ToMap() (map[string]interface{}, error) {
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "number":
+			continue
+		case "account_id":
+			continue
+		case "email_address":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -173,7 +182,7 @@ func (o *FaxLineRemoveUserRequest) UnmarshalJSON(data []byte) (err error) {
 
 	allProperties := make(map[string]interface{})
 
-	err = json.Unmarshal(data, &allProperties)
+	err = decodeModelJSON(data, &allProperties)
 
 	if err != nil {
 		return err
@@ -187,7 +196,7 @@ func (o *FaxLineRemoveUserRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varFaxLineRemoveUserRequest := _FaxLineRemoveUserRequest{}
 
-	err = json.Unmarshal(data, &varFaxLineRemoveUserRequest)
+	err = decodeModelJSON(data, &varFaxLineRemoveUserRequest)
 
 	if err != nil {
 		return err
@@ -197,7 +206,7 @@ func (o *FaxLineRemoveUserRequest) UnmarshalJSON(data []byte) (err error) {
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "number")
 		delete(additionalProperties, "account_id")
 		delete(additionalProperties, "email_address")

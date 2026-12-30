@@ -23,8 +23,8 @@ type TemplateRemoveUserRequest struct {
 	// The id or email address of the Account to remove access to the Template. The account id prevails if both are provided.
 	AccountId *string `json:"account_id,omitempty"`
 	// The id or email address of the Account to remove access to the Template. The account id prevails if both are provided.
-	EmailAddress         *string `json:"email_address,omitempty"`
-	AdditionalProperties map[string]interface{}
+	EmailAddress         *string                `json:"email_address,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _TemplateRemoveUserRequest TemplateRemoveUserRequest
@@ -128,6 +128,13 @@ func (o TemplateRemoveUserRequest) ToMap() (map[string]interface{}, error) {
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "account_id":
+			continue
+		case "email_address":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -137,7 +144,7 @@ func (o TemplateRemoveUserRequest) ToMap() (map[string]interface{}, error) {
 func (o *TemplateRemoveUserRequest) UnmarshalJSON(data []byte) (err error) {
 	varTemplateRemoveUserRequest := _TemplateRemoveUserRequest{}
 
-	err = json.Unmarshal(data, &varTemplateRemoveUserRequest)
+	err = decodeModelJSON(data, &varTemplateRemoveUserRequest)
 
 	if err != nil {
 		return err
@@ -147,7 +154,7 @@ func (o *TemplateRemoveUserRequest) UnmarshalJSON(data []byte) (err error) {
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "account_id")
 		delete(additionalProperties, "email_address")
 		o.AdditionalProperties = additionalProperties

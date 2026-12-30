@@ -23,7 +23,7 @@ type TemplateResponseDocumentFieldGroup struct {
 	// The name of the form field group.
 	Name                 *string                                 `json:"name,omitempty"`
 	Rule                 *TemplateResponseDocumentFieldGroupRule `json:"rule,omitempty"`
-	AdditionalProperties map[string]interface{}
+	AdditionalProperties map[string]interface{}                  `json:"-"`
 }
 
 type _TemplateResponseDocumentFieldGroup TemplateResponseDocumentFieldGroup
@@ -127,6 +127,13 @@ func (o TemplateResponseDocumentFieldGroup) ToMap() (map[string]interface{}, err
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "name":
+			continue
+		case "rule":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -136,7 +143,7 @@ func (o TemplateResponseDocumentFieldGroup) ToMap() (map[string]interface{}, err
 func (o *TemplateResponseDocumentFieldGroup) UnmarshalJSON(data []byte) (err error) {
 	varTemplateResponseDocumentFieldGroup := _TemplateResponseDocumentFieldGroup{}
 
-	err = json.Unmarshal(data, &varTemplateResponseDocumentFieldGroup)
+	err = decodeModelJSON(data, &varTemplateResponseDocumentFieldGroup)
 
 	if err != nil {
 		return err
@@ -146,7 +153,7 @@ func (o *TemplateResponseDocumentFieldGroup) UnmarshalJSON(data []byte) (err err
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "name")
 		delete(additionalProperties, "rule")
 		o.AdditionalProperties = additionalProperties

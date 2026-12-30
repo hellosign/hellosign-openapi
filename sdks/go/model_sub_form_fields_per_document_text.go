@@ -60,8 +60,8 @@ type SubFormFieldsPerDocumentText struct {
 	// Font family for the field.
 	FontFamily *string `json:"font_family,omitempty"`
 	// The initial px font size for the field contents. Can be any integer value between `7` and `49`.  **NOTE:** Font size may be reduced during processing in order to fit the contents within the dimensions of the field.
-	FontSize             *int32 `json:"font_size,omitempty"`
-	AdditionalProperties map[string]interface{}
+	FontSize             *int32                 `json:"font_size,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _SubFormFieldsPerDocumentText SubFormFieldsPerDocumentText
@@ -766,6 +766,51 @@ func (o SubFormFieldsPerDocumentText) ToMap() (map[string]interface{}, error) {
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "document_index":
+			continue
+		case "api_id":
+			continue
+		case "height":
+			continue
+		case "name":
+			continue
+		case "page":
+			continue
+		case "required":
+			continue
+		case "signer":
+			continue
+		case "type":
+			continue
+		case "width":
+			continue
+		case "x":
+			continue
+		case "y":
+			continue
+		case "placeholder":
+			continue
+		case "auto_fill_type":
+			continue
+		case "link_id":
+			continue
+		case "masked":
+			continue
+		case "validation_type":
+			continue
+		case "validation_custom_regex":
+			continue
+		case "validation_custom_regex_format_label":
+			continue
+		case "content":
+			continue
+		case "font_family":
+			continue
+		case "font_size":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -790,7 +835,7 @@ func (o *SubFormFieldsPerDocumentText) UnmarshalJSON(data []byte) (err error) {
 
 	allProperties := make(map[string]interface{})
 
-	err = json.Unmarshal(data, &allProperties)
+	err = decodeModelJSON(data, &allProperties)
 
 	if err != nil {
 		return err
@@ -804,7 +849,7 @@ func (o *SubFormFieldsPerDocumentText) UnmarshalJSON(data []byte) (err error) {
 
 	varSubFormFieldsPerDocumentText := _SubFormFieldsPerDocumentText{}
 
-	err = json.Unmarshal(data, &varSubFormFieldsPerDocumentText)
+	err = decodeModelJSON(data, &varSubFormFieldsPerDocumentText)
 
 	if err != nil {
 		return err
@@ -814,7 +859,7 @@ func (o *SubFormFieldsPerDocumentText) UnmarshalJSON(data []byte) (err error) {
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "document_index")
 		delete(additionalProperties, "api_id")
 		delete(additionalProperties, "height")

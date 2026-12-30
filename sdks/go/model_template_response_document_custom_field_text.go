@@ -47,8 +47,8 @@ type TemplateResponseDocumentCustomFieldText struct {
 	// Original font size used in this form field's text.
 	OriginalFontSize *int32 `json:"originalFontSize,omitempty"`
 	// Font family used in this form field's text.
-	FontFamily           *string `json:"fontFamily,omitempty"`
-	AdditionalProperties map[string]interface{}
+	FontFamily           *string                `json:"fontFamily,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _TemplateResponseDocumentCustomFieldText TemplateResponseDocumentCustomFieldText
@@ -587,6 +587,37 @@ func (o TemplateResponseDocumentCustomFieldText) ToMap() (map[string]interface{}
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "api_id":
+			continue
+		case "name":
+			continue
+		case "type":
+			continue
+		case "signer":
+			continue
+		case "x":
+			continue
+		case "y":
+			continue
+		case "width":
+			continue
+		case "height":
+			continue
+		case "required":
+			continue
+		case "group":
+			continue
+		case "avg_text_length":
+			continue
+		case "isMultiline":
+			continue
+		case "originalFontSize":
+			continue
+		case "fontFamily":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -603,7 +634,7 @@ func (o *TemplateResponseDocumentCustomFieldText) UnmarshalJSON(data []byte) (er
 
 	allProperties := make(map[string]interface{})
 
-	err = json.Unmarshal(data, &allProperties)
+	err = decodeModelJSON(data, &allProperties)
 
 	if err != nil {
 		return err
@@ -617,7 +648,7 @@ func (o *TemplateResponseDocumentCustomFieldText) UnmarshalJSON(data []byte) (er
 
 	varTemplateResponseDocumentCustomFieldText := _TemplateResponseDocumentCustomFieldText{}
 
-	err = json.Unmarshal(data, &varTemplateResponseDocumentCustomFieldText)
+	err = decodeModelJSON(data, &varTemplateResponseDocumentCustomFieldText)
 
 	if err != nil {
 		return err
@@ -627,7 +658,7 @@ func (o *TemplateResponseDocumentCustomFieldText) UnmarshalJSON(data []byte) (er
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "api_id")
 		delete(additionalProperties, "name")
 		delete(additionalProperties, "type")

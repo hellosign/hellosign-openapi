@@ -27,8 +27,8 @@ type ApiAppResponseOAuth struct {
 	// Array of OAuth scopes used by the app.
 	Scopes []string `json:"scopes,omitempty"`
 	// Boolean indicating whether the app owner or the account granting permission is billed for OAuth requests.
-	ChargesUsers         *bool `json:"charges_users,omitempty"`
-	AdditionalProperties map[string]interface{}
+	ChargesUsers         *bool                  `json:"charges_users,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _ApiAppResponseOAuth ApiAppResponseOAuth
@@ -213,6 +213,17 @@ func (o ApiAppResponseOAuth) ToMap() (map[string]interface{}, error) {
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "callback_url":
+			continue
+		case "secret":
+			continue
+		case "scopes":
+			continue
+		case "charges_users":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -222,7 +233,7 @@ func (o ApiAppResponseOAuth) ToMap() (map[string]interface{}, error) {
 func (o *ApiAppResponseOAuth) UnmarshalJSON(data []byte) (err error) {
 	varApiAppResponseOAuth := _ApiAppResponseOAuth{}
 
-	err = json.Unmarshal(data, &varApiAppResponseOAuth)
+	err = decodeModelJSON(data, &varApiAppResponseOAuth)
 
 	if err != nil {
 		return err
@@ -232,7 +243,7 @@ func (o *ApiAppResponseOAuth) UnmarshalJSON(data []byte) (err error) {
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "callback_url")
 		delete(additionalProperties, "secret")
 		delete(additionalProperties, "scopes")

@@ -24,9 +24,9 @@ type OAuthTokenResponse struct {
 	TokenType    *string `json:"token_type,omitempty"`
 	RefreshToken *string `json:"refresh_token,omitempty"`
 	// Number of seconds until the `access_token` expires. Uses epoch time.
-	ExpiresIn            *int32         `json:"expires_in,omitempty"`
-	State                NullableString `json:"state,omitempty"`
-	AdditionalProperties map[string]interface{}
+	ExpiresIn            *int32                 `json:"expires_in,omitempty"`
+	State                NullableString         `json:"state,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _OAuthTokenResponse OAuthTokenResponse
@@ -246,6 +246,19 @@ func (o OAuthTokenResponse) ToMap() (map[string]interface{}, error) {
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "access_token":
+			continue
+		case "token_type":
+			continue
+		case "refresh_token":
+			continue
+		case "expires_in":
+			continue
+		case "state":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -255,7 +268,7 @@ func (o OAuthTokenResponse) ToMap() (map[string]interface{}, error) {
 func (o *OAuthTokenResponse) UnmarshalJSON(data []byte) (err error) {
 	varOAuthTokenResponse := _OAuthTokenResponse{}
 
-	err = json.Unmarshal(data, &varOAuthTokenResponse)
+	err = decodeModelJSON(data, &varOAuthTokenResponse)
 
 	if err != nil {
 		return err
@@ -265,7 +278,7 @@ func (o *OAuthTokenResponse) UnmarshalJSON(data []byte) (err error) {
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "access_token")
 		delete(additionalProperties, "token_type")
 		delete(additionalProperties, "refresh_token")

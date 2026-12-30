@@ -23,8 +23,8 @@ type SubOAuth struct {
 	// The callback URL to be used for OAuth flows. (Required if `oauth[scopes]` is provided)
 	CallbackUrl *string `json:"callback_url,omitempty"`
 	// A list of [OAuth scopes](/api/reference/tag/OAuth) to be granted to the app. (Required if `oauth[callback_url]` is provided).
-	Scopes               []string `json:"scopes,omitempty"`
-	AdditionalProperties map[string]interface{}
+	Scopes               []string               `json:"scopes,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _SubOAuth SubOAuth
@@ -128,6 +128,13 @@ func (o SubOAuth) ToMap() (map[string]interface{}, error) {
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "callback_url":
+			continue
+		case "scopes":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -137,7 +144,7 @@ func (o SubOAuth) ToMap() (map[string]interface{}, error) {
 func (o *SubOAuth) UnmarshalJSON(data []byte) (err error) {
 	varSubOAuth := _SubOAuth{}
 
-	err = json.Unmarshal(data, &varSubOAuth)
+	err = decodeModelJSON(data, &varSubOAuth)
 
 	if err != nil {
 		return err
@@ -147,7 +154,7 @@ func (o *SubOAuth) UnmarshalJSON(data []byte) (err error) {
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "callback_url")
 		delete(additionalProperties, "scopes")
 		o.AdditionalProperties = additionalProperties

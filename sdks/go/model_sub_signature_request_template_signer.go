@@ -32,8 +32,8 @@ type SubSignatureRequestTemplateSigner struct {
 	// An E.164 formatted phone number.  By using the feature, you agree you are responsible for obtaining a signer's consent to receive text messages from Dropbox Sign related to this signature request and confirm you have obtained such consent from all signers prior to enabling SMS delivery for this signature request. [Learn more](https://faq.hellosign.com/hc/en-us/articles/15815316468877-Dropbox-Sign-SMS-tools-add-on).  **NOTE:** Not available in test mode and requires a Standard plan or higher.
 	SmsPhoneNumber *string `json:"sms_phone_number,omitempty"`
 	// Specifies the feature used with the `sms_phone_number`. Default `authentication`.  If `authentication`, signer is sent a verification code via SMS that is required to access the document.  If `delivery`, a link to complete the signature request is delivered via SMS (_and_ email).
-	SmsPhoneNumberType   *string `json:"sms_phone_number_type,omitempty"`
-	AdditionalProperties map[string]interface{}
+	SmsPhoneNumberType   *string                `json:"sms_phone_number_type,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _SubSignatureRequestTemplateSigner SubSignatureRequestTemplateSigner
@@ -250,6 +250,21 @@ func (o SubSignatureRequestTemplateSigner) ToMap() (map[string]interface{}, erro
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "role":
+			continue
+		case "name":
+			continue
+		case "email_address":
+			continue
+		case "pin":
+			continue
+		case "sms_phone_number":
+			continue
+		case "sms_phone_number_type":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -268,7 +283,7 @@ func (o *SubSignatureRequestTemplateSigner) UnmarshalJSON(data []byte) (err erro
 
 	allProperties := make(map[string]interface{})
 
-	err = json.Unmarshal(data, &allProperties)
+	err = decodeModelJSON(data, &allProperties)
 
 	if err != nil {
 		return err
@@ -282,7 +297,7 @@ func (o *SubSignatureRequestTemplateSigner) UnmarshalJSON(data []byte) (err erro
 
 	varSubSignatureRequestTemplateSigner := _SubSignatureRequestTemplateSigner{}
 
-	err = json.Unmarshal(data, &varSubSignatureRequestTemplateSigner)
+	err = decodeModelJSON(data, &varSubSignatureRequestTemplateSigner)
 
 	if err != nil {
 		return err
@@ -292,7 +307,7 @@ func (o *SubSignatureRequestTemplateSigner) UnmarshalJSON(data []byte) (err erro
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "role")
 		delete(additionalProperties, "name")
 		delete(additionalProperties, "email_address")

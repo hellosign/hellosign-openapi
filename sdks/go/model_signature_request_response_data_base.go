@@ -77,6 +77,7 @@ func (v SignatureRequestResponseDataValueCheckboxMerge) AsBase() SignatureReques
 }
 
 // GetActualInstance returns the concrete field pointer for a type switch.
+// Future response variants are preserved as json.RawMessage.
 func (v SignatureRequestResponseDataBase) GetActualInstance() any { return v.value }
 
 func (v SignatureRequestResponseDataBase) MarshalJSON() ([]byte, error) {
@@ -105,7 +106,7 @@ func (v *SignatureRequestResponseDataBase) UnmarshalJSON(data []byte) error {
 		value = new(SignatureRequestResponseDataValueRadio)
 	case "signature":
 		value = new(SignatureRequestResponseDataValueSignature)
-	case "date_signed":
+	case "date_signed", "executiondate":
 		value = new(SignatureRequestResponseDataValueDateSigned)
 	case "initials":
 		value = new(SignatureRequestResponseDataValueInitials)
@@ -114,6 +115,10 @@ func (v *SignatureRequestResponseDataBase) UnmarshalJSON(data []byte) error {
 	case "checkbox-merge":
 		value = new(SignatureRequestResponseDataValueCheckboxMerge)
 	default:
+		if tag.Type != "" {
+			v.value = append(json.RawMessage(nil), data...)
+			return nil
+		}
 		return fmt.Errorf("unknown SignatureRequestResponseDataBase type %q", tag.Type)
 	}
 	if err := json.Unmarshal(data, value); err != nil {

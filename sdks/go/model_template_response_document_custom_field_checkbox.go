@@ -40,8 +40,8 @@ type TemplateResponseDocumentCustomFieldCheckbox struct {
 	// Boolean showing whether or not this field is required.
 	Required *bool `json:"required,omitempty"`
 	// The name of the group this field is in. If this field is not a group, this defaults to `null`.
-	Group                NullableString `json:"group,omitempty"`
-	AdditionalProperties map[string]interface{}
+	Group                NullableString         `json:"group,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _TemplateResponseDocumentCustomFieldCheckbox TemplateResponseDocumentCustomFieldCheckbox
@@ -440,6 +440,29 @@ func (o TemplateResponseDocumentCustomFieldCheckbox) ToMap() (map[string]interfa
 	}
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "api_id":
+			continue
+		case "name":
+			continue
+		case "type":
+			continue
+		case "signer":
+			continue
+		case "x":
+			continue
+		case "y":
+			continue
+		case "width":
+			continue
+		case "height":
+			continue
+		case "required":
+			continue
+		case "group":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -456,7 +479,7 @@ func (o *TemplateResponseDocumentCustomFieldCheckbox) UnmarshalJSON(data []byte)
 
 	allProperties := make(map[string]interface{})
 
-	err = json.Unmarshal(data, &allProperties)
+	err = decodeModelJSON(data, &allProperties)
 
 	if err != nil {
 		return err
@@ -470,7 +493,7 @@ func (o *TemplateResponseDocumentCustomFieldCheckbox) UnmarshalJSON(data []byte)
 
 	varTemplateResponseDocumentCustomFieldCheckbox := _TemplateResponseDocumentCustomFieldCheckbox{}
 
-	err = json.Unmarshal(data, &varTemplateResponseDocumentCustomFieldCheckbox)
+	err = decodeModelJSON(data, &varTemplateResponseDocumentCustomFieldCheckbox)
 
 	if err != nil {
 		return err
@@ -480,7 +503,7 @@ func (o *TemplateResponseDocumentCustomFieldCheckbox) UnmarshalJSON(data []byte)
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "api_id")
 		delete(additionalProperties, "name")
 		delete(additionalProperties, "type")

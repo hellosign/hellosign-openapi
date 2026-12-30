@@ -44,8 +44,8 @@ type FaxResponse struct {
 	// Fax Transmissions List
 	Transmissions []FaxResponseTransmission `json:"transmissions"`
 	// Whether this is a test fax. Test faxes are not delivered to the recipient. Defaults to `false`.
-	TestMode             bool `json:"test_mode"`
-	AdditionalProperties map[string]interface{}
+	TestMode             bool                   `json:"test_mode"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 type _FaxResponse FaxResponse
@@ -453,6 +453,33 @@ func (o FaxResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize["test_mode"] = o.TestMode
 
 	for key, value := range o.AdditionalProperties {
+		// Extensions cannot override a declared field, even an omitted one.
+		switch key {
+		case "fax_id":
+			continue
+		case "title":
+			continue
+		case "original_title":
+			continue
+		case "subject":
+			continue
+		case "message":
+			continue
+		case "metadata":
+			continue
+		case "created_at":
+			continue
+		case "sender":
+			continue
+		case "files_url":
+			continue
+		case "final_copy_uri":
+			continue
+		case "transmissions":
+			continue
+		case "test_mode":
+			continue
+		}
 		toSerialize[key] = value
 	}
 
@@ -477,7 +504,7 @@ func (o *FaxResponse) UnmarshalJSON(data []byte) (err error) {
 
 	allProperties := make(map[string]interface{})
 
-	err = json.Unmarshal(data, &allProperties)
+	err = decodeModelJSON(data, &allProperties)
 
 	if err != nil {
 		return err
@@ -491,7 +518,7 @@ func (o *FaxResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varFaxResponse := _FaxResponse{}
 
-	err = json.Unmarshal(data, &varFaxResponse)
+	err = decodeModelJSON(data, &varFaxResponse)
 
 	if err != nil {
 		return err
@@ -501,7 +528,7 @@ func (o *FaxResponse) UnmarshalJSON(data []byte) (err error) {
 
 	additionalProperties := make(map[string]interface{})
 
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+	if err = decodeModelJSON(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "fax_id")
 		delete(additionalProperties, "title")
 		delete(additionalProperties, "original_title")
