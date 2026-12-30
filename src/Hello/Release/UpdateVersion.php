@@ -18,6 +18,13 @@ class UpdateVersion
         'ruby',
     ];
 
+    private const FILES_GO = [
+        'README.md',
+        'VERSION',
+        'openapi-config.yaml',
+        'configuration.go',
+    ];
+
     private const FILES_DOTNET = [
         'README.md',
         'VERSION',
@@ -206,7 +213,7 @@ class UpdateVersion
         $this->current_version = $current_version;
 
         $this->target_files = match ($this->sdk) {
-            'go' => ['VERSION', 'openapi-config.yaml', 'configuration.go'],
+            'go' => self::FILES_GO,
             'dotnet' => self::FILES_DOTNET,
             'java-v1' => self::FILES_JAVA_V1,
             'java-v2' => self::FILES_JAVA_V2,
