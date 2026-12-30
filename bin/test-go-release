@@ -8,7 +8,7 @@ trap 'rm -rf "$tmp"' EXIT
 mkdir -p "$tmp/sdks" "$tmp/repos" "$tmp/consumer"
 cp -R sdks/go "$tmp/sdks/"
 cp -R bin src bake-sdk-release openapi-{raw,sdk}.yaml "$tmp/"
-ln -s "$root/vendor" "$tmp/vendor"
+cp -R "$root/vendor" "$tmp/vendor"
 cd "$tmp"
 git init -q -b main seed
 echo 0.0.0 > seed/VERSION
