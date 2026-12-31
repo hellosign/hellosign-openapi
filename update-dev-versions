@@ -3,7 +3,7 @@
 set -e
 
 DIR=$(cd `dirname $0` && pwd)
-ALL_SDKS=( dotnet java-v1 java-v2 node php python ruby )
+ALL_SDKS=( go dotnet java-v1 java-v2 node php python ruby )
 TARGET="${1:-all}"
 
 if [[ "${TARGET}" == "all" ]]; then
@@ -23,10 +23,17 @@ for SDK in "${SDKS[@]}"; do
   fi
 
   RELEASED=$(cat "${REPO_VERSION_FILE}" | tr -d '[:space:]')
+  if [[ "$SDK" == go && ! "$RELEASED" =~ ^1\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
+    printf "SKIP: go (no published 1.x.y release)\n"
+    continue
+  fi
   MAJOR=$(echo "$RELEASED" | cut -d. -f1)
   MINOR=$(echo "$RELEASED" | cut -d. -f2)
   NEW_DEV="${MAJOR}.${MINOR}-dev"
 
+  if [[ "$SDK" == go ]]; then
+    NEW_DEV="${MAJOR}.${MINOR}.0-dev"
+  fi
   OLD_DEV=$(cat "${SDK_VERSION_FILE}" | tr -d '[:space:]')
 
   if [[ "${OLD_DEV}" == "${NEW_DEV}" ]]; then
@@ -35,6 +42,15 @@ for SDK in "${SDKS[@]}"; do
   fi
 
   printf "%-12s %s -> %s\n" "$SDK" "$OLD_DEV" "$NEW_DEV"
+
+  if [[ "$SDK" == go ]]; then
+    for file in "$SDK_CONFIG_FILE" "$DIR/sdks/go/configuration.go"; do
+      sed "s/${OLD_DEV//./\\.}/${NEW_DEV}/g" "$file" > "$file.tmp"
+      mv "$file.tmp" "$file"
+    done
+    echo "$NEW_DEV" > "$SDK_VERSION_FILE"
+    continue
+  fi
 
   echo "$NEW_DEV" > "${SDK_VERSION_FILE}"
 

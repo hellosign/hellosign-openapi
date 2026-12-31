@@ -164,3 +164,24 @@ jobs:
 
       - name: Ensure no changes in Generated Code
         run: ./bin/check-clean-git-status dotnet
+
+  go-sdk-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - *configure-aws
+      - *get-docker-secrets
+      - run: ./build
+      - run: ./generate-sdks -t go
+      - run: ./bin/check-clean-git-status go
+      - uses: actions/checkout@v4
+        with:
+          path: testing
+      - working-directory: testing
+        run: |
+          ./build --testing
+          ./generate-sdks -t go --testing
+      - name: Verify minimum Go version
+        run: |
+          ./bin/docker-run -v "$PWD/sdks/go:/sdk:ro" -w /sdk -e HOME=/tmp \
+            -e GOWORK=off -e GOTOOLCHAIN=local golang:1.23.0-bookworm go test -mod=readonly ./...

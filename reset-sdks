@@ -3,7 +3,7 @@
 set -e
 
 DIR=$(cd `dirname $0` && pwd)
-ALL_SDKS=( dotnet java-v1 java-v2 node php python ruby )
+ALL_SDKS=( go dotnet java-v1 java-v2 node php python ruby )
 TARGET="${1:-all}"
 
 if [[ "${TARGET}" == "all" ]]; then

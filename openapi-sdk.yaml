@@ -107,6 +107,11 @@ paths:
           source:
             $ref: examples/AccountCreateExample.py
         -
+          lang: Go
+          label: Go
+          source:
+            $ref: examples/AccountCreateExample.go
+        -
           lang: cURL
           label: cURL
           source:
@@ -218,6 +223,11 @@ paths:
           source:
             $ref: examples/AccountGetExample.py
         -
+          lang: Go
+          label: Go
+          source:
+            $ref: examples/AccountGetExample.go
+        -
           lang: cURL
           label: cURL
           source:
@@ -317,6 +327,11 @@ paths:
           source:
             $ref: examples/AccountUpdateExample.py
         -
+          lang: Go
+          label: Go
+          source:
+            $ref: examples/AccountUpdateExample.go
+        -
           lang: cURL
           label: cURL
           source:
@@ -413,6 +428,11 @@ paths:
           label: Python
           source:
             $ref: examples/AccountSettingsGetExample.py
+        -
+          lang: Go
+          label: Go
+          source:
+            $ref: examples/AccountSettingsGetExample.go
         -
           lang: cURL
           label: cURL
@@ -518,6 +538,11 @@ paths:
           source:
             $ref: examples/AccountSettingsUpdateExample.py
         -
+          lang: Go
+          label: Go
+          source:
+            $ref: examples/AccountSettingsUpdateExample.go
+        -
           lang: cURL
           label: cURL
           source:
@@ -617,6 +642,11 @@ paths:
           label: Python
           source:
             $ref: examples/AccountVerifyExample.py
+        -
+          lang: Go
+          label: Go
+          source:
+            $ref: examples/AccountVerifyExample.go
         -
           lang: cURL
           label: cURL
@@ -721,6 +751,11 @@ paths:
           source:
             $ref: examples/ApiAppCreateExample.py
         -
+          lang: Go
+          label: Go
+          source:
+            $ref: examples/ApiAppCreateExample.go
+        -
           lang: cURL
           label: cURL
           source:
@@ -820,6 +855,11 @@ paths:
           label: Python
           source:
             $ref: examples/ApiAppGetExample.py
+        -
+          lang: Go
+          label: Go
+          source:
+            $ref: examples/ApiAppGetExample.go
         -
           lang: cURL
           label: cURL
@@ -932,6 +972,11 @@ paths:
           source:
             $ref: examples/ApiAppUpdateExample.py
         -
+          lang: Go
+          label: Go
+          source:
+            $ref: examples/ApiAppUpdateExample.go
+        -
           lang: cURL
           label: cURL
           source:
@@ -1023,6 +1068,11 @@ paths:
           label: Python
           source:
             $ref: examples/ApiAppDeleteExample.py
+        -
+          lang: Go
+          label: Go
+          source:
+            $ref: examples/ApiAppDeleteExample.go
         -
           lang: cURL
           label: cURL
@@ -1127,6 +1177,11 @@ paths:
           label: Python
           source:
             $ref: examples/ApiAppListExample.py
+        -
+          lang: Go
+          label: Go
+          source:
+            $ref: examples/ApiAppListExample.go
         -
           lang: cURL
           label: cURL
@@ -1241,6 +1296,11 @@ paths:
           source:
             $ref: examples/BulkSendJobGetExample.py
         -
+          lang: Go
+          label: Go
+          source:
+            $ref: examples/BulkSendJobGetExample.go
+        -
           lang: cURL
           label: cURL
           source:
@@ -1346,6 +1406,11 @@ paths:
           source:
             $ref: examples/BulkSendJobListExample.py
         -
+          lang: Go
+          label: Go
+          source:
+            $ref: examples/BulkSendJobListExample.go
+        -
           lang: cURL
           label: cURL
           source:
@@ -1443,6 +1508,11 @@ paths:
           label: Python
           source:
             $ref: examples/DocumentDetectFieldsExample.py
+        -
+          lang: Go
+          label: Go
+          source:
+            $ref: examples/DocumentDetectFieldsExample.go
         -
           lang: cURL
           label: cURL
@@ -1553,6 +1623,11 @@ paths:
           source:
             $ref: examples/EmbeddedEditUrlExample.py
         -
+          lang: Go
+          label: Go
+          source:
+            $ref: examples/EmbeddedEditUrlExample.go
+        -
           lang: cURL
           label: cURL
           source:
@@ -1655,6 +1730,11 @@ paths:
           source:
             $ref: examples/EmbeddedSignUrlExample.py
         -
+          lang: Go
+          label: Go
+          source:
+            $ref: examples/EmbeddedSignUrlExample.go
+        -
           lang: cURL
           label: cURL
           source:
@@ -1752,6 +1832,11 @@ paths:
           source:
             $ref: examples/FaxGetExample.py
         -
+          lang: Go
+          label: Go
+          source:
+            $ref: examples/FaxGetExample.go
+        -
           lang: cURL
           label: cURL
           source:
@@ -1840,6 +1925,11 @@ paths:
           label: Python
           source:
             $ref: examples/FaxDeleteExample.py
+        -
+          lang: Go
+          label: Go
+          source:
+            $ref: examples/FaxDeleteExample.go
         -
           lang: cURL
           label: cURL
@@ -1938,6 +2028,11 @@ paths:
           source:
             $ref: examples/FaxFilesExample.py
         -
+          lang: Go
+          label: Go
+          source:
+            $ref: examples/FaxFilesExample.go
+        -
           lang: cURL
           label: cURL
           source:
@@ -2034,6 +2129,11 @@ paths:
           label: Python
           source:
             $ref: examples/FaxLineAddUserExample.py
+        -
+          lang: Go
+          label: Go
+          source:
+            $ref: examples/FaxLineAddUserExample.go
         -
           lang: cURL
           label: cURL
@@ -2218,6 +2318,11 @@ paths:
           source:
             $ref: examples/FaxLineAreaCodeGetExample.py
         -
+          lang: Go
+          label: Go
+          source:
+            $ref: examples/FaxLineAreaCodeGetExample.go
+        -
           lang: cURL
           label: cURL
           source:
@@ -2314,6 +2419,11 @@ paths:
           label: Python
           source:
             $ref: examples/FaxLineCreateExample.py
+        -
+          lang: Go
+          label: Go
+          source:
+            $ref: examples/FaxLineCreateExample.go
         -
           lang: cURL
           label: cURL
@@ -2412,6 +2522,11 @@ paths:
           source:
             $ref: examples/FaxLineGetExample.py
         -
+          lang: Go
+          label: Go
+          source:
+            $ref: examples/FaxLineGetExample.go
+        -
           lang: cURL
           label: cURL
           source:
@@ -2502,6 +2617,11 @@ paths:
           label: Python
           source:
             $ref: examples/FaxLineDeleteExample.py
+        -
+          lang: Go
+          label: Go
+          source:
+            $ref: examples/FaxLineDeleteExample.go
         -
           lang: cURL
           label: cURL
@@ -2619,6 +2739,11 @@ paths:
           source:
             $ref: examples/FaxLineListExample.py
         -
+          lang: Go
+          label: Go
+          source:
+            $ref: examples/FaxLineListExample.go
+        -
           lang: cURL
           label: cURL
           source:
@@ -2715,6 +2840,11 @@ paths:
           label: Python
           source:
             $ref: examples/FaxLineRemoveUserExample.py
+        -
+          lang: Go
+          label: Go
+          source:
+            $ref: examples/FaxLineRemoveUserExample.go
         -
           lang: cURL
           label: cURL
@@ -2822,6 +2952,11 @@ paths:
           source:
             $ref: examples/FaxListExample.py
         -
+          lang: Go
+          label: Go
+          source:
+            $ref: examples/FaxListExample.go
+        -
           lang: cURL
           label: cURL
           source:
@@ -2922,6 +3057,11 @@ paths:
           source:
             $ref: examples/FaxSendExample.py
         -
+          lang: Go
+          label: Go
+          source:
+            $ref: examples/FaxSendExample.go
+        -
           lang: cURL
           label: cURL
           source:
@@ -3017,6 +3157,11 @@ paths:
           label: Python
           source:
             $ref: examples/OauthTokenGenerateExample.py
+        -
+          lang: Go
+          label: Go
+          source:
+            $ref: examples/OauthTokenGenerateExample.go
         -
           lang: cURL
           label: cURL
@@ -3114,6 +3259,11 @@ paths:
           label: Python
           source:
             $ref: examples/OauthTokenRefreshExample.py
+        -
+          lang: Go
+          label: Go
+          source:
+            $ref: examples/OauthTokenRefreshExample.go
         -
           lang: cURL
           label: cURL
@@ -3213,6 +3363,11 @@ paths:
           label: Python
           source:
             $ref: examples/ReportCreateExample.py
+        -
+          lang: Go
+          label: Go
+          source:
+            $ref: examples/ReportCreateExample.go
         -
           lang: cURL
           label: cURL
@@ -3318,6 +3473,11 @@ paths:
           label: Python
           source:
             $ref: examples/SignatureRequestBulkCreateEmbeddedWithTemplateExample.py
+        -
+          lang: Go
+          label: Go
+          source:
+            $ref: examples/SignatureRequestBulkCreateEmbeddedWithTemplateExample.go
         -
           lang: cURL
           label: cURL
@@ -3425,6 +3585,11 @@ paths:
           label: Python
           source:
             $ref: examples/SignatureRequestBulkSendWithTemplateExample.py
+        -
+          lang: Go
+          label: Go
+          source:
+            $ref: examples/SignatureRequestBulkSendWithTemplateExample.go
         -
           lang: cURL
           label: cURL
@@ -3535,6 +3700,11 @@ paths:
           source:
             $ref: examples/SignatureRequestCancelExample.py
         -
+          lang: Go
+          label: Go
+          source:
+            $ref: examples/SignatureRequestCancelExample.go
+        -
           lang: cURL
           label: cURL
           source:
@@ -3640,6 +3810,11 @@ paths:
           source:
             $ref: examples/SignatureRequestCreateEmbeddedExample.py
         -
+          lang: Go
+          label: Go
+          source:
+            $ref: examples/SignatureRequestCreateEmbeddedExample.go
+        -
           lang: cURL
           label: cURL
           source:
@@ -3742,6 +3917,11 @@ paths:
           label: Python
           source:
             $ref: examples/SignatureRequestCreateEmbeddedWithTemplateExample.py
+        -
+          lang: Go
+          label: Go
+          source:
+            $ref: examples/SignatureRequestCreateEmbeddedWithTemplateExample.go
         -
           lang: cURL
           label: cURL
@@ -3863,6 +4043,11 @@ paths:
           source:
             $ref: examples/SignatureRequestEditExample.py
         -
+          lang: Go
+          label: Go
+          source:
+            $ref: examples/SignatureRequestEditExample.go
+        -
           lang: cURL
           label: cURL
           source:
@@ -3982,6 +4167,11 @@ paths:
           source:
             $ref: examples/SignatureRequestEditEmbeddedExample.py
         -
+          lang: Go
+          label: Go
+          source:
+            $ref: examples/SignatureRequestEditEmbeddedExample.go
+        -
           lang: cURL
           label: cURL
           source:
@@ -4098,6 +4288,11 @@ paths:
           label: Python
           source:
             $ref: examples/SignatureRequestEditEmbeddedWithTemplateExample.py
+        -
+          lang: Go
+          label: Go
+          source:
+            $ref: examples/SignatureRequestEditEmbeddedWithTemplateExample.go
         -
           lang: cURL
           label: cURL
@@ -4216,6 +4411,11 @@ paths:
           label: Python
           source:
             $ref: examples/SignatureRequestEditWithTemplateExample.py
+        -
+          lang: Go
+          label: Go
+          source:
+            $ref: examples/SignatureRequestEditWithTemplateExample.go
         -
           lang: cURL
           label: cURL
@@ -4337,6 +4537,11 @@ paths:
           source:
             $ref: examples/SignatureRequestFilesExample.py
         -
+          lang: Go
+          label: Go
+          source:
+            $ref: examples/SignatureRequestFilesExample.go
+        -
           lang: cURL
           label: cURL
           source:
@@ -4380,7 +4585,7 @@ paths:
                 $ref: '#/components/schemas/FileResponseDataUri'
               examples:
                 example:
-                  $ref: '#/components/examples/SignatureRequestFilesResponse'
+                  $ref: '#/components/examples/FileResponseDataUri'
         '4XX':
           description: failed_operation
           content:
@@ -4444,6 +4649,11 @@ paths:
           label: Python
           source:
             $ref: examples/SignatureRequestFilesAsDataUriExample.py
+        -
+          lang: Go
+          label: Go
+          source:
+            $ref: examples/SignatureRequestFilesAsDataUriExample.go
         -
           lang: cURL
           label: cURL
@@ -4560,6 +4770,11 @@ paths:
           source:
             $ref: examples/SignatureRequestFilesAsFileUrlExample.py
         -
+          lang: Go
+          label: Go
+          source:
+            $ref: examples/SignatureRequestFilesAsFileUrlExample.go
+        -
           lang: cURL
           label: cURL
           source:
@@ -4662,6 +4877,11 @@ paths:
           label: Python
           source:
             $ref: examples/SignatureRequestGetExample.py
+        -
+          lang: Go
+          label: Go
+          source:
+            $ref: examples/SignatureRequestGetExample.go
         -
           lang: cURL
           label: cURL
@@ -4786,6 +5006,11 @@ paths:
           source:
             $ref: examples/SignatureRequestListExample.py
         -
+          lang: Go
+          label: Go
+          source:
+            $ref: examples/SignatureRequestListExample.go
+        -
           lang: cURL
           label: cURL
           source:
@@ -4885,6 +5110,11 @@ paths:
           label: Python
           source:
             $ref: examples/SignatureRequestReleaseHoldExample.py
+        -
+          lang: Go
+          label: Go
+          source:
+            $ref: examples/SignatureRequestReleaseHoldExample.go
         -
           lang: cURL
           label: cURL
@@ -5003,6 +5233,11 @@ paths:
           source:
             $ref: examples/SignatureRequestRemindExample.py
         -
+          lang: Go
+          label: Go
+          source:
+            $ref: examples/SignatureRequestRemindExample.go
+        -
           lang: cURL
           label: cURL
           source:
@@ -5103,6 +5338,11 @@ paths:
           label: Python
           source:
             $ref: examples/SignatureRequestRemoveExample.py
+        -
+          lang: Go
+          label: Go
+          source:
+            $ref: examples/SignatureRequestRemoveExample.go
         -
           lang: cURL
           label: cURL
@@ -5210,6 +5450,11 @@ paths:
           source:
             $ref: examples/SignatureRequestSendExample.py
         -
+          lang: Go
+          label: Go
+          source:
+            $ref: examples/SignatureRequestSendExample.go
+        -
           lang: cURL
           label: cURL
           source:
@@ -5311,6 +5556,11 @@ paths:
           label: Python
           source:
             $ref: examples/SignatureRequestSendWithTemplateExample.py
+        -
+          lang: Go
+          label: Go
+          source:
+            $ref: examples/SignatureRequestSendWithTemplateExample.go
         -
           lang: cURL
           label: cURL
@@ -5428,6 +5678,11 @@ paths:
           source:
             $ref: examples/SignatureRequestUpdateExample.py
         -
+          lang: Go
+          label: Go
+          source:
+            $ref: examples/SignatureRequestUpdateExample.go
+        -
           lang: cURL
           label: cURL
           source:
@@ -5539,6 +5794,11 @@ paths:
           source:
             $ref: examples/TeamAddMemberExample.py
         -
+          lang: Go
+          label: Go
+          source:
+            $ref: examples/TeamAddMemberExample.go
+        -
           lang: cURL
           label: cURL
           source:
@@ -5637,6 +5897,11 @@ paths:
           source:
             $ref: examples/TeamCreateExample.py
         -
+          lang: Go
+          label: Go
+          source:
+            $ref: examples/TeamCreateExample.go
+        -
           lang: cURL
           label: cURL
           source:
@@ -5718,6 +5983,11 @@ paths:
           label: Python
           source:
             $ref: examples/TeamDeleteExample.py
+        -
+          lang: Go
+          label: Go
+          source:
+            $ref: examples/TeamDeleteExample.go
         -
           lang: cURL
           label: cURL
@@ -5809,6 +6079,11 @@ paths:
           label: Python
           source:
             $ref: examples/TeamGetExample.py
+        -
+          lang: Go
+          label: Go
+          source:
+            $ref: examples/TeamGetExample.go
         -
           lang: cURL
           label: cURL
@@ -5906,6 +6181,11 @@ paths:
           label: Python
           source:
             $ref: examples/TeamUpdateExample.py
+        -
+          lang: Go
+          label: Go
+          source:
+            $ref: examples/TeamUpdateExample.go
         -
           lang: cURL
           label: cURL
@@ -6007,6 +6287,11 @@ paths:
           source:
             $ref: examples/TeamInfoExample.py
         -
+          lang: Go
+          label: Go
+          source:
+            $ref: examples/TeamInfoExample.go
+        -
           lang: cURL
           label: cURL
           source:
@@ -6104,6 +6389,11 @@ paths:
           label: Python
           source:
             $ref: examples/TeamInvitesExample.py
+        -
+          lang: Go
+          label: Go
+          source:
+            $ref: examples/TeamInvitesExample.go
         -
           lang: cURL
           label: cURL
@@ -6221,6 +6511,11 @@ paths:
           source:
             $ref: examples/TeamMembersExample.py
         -
+          lang: Go
+          label: Go
+          source:
+            $ref: examples/TeamMembersExample.go
+        -
           lang: cURL
           label: cURL
           source:
@@ -6323,6 +6618,11 @@ paths:
           source:
             $ref: examples/TeamRemoveMemberExample.py
         -
+          lang: Go
+          label: Go
+          source:
+            $ref: examples/TeamRemoveMemberExample.go
+        -
           lang: cURL
           label: cURL
           source:
@@ -6419,6 +6719,11 @@ paths:
           label: Python
           source:
             $ref: examples/TeamSettingsGetExample.py
+        -
+          lang: Go
+          label: Go
+          source:
+            $ref: examples/TeamSettingsGetExample.go
         -
           lang: cURL
           label: cURL
@@ -6523,6 +6828,11 @@ paths:
           label: Python
           source:
             $ref: examples/TeamSettingsUpdateExample.py
+        -
+          lang: Go
+          label: Go
+          source:
+            $ref: examples/TeamSettingsUpdateExample.go
         -
           lang: cURL
           label: cURL
@@ -6640,6 +6950,11 @@ paths:
           source:
             $ref: examples/TeamSubTeamsExample.py
         -
+          lang: Go
+          label: Go
+          source:
+            $ref: examples/TeamSubTeamsExample.go
+        -
           lang: cURL
           label: cURL
           source:
@@ -6748,6 +7063,11 @@ paths:
           label: Python
           source:
             $ref: examples/TemplateAddUserExample.py
+        -
+          lang: Go
+          label: Go
+          source:
+            $ref: examples/TemplateAddUserExample.go
         -
           lang: cURL
           label: cURL
@@ -6865,6 +7185,11 @@ paths:
           source:
             $ref: examples/TemplateCreateExample.py
         -
+          lang: Go
+          label: Go
+          source:
+            $ref: examples/TemplateCreateExample.go
+        -
           lang: cURL
           label: cURL
           source:
@@ -6976,6 +7301,11 @@ paths:
           source:
             $ref: examples/TemplateCreateEmbeddedDraftExample.py
         -
+          lang: Go
+          label: Go
+          source:
+            $ref: examples/TemplateCreateEmbeddedDraftExample.go
+        -
           lang: cURL
           label: cURL
           source:
@@ -7072,6 +7402,11 @@ paths:
           label: Python
           source:
             $ref: examples/TemplateDeleteExample.py
+        -
+          lang: Go
+          label: Go
+          source:
+            $ref: examples/TemplateDeleteExample.go
         -
           lang: cURL
           label: cURL
@@ -7191,6 +7526,11 @@ paths:
           source:
             $ref: examples/TemplateFilesExample.py
         -
+          lang: Go
+          label: Go
+          source:
+            $ref: examples/TemplateFilesExample.go
+        -
           lang: cURL
           label: cURL
           source:
@@ -7234,7 +7574,7 @@ paths:
                 $ref: '#/components/schemas/FileResponseDataUri'
               examples:
                 example:
-                  $ref: '#/components/examples/TemplateFilesResponse'
+                  $ref: '#/components/examples/FileResponseDataUri'
         '4XX':
           description: failed_operation
           content:
@@ -7297,6 +7637,11 @@ paths:
           label: Python
           source:
             $ref: examples/TemplateFilesAsDataUriExample.py
+        -
+          lang: Go
+          label: Go
+          source:
+            $ref: examples/TemplateFilesAsDataUriExample.go
         -
           lang: cURL
           label: cURL
@@ -7412,6 +7757,11 @@ paths:
           source:
             $ref: examples/TemplateFilesAsFileUrlExample.py
         -
+          lang: Go
+          label: Go
+          source:
+            $ref: examples/TemplateFilesAsFileUrlExample.go
+        -
           lang: cURL
           label: cURL
           source:
@@ -7511,6 +7861,11 @@ paths:
           label: Python
           source:
             $ref: examples/TemplateGetExample.py
+        -
+          lang: Go
+          label: Go
+          source:
+            $ref: examples/TemplateGetExample.go
         -
           lang: cURL
           label: cURL
@@ -7635,6 +7990,11 @@ paths:
           source:
             $ref: examples/TemplateListExample.py
         -
+          lang: Go
+          label: Go
+          source:
+            $ref: examples/TemplateListExample.go
+        -
           lang: cURL
           label: cURL
           source:
@@ -7743,6 +8103,11 @@ paths:
           label: Python
           source:
             $ref: examples/TemplateRemoveUserExample.py
+        -
+          lang: Go
+          label: Go
+          source:
+            $ref: examples/TemplateRemoveUserExample.go
         -
           lang: cURL
           label: cURL
@@ -7870,6 +8235,11 @@ paths:
           source:
             $ref: examples/TemplateUpdateFilesExample.py
         -
+          lang: Go
+          label: Go
+          source:
+            $ref: examples/TemplateUpdateFilesExample.go
+        -
           lang: cURL
           label: cURL
           source:
@@ -7976,6 +8346,11 @@ paths:
           label: Python
           source:
             $ref: examples/UnclaimedDraftCreateExample.py
+        -
+          lang: Go
+          label: Go
+          source:
+            $ref: examples/UnclaimedDraftCreateExample.go
         -
           lang: cURL
           label: cURL
@@ -8092,6 +8467,11 @@ paths:
           source:
             $ref: examples/UnclaimedDraftCreateEmbeddedExample.py
         -
+          lang: Go
+          label: Go
+          source:
+            $ref: examples/UnclaimedDraftCreateEmbeddedExample.go
+        -
           lang: cURL
           label: cURL
           source:
@@ -8199,6 +8579,11 @@ paths:
           label: Python
           source:
             $ref: examples/UnclaimedDraftCreateEmbeddedWithTemplateExample.py
+        -
+          lang: Go
+          label: Go
+          source:
+            $ref: examples/UnclaimedDraftCreateEmbeddedWithTemplateExample.go
         -
           lang: cURL
           label: cURL
@@ -8316,6 +8701,11 @@ paths:
           label: Python
           source:
             $ref: examples/UnclaimedDraftEditAndResendExample.py
+        -
+          lang: Go
+          label: Go
+          source:
+            $ref: examples/UnclaimedDraftEditAndResendExample.go
         -
           lang: cURL
           label: cURL
@@ -15566,6 +15956,10 @@ components:
       summary: 'Returns the properties and settings of multiple Faxes'
       value:
         $ref: examples/json/FaxListResponse.json
+    FileResponseDataUri:
+      summary: 'Default Example'
+      value:
+        $ref: examples/json/FileResponseDataUri.json
     ReportCreateResponse:
       summary: Report
       value:

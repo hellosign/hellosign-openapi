@@ -33,4 +33,8 @@ bash "${DIR}/bin/php" ./bin/generate-oas.php ${TESTING}
 "${DIR}/bin/copy-examples-filtered" "${DIR}/examples" "${DIR}/sandbox/ruby/src" rb
 "${DIR}/bin/copy-examples-filtered" "${DIR}/examples" "${DIR}/sandbox/node/src" ts
 
+mkdir -p "${DIR}/sandbox/go/src"
+rm -f "${DIR}/sandbox/go/src/"*Example.go
+"${DIR}/bin/copy-examples-filtered" "${DIR}/examples" "${DIR}/sandbox/go/src" go
+
 printf "Success!\n"

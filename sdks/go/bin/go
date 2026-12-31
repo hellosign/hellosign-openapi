@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -euo pipefail
+sdk=$(cd "$(dirname "$0")/.." && pwd)
+cache="$sdk/../../.docker/go"
+mkdir -p "$cache"
+exec "$sdk/../../bin/docker-run" -v "$sdk:/sdk" -w /sdk \
+  -v "$cache:/cache" -e GOPATH=/cache/modules -e GOCACHE=/cache/build \
+  -e GOWORK=off -e GOTOOLCHAIN=local -e HOME=/tmp golang:1.23.12-bookworm "$@"

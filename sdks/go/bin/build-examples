@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+set -euo pipefail
+tmpdir=$(mktemp -d)
+trap 'rm -rf "$tmpdir"' EXIT
+shopt -s nullglob
+examples=(examples/*Example.go)
+if (( ${#examples[@]} == 0 )); then
+  echo 'No Go examples found' >&2
+  exit 1
+fi
+for example in "${examples[@]}"; do
+  go build -mod=readonly -o "$tmpdir/example" "$example"
+done

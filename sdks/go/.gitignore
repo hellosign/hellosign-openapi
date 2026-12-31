@@ -1,0 +1,3 @@
+openapi-go.yaml
+.openapi-generator/
+fern_examples_generated_test.go

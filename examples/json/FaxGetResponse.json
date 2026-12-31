@@ -5,7 +5,8 @@
         "original_title": "example original title",
         "subject": "example subject",
         "message": "example message",
-        "metadata": [],
+        "test_mode": true,
+        "metadata": {},
         "created_at": 1726774555,
         "sender": "me@dropboxsign.com",
         "transmissions": [
@@ -16,6 +17,6 @@
             "status_code": "success"
           }
         ],
-        "files_url": "https://api.hellosign.com/v3/fax/files/2b388914e3ae3b738bd4e2ee2850c677e6dc53d2",
+        "files_url": "https://api.hellosign.com/v3/fax/files/2b388914e3ae3b738bd4e2ee2850c677e6dc53d2"
     }
 }

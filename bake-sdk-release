@@ -10,6 +10,7 @@ TARGET_VERSION=
 BUMP_TYPE=
 DRY_RUN=0
 
+REPO_GO="https://github.com/hellosign/dropbox-sign-go.git"
 REPO_DOTNET="https://github.com/hellosign/dropbox-sign-dotnet.git"
 REPO_JAVA_V1="--branch v1 https://github.com/hellosign/dropbox-sign-java.git"
 REPO_JAVA_V2="https://github.com/hellosign/dropbox-sign-java.git"
@@ -105,6 +106,15 @@ function main() {
     fi
   done
 
+  for i in "${!sdk_list[@]}"; do
+    local sdk="${sdk_list[$i]}" ver="${versions[$i]}"
+    # Validate the entire batch before modifying any destination checkout.
+    if [[ "$sdk" == go && ! "$ver" =~ ^1\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
+      printf 'Go requires a 1.x.y release version, got %s\n' "$ver" >&2
+      exit 1
+    fi
+  done
+
   # Show summary table
   printf "\n%-12s %-15s %-15s\n" "SDK" "Current" "New Version"
   printf "%-12s %-15s %-15s\n" "---" "-------" "-----------"
@@ -135,7 +145,11 @@ function main() {
     printf "Done: %s %s\n" "$sdk" "$ver"
   done
 
-  printf "\nSuccess! All SDKs committed and pushed.\n"
+  if [[ "$DRY_RUN" -eq 1 ]]; then
+    printf "\nDry run complete. No changes committed or pushed.\n"
+  else
+    printf "\nSuccess! All SDKs committed and pushed.\n"
+  fi
   exit 0
 }
 
@@ -148,7 +162,7 @@ Copies build files for a given SDK into the repos/[SDK] directory.
             be DELETED, except for the .git directory!
 
 -t          target SDK(s): a single SDK, comma-separated list, or "all"
-            valid: dotnet, java-v1, java-v2, node, php, python, ruby, all
+            valid: go (explicit only), dotnet, java-v1, java-v2, node, php, python, ruby, all
 -v          version of the SDK, ex: 1.4.0
             if omitted, auto-bumps version from repos/[SDK]/VERSION
 -b          bump version: major, minor, or patch
@@ -172,6 +186,7 @@ function validate_sdk_choice()
   SDK="$1"
 
   if [[
+    "${SDK}" != "go" &&
     "${SDK}" != "dotnet" &&
     "${SDK}" != "java-v1" &&
     "${SDK}" != "java-v2" &&
@@ -197,6 +212,17 @@ function copy_files()
     repo_not_cloned $SDK
   fi
 
+  if [[ "$SDK" == go ]]; then
+    if [[ -e "$DIR/sdks/go/fern_examples_generated_test.go" || -e "${SDK_DIR}-tmp" ]]; then
+      echo "Go staging is incomplete or already in progress" >&2
+      exit 1
+    fi
+    if ! cmp -s "$DIR/openapi-sdk.yaml" "$DIR/sdks/go/openapi-sdk.yaml" || [[ -e "$DIR/sdks/go/openapi-go.yaml" ]]; then
+      echo "Regenerate Go from the public SDK specification before baking" >&2
+      exit 1
+    fi
+  fi
+
   printf "Copying built files for the ${SDK} SDK to ${SDK_DIR}\n"
   pushd "${SDK_DIR}/"
 
@@ -209,7 +235,18 @@ function copy_files()
 
   popd
 
-  cp -r "${DIR}/sdks/${SDK}" "${SDK_DIR}-tmp"
+  if [[ "$SDK" == go ]]; then
+    # Only the standalone module, tests and its workflow belong in the release.
+    local source="$DIR/sdks/go" stage="${SDK_DIR}-tmp"
+    mkdir "$stage"
+    mkdir -p "$stage/bin" "$stage/.github/workflows"
+    cp "$source"/*.go "$source"/{go.mod,go.sum,README.md,LICENSE,VERSION,openapi-config.yaml} "$stage/"
+    cp -R "$source/test_fixtures" "$stage/"
+    cp "$source/bin/build-examples" "$stage/bin/"
+    cp "$source/.github/workflows/github-actions.yml" "$stage/.github/workflows/"
+  else
+    cp -r "${DIR}/sdks/${SDK}" "${SDK_DIR}-tmp"
+  fi
   cp -r "${SDK_DIR}/.git" "${SDK_DIR}-tmp/"
   rm -rf "${SDK_DIR}"
   mv "${SDK_DIR}-tmp" "${SDK_DIR}"
@@ -224,7 +261,9 @@ function copy_files()
 
   local EXAMPLES_SRC="${DIR}/sdks/${SDK}/examples"
 
-  if [[ "${SDK}" == "dotnet" ]]; then
+  if [[ "${SDK}" == "go" ]]; then
+    "${DIR}/bin/copy-examples-filtered" "${EXAMPLES_SRC}" "${SDK_DIR}/examples" go
+  elif [[ "${SDK}" == "dotnet" ]]; then
     "${DIR}/bin/copy-examples-filtered" "${EXAMPLES_SRC}" "${SDK_DIR}/examples" cs
   elif [[ "${SDK}" == "java-v2" ]] || [[ "${SDK}" == "java-v1" ]]; then
     "${DIR}/bin/copy-examples-filtered" "${EXAMPLES_SRC}" "${SDK_DIR}/examples" java
@@ -256,7 +295,9 @@ function repo_not_cloned()
   SDK="$1"
   SDK_DIR="${DIR}/repos/${SDK}"
 
-  if [[ "${SDK}" == "dotnet" ]]; then
+  if [[ "${SDK}" == "go" ]]; then
+    REPO="${REPO_GO}"
+  elif [[ "${SDK}" == "dotnet" ]]; then
     REPO="${REPO_DOTNET}"
   elif [[ "${SDK}" == "java-v1" ]]; then
     REPO="${REPO_JAVA_V1}"

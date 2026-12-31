@@ -1,0 +1,18 @@
+generatorName: go
+gitHost: github.com
+gitUserId: hellosign
+gitRepoId: dropbox-sign-go
+additionalProperties:
+  packageName: dropboxsign
+  enumClassPrefix: true
+  useHttpHeaderSet: true
+  useOneOfDiscriminatorLookup: true
+  packageVersion: 1.0.0-dev
+  hideGenerationTimestamp: true
+  disallowAdditionalPropertiesIfNotPresent: false
+  isGoSubmodule: false
+globalProperties:
+  apiTests: false
+  modelTests: false
+  apiDocs: false
+  modelDocs: false

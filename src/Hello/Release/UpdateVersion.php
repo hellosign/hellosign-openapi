@@ -8,6 +8,7 @@ use Exception;
 class UpdateVersion
 {
     private const ALLOWED_SDKS = [
+        'go',
         'dotnet',
         'java-v1',
         'java-v2',
@@ -15,6 +16,13 @@ class UpdateVersion
         'php',
         'python',
         'ruby',
+    ];
+
+    private const FILES_GO = [
+        'README.md',
+        'VERSION',
+        'openapi-config.yaml',
+        'configuration.go',
     ];
 
     private const FILES_DOTNET = [
@@ -168,6 +176,10 @@ class UpdateVersion
             throw new Exception($invalid_version_message);
         }
 
+        if ($sdk === 'go' && !preg_match('/^1\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$/D', $version)) {
+            throw new Exception('The unsuffixed Go module requires a 1.x.y release');
+        }
+
         // very loose validation
         preg_match('/[a-z0-9]+\.[a-z0-9]+\.[a-z0-9]+/', $version, $matches, PREG_OFFSET_CAPTURE);
 
@@ -201,6 +213,7 @@ class UpdateVersion
         $this->current_version = $current_version;
 
         $this->target_files = match ($this->sdk) {
+            'go' => self::FILES_GO,
             'dotnet' => self::FILES_DOTNET,
             'java-v1' => self::FILES_JAVA_V1,
             'java-v2' => self::FILES_JAVA_V2,
