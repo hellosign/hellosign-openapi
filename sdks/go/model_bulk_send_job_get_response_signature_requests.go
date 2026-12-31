@@ -71,6 +71,7 @@ type BulkSendJobGetResponseSignatureRequests struct {
 	// The id of the BulkSendJob.
 	BulkSendJobId        *string                `json:"bulk_send_job_id,omitempty"`
 	AdditionalProperties map[string]interface{} `json:"-"`
+	nullMetadata         bool
 	nullTemplateIds      bool
 	nullCustomFields     bool
 	nullAttachments      bool
@@ -369,6 +370,9 @@ func (o *BulkSendJobGetResponseSignatureRequests) GetMetadata() map[string]inter
 // GetMetadataOk returns a tuple with the Metadata field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *BulkSendJobGetResponseSignatureRequests) GetMetadataOk() (map[string]interface{}, bool) {
+	if o != nil && o.nullMetadata && IsNil(o.Metadata) {
+		return nil, true
+	}
 	if o == nil || IsNil(o.Metadata) {
 		return map[string]interface{}{}, false
 	}
@@ -377,6 +381,9 @@ func (o *BulkSendJobGetResponseSignatureRequests) GetMetadataOk() (map[string]in
 
 // HasMetadata returns a boolean if a field has been set.
 func (o *BulkSendJobGetResponseSignatureRequests) HasMetadata() bool {
+	if o != nil && o.nullMetadata {
+		return true
+	}
 	if o != nil && !IsNil(o.Metadata) {
 		return true
 	}
@@ -386,6 +393,7 @@ func (o *BulkSendJobGetResponseSignatureRequests) HasMetadata() bool {
 
 // SetMetadata gets a reference to the given map[string]interface{} and assigns it to the Metadata field.
 func (o *BulkSendJobGetResponseSignatureRequests) SetMetadata(v map[string]interface{}) {
+	o.nullMetadata = v == nil
 	o.Metadata = v
 }
 
@@ -1040,6 +1048,9 @@ func (o BulkSendJobGetResponseSignatureRequests) ToMap() (map[string]interface{}
 	if o.Message.IsSet() {
 		toSerialize["message"] = o.Message.Get()
 	}
+	if o.nullMetadata {
+		toSerialize["metadata"] = nil
+	}
 	if !IsNil(o.Metadata) {
 		toSerialize["metadata"] = o.Metadata
 	}
@@ -1188,6 +1199,9 @@ func (o *BulkSendJobGetResponseSignatureRequests) UnmarshalJSON(data []byte) (er
 		delete(additionalProperties, "original_title")
 		delete(additionalProperties, "subject")
 		delete(additionalProperties, "message")
+		if value, present := additionalProperties["metadata"]; present && value == nil {
+			o.nullMetadata = true
+		}
 		delete(additionalProperties, "metadata")
 		delete(additionalProperties, "created_at")
 		delete(additionalProperties, "expires_at")
