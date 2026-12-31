@@ -8,6 +8,12 @@ import (
 )
 
 // EventCallbackPayload is available only in a testing-spec build.
+func TestEmptyCallbackPayload(t *testing.T) {
+	if _, err := (sdk.EventCallbackPayload{}).MarshalJSON(); err == nil {
+		t.Fatal("expected an error for an empty callback payload")
+	}
+}
+
 func TestCallbackDiscriminator(t *testing.T) {
 	var payload sdk.EventCallbackPayload
 	data := []byte(`{"event":{"event_time":"1","event_type":"callback_test","event_hash":"synthetic"}}`)

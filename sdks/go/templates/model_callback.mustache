@@ -52,7 +52,7 @@ func (src {{classname}}) MarshalJSON() ([]byte, error) {
 	}
 
 {{/oneOf}}
-	return nil, nil // no data in oneOf schemas
+	return nil, fmt.Errorf("empty {{classname}}")
 }
 
 // Get the actual instance

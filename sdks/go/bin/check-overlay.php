@@ -42,12 +42,14 @@ foreach ($source->components->schemas as $name => $schema) {
         $schema->additionalProperties = true;
     }
     if (strpos($name, 'Response') !== false) {
-        foreach ($schema->properties ?? [] as $key => $field) {
-            if (!in_array($key, $schema->required ?? [], true)
-                && (($key === 'metadata' && ($field->type ?? '') === 'object')
-                    || (($field->type ?? '') === 'array' && !empty($field->nullable)))
-            ) {
-                $field->{'x-sign-preserve-null'} = true;
+        foreach (array_merge([$schema], $schema->allOf ?? []) as $part) {
+            foreach ($part->properties ?? [] as $key => $field) {
+                if (!in_array($key, $part->required ?? [], true)
+                    && (($key === 'metadata' && ($field->type ?? '') === 'object')
+                        || (($field->type ?? '') === 'array' && !empty($field->nullable)))
+                ) {
+                    $field->{'x-sign-preserve-null'} = true;
+                }
             }
         }
     }

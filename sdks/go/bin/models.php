@@ -27,17 +27,23 @@ function stageModels(array &$data): void
 
     // Slices and maps have no generated Nullable wrapper. Preserve an explicit
     // null in response containers, including metadata sent as null by Sign.
-    foreach ($schemas as $name => $model) {
-        if (strpos($name, 'Response') === false) {
-            continue;
-        }
+    $markNullContainers = static function (array &$model): void {
         foreach ($model['properties'] ?? [] as $key => $field) {
             if (!in_array($key, $model['required'] ?? [], true)
                 && (($key === 'metadata' && ($field['type'] ?? '') === 'object')
                     || (($field['type'] ?? '') === 'array' && !empty($field['nullable'])))
             ) {
-                $schemas[$name]['properties'][$key]['x-sign-preserve-null'] = true;
+                $model['properties'][$key]['x-sign-preserve-null'] = true;
             }
+        }
+    };
+    foreach ($schemas as $name => $model) {
+        if (strpos($name, 'Response') === false) {
+            continue;
+        }
+        $markNullContainers($schemas[$name]);
+        foreach (array_keys($model['allOf'] ?? []) as $index) {
+            $markNullContainers($schemas[$name]['allOf'][$index]);
         }
     }
 

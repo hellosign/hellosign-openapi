@@ -48,6 +48,8 @@ func TestResponseDiscriminators(t *testing.T) {
 }
 
 func TestResponseNullContainers(t *testing.T) {
+	checkModelRoundTrip(t, `{"metadata":null}`, &BulkSendJobGetResponseSignatureRequests{})
+
 	var response SignatureRequestResponse
 	checkModelRoundTrip(t, `{"metadata":null,"response_data":null}`, &response)
 	if _, ok := response.GetResponseDataOk(); !ok {
